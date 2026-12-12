@@ -86,6 +86,13 @@ footer a{ color:var(--sub);}
 .author-desc{ margin:0; font-size:13.5px; line-height:1.8; color:#554c5e;}
 .author-actions{ display:flex; flex-direction:column; gap:10px; margin-top:14px;}
 .author-actions .btn{ margin-top:0; font-size:15px; padding:13px 16px; text-decoration:none; text-align:center;}
+/* シェア後フォロー誘導カード */
+.follow-prompt{ position:fixed; left:12px; right:12px; bottom:12px; z-index:60; max-width:520px; margin:0 auto; background:var(--card); color:var(--ink); border:2px solid var(--accent); border-radius:18px; padding:16px 18px; box-shadow:0 12px 32px rgba(0,0,0,.18); transform:translateY(140%); transition:transform .35s ease; text-align:left; }
+.follow-prompt.is-visible{ transform:translateY(0); }
+.follow-prompt p{ margin:0 28px 12px 0; font-size:14px; line-height:1.7; }
+.follow-prompt .fp-close{ position:absolute; top:8px; right:10px; background:none; border:none; color:var(--sub); font-size:18px; cursor:pointer; padding:4px 6px; line-height:1; font-family:inherit; }
+.follow-prompt .fp-actions{ display:flex; gap:10px; }
+.follow-prompt .fp-actions a{ flex:1; text-align:center; text-decoration:none; }
 </style>
 </head>
 <body>
@@ -302,7 +309,7 @@ show("s-result");
 prepareCardImage(resultType);
 }
 function shareText(){
-return `わたしは「${resultType.name}」でした！ ${resultType.catch}\nあなたは何タイプ？ #恋愛どうぶつ診断\n他の診断も作ってます！新作をいち早く知りたい人は @Tosh1000950 をフォローしてね`;
+return `わたしは「${resultType.name}」でした！ ${resultType.catch}\nあなたは何タイプ？ #恋愛どうぶつ診断`;
 }
 const SHARE_BASE = "https://tosh1000950.github.io/shindan/animal-love/share/";
 const CARD_FILE_PREFIX = "renai-doubutsu-";
@@ -373,6 +380,55 @@ return intent;
 function openXIntent(){
 return openIntentUrl(buildShareIntentUrl(getCombinedShareText()));
 }
+/* シェア後フォロー誘導（2026-12-12決定：シェア文に宣伝を入れず、共有が終わった後に1回だけ出す） */
+let followPromptShown = false;
+let followPromptPending = false;
+function showFollowPrompt(){
+if(followPromptShown) return;
+followPromptShown = true;
+const box = document.createElement("div");
+box.className = "follow-prompt";
+box.setAttribute("role", "dialog");
+box.setAttribute("aria-label", "フォローのお願い");
+box.innerHTML = '<button type="button" class="fp-close" aria-label="閉じる">×</button>'
++ '<p><b>シェアありがとう！</b><br>新作診断を見逃さないように、作った人の <b>@Tosh1000950</b> をフォローしてね。</p>'
++ '<div class="fp-actions"><a class="btn btn-x" id="fp-follow" href="https://twitter.com/intent/follow?screen_name=Tosh1000950" target="_blank" rel="noopener noreferrer">Xでフォローする</a></div>';
+document.body.appendChild(box);
+requestAnimationFrame(()=>{ box.classList.add("is-visible"); });
+const hidePrompt = ()=>{
+box.classList.remove("is-visible");
+setTimeout(()=>{ box.remove(); }, 400);
+};
+box.querySelector(".fp-close").onclick = hidePrompt;
+box.querySelector("#fp-follow").onclick = ()=>{
+try{ gtag("event", "follow_prompt_click", { diagnosis: "animal-love" }); }catch(e){}
+hidePrompt();
+};
+try{ gtag("event", "follow_prompt_show", { diagnosis: "animal-love" }); }catch(e){}
+}
+function armFollowPromptOnReturn(){
+if(followPromptShown || followPromptPending) return;
+followPromptPending = true;
+let left = false;
+const cleanup = ()=>{
+document.removeEventListener("visibilitychange", onVis);
+window.removeEventListener("blur", onLeave);
+window.removeEventListener("focus", onReturn);
+followPromptPending = false;
+};
+const onLeave = ()=>{ left = true; };
+const onReturn = ()=>{
+if(!left) return;
+cleanup();
+setTimeout(showFollowPrompt, 600);
+};
+const onVis = ()=>{ if(document.hidden) onLeave(); else onReturn(); };
+document.addEventListener("visibilitychange", onVis);
+window.addEventListener("blur", onLeave);
+window.addEventListener("focus", onReturn);
+setTimeout(cleanup, 10 * 60 * 1000);
+}
+/* シェア後フォロー誘導ここまで */
 function downloadCardFile(file){
 const dlUrl = cardBlobUrl || (file ? URL.createObjectURL(file) : null);
 if(!dlUrl || !resultType) return false;
@@ -455,6 +511,7 @@ return await Promise.race([prepareCardImage(resultType), timeout]);
 }
 $("btn-x-post").onclick = ()=>{
 if(!resultType) return;
+armFollowPromptOnReturn();
 openXIntent();
 };
 let xImageBusy = false;
@@ -486,6 +543,7 @@ hint.innerHTML = "💾 <b>クリップボードにコピーできなかったた
 hint.innerHTML = "⚠ カード画像の準備が間に合いませんでした。下の「📸 結果カードを画像で保存」ボタンから保存してXに添付してね🐾";
 }
 }
+armFollowPromptOnReturn();
 openXIntent();
 }finally{
 xImageBusy = false;
@@ -515,12 +573,14 @@ canShareFile = false;
 if(canShareFile){
 try{
 await navigator.share({ files:[file], text:combined });
+showFollowPrompt();
 return;
 }catch(e){
 if(e && e.name === "AbortError"){ return; }
 }
 }
 showShareImageHint();
+armFollowPromptOnReturn();
 openIntentUrl(buildShareIntentUrl(combined));
 }finally{
 shareBusy = false;
