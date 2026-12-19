@@ -1,0 +1,3112 @@
+<!-- GENERATED FROM data.json - DO NOT EDIT MANUALLY -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>職場・学校 海獣診断｜海獣たちの生態＆取扱説明書診断</title>
+<meta name="description" content="12の質問に答えるだけで、日常の振る舞いや本音を12種の海獣に例えて診断！あなたの「取扱説明書」と「もう一つの顔」、好相性もわかる性格診断です。">
+<meta property="og:title" content="職場・学校 海獣診断｜海獣たちの生態＆取扱説明書診断">
+<meta property="og:description" content="12の質問でわかる、あなたの海獣タイプと取扱説明書！もう一つの顔＆やさしい人にだけ出会える幻枠「ステラーカイギュウ」も潜んでいるかも…？">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tosh1000950.github.io/shindan/sea-beast/">
+<meta property="og:image" content="https://tosh1000950.github.io/shindan/sea-beast/assets/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZY9E6YLPBM"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-ZY9E6YLPBM');
+</script>
+<style>
+:root{
+  --bg:#ecf8fc;
+  --card:#ffffff;
+  --ink:#1e2c42;
+  --sub:#5e7088;
+  --accent:#1e88b8;
+  --accent-dark:#126085;
+  --pink:#e86286;
+  --gold:#f8c838;
+  --gold-dark:#b8820c;
+  --gold-frame:#d49e18;
+  --line:#cfe4ef;
+  --track:#dff1f8;
+  --type-color:#1e88b8;
+  --type-pastel:#d1edfe;
+}
+*{ margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body{
+  font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP",sans-serif;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(rgba(30,136,184,.08) 2px, transparent 2px),
+    radial-gradient(rgba(232,98,134,.07) 2px, transparent 2px);
+  background-size:28px 28px;
+  background-position:0 0, 14px 14px;
+  color:var(--ink);
+  -webkit-text-size-adjust:100%;
+  transition:background-color .45s ease;
+}
+body[data-depth="1"]{
+  --bg:#ecf8fc;
+  --accent:#1e88b8;
+  --track:#dff1f8;
+}
+body[data-depth="2"]{
+  --bg:#dff0f9;
+  --accent:#1772a3;
+  --track:#cee5f4;
+}
+body[data-depth="3"]{
+  --bg:#d2e5f5;
+  --accent:#18588a;
+  --track:#c2d9ee;
+}
+.wrap{ max-width:500px; margin:0 auto; padding:12px 12px 48px; }
+.screen{ display:none; }
+.screen.on{ display:block; animation:fade .25s ease; }
+@keyframes fade{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
+@keyframes popReveal{
+  0%{ opacity:0; transform:scale(.93) translateY(10px); }
+  65%{ opacity:1; transform:scale(1.015) translateY(-2px); }
+  100%{ opacity:1; transform:none; }
+}
+
+/* ヒーロー */
+.hero{ text-align:center; }
+.hero-header{ padding:4px 4px 10px; }
+.noren-bar{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  background:var(--ink);
+  color:var(--gold);
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.06em;
+  padding:5px 14px;
+  border-radius:99px;
+  border:2px solid var(--ink);
+  box-shadow:0 3px 0 var(--accent);
+}
+.hero-title-wrap{
+  position:relative;
+  display:inline-block;
+  margin-top:16px;
+}
+.hero h1{
+  font-size:clamp(31px, 9.2vw, 40px);
+  font-weight:900;
+  line-height:1.15;
+  letter-spacing:.02em;
+  color:var(--accent);
+  text-shadow:
+    1.5px 1.5px 0 #ffffff,
+    -1.5px -1.5px 0 #ffffff,
+    1.5px -1.5px 0 #ffffff,
+    -1.5px 1.5px 0 #ffffff,
+    3px 4px 0 var(--ink);
+}
+.hero-sticker{
+  position:absolute;
+  top:-10px;
+  right:-28px;
+  background:var(--gold);
+  color:var(--ink);
+  font-size:11px;
+  font-weight:900;
+  padding:2px 8px;
+  border-radius:8px;
+  border:2px solid var(--ink);
+  transform:rotate(8deg);
+  box-shadow:2px 2px 0 var(--ink);
+  white-space:nowrap;
+}
+.hero .subtitle{
+  display:inline-block;
+  margin-top:8px;
+  background:var(--pink);
+  color:#ffffff;
+  font-size:14.5px;
+  font-weight:900;
+  letter-spacing:.03em;
+  padding:5px 16px;
+  border-radius:10px;
+  border:2.5px solid var(--ink);
+  box-shadow:3px 3px 0 var(--ink);
+}
+
+/* 11種コラージュボード（kaiju除外） */
+.collage-board{
+  margin:12px auto 0;
+  max-width:440px;
+  background:var(--card);
+  border:3px solid var(--ink);
+  border-radius:20px;
+  padding:10px;
+  box-shadow:5px 5px 0 var(--accent);
+}
+.collage-rows{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+.collage-row{
+  display:flex;
+  justify-content:center;
+  gap:7px;
+}
+.collage-cell{
+  width:calc((100% - 21px) / 4);
+  aspect-ratio:1/1;
+  border-radius:12px;
+  overflow:hidden;
+  border:2px solid var(--ink);
+  background:var(--track);
+}
+.collage-cell img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.collage-teaser{
+  margin-top:9px;
+  background:#eef7fc;
+  border:2px solid var(--ink);
+  border-radius:12px;
+  padding:8px 10px;
+  font-size:12px;
+  font-weight:800;
+  line-height:1.5;
+  color:var(--ink);
+  text-align:center;
+}
+.collage-teaser b{
+  color:var(--accent-dark);
+  font-weight:900;
+}
+.hero .lead{
+  color:var(--ink);
+  font-size:13.5px;
+  font-weight:700;
+  line-height:1.65;
+  margin-top:12px;
+  background:rgba(255,255,255,.85);
+  border:2px dashed #9fc5d9;
+  border-radius:14px;
+  padding:9px 12px;
+}
+
+/* ボタン */
+.btn{
+  display:block;
+  width:100%;
+  border:3px solid var(--ink);
+  cursor:pointer;
+  background:linear-gradient(180deg, #279cd0 0%, var(--accent) 100%);
+  color:#ffffff;
+  font-size:18px;
+  font-weight:900;
+  padding:15px 16px;
+  border-radius:16px;
+  margin-top:14px;
+  box-shadow:0 5px 0 var(--ink);
+  font-family:inherit;
+  text-align:center;
+  letter-spacing:.03em;
+  transition:transform .08s ease, box-shadow .08s ease;
+}
+.btn-hero{
+  font-size:19.5px;
+  padding:17px 18px;
+}
+.btn:active{ transform:translateY(3px); box-shadow:0 2px 0 var(--ink); }
+.btn.sub{
+  background:var(--card);
+  color:var(--ink);
+  border:2.5px solid var(--ink);
+  box-shadow:0 4px 0 var(--ink);
+  font-size:14.5px;
+  font-weight:800;
+  padding:12px 14px;
+  margin-top:12px;
+}
+.btn.sub:active{ transform:translateY(2px); box-shadow:0 2px 0 var(--ink); }
+.btn.resume-btn{
+  background:var(--gold);
+  color:var(--ink);
+  border:2.5px solid var(--ink);
+  box-shadow:0 4px 0 var(--ink);
+  font-size:15.5px;
+  font-weight:900;
+}
+.btn.secondary{
+  background:linear-gradient(180deg, #ffd95e 0%, var(--gold) 100%);
+  color:var(--ink);
+}
+.meta{
+  text-align:center;
+  color:var(--sub);
+  font-size:12px;
+  font-weight:700;
+  margin-top:12px;
+}
+.top-invite{
+  margin-top:12px;
+  background:#ffffff;
+  border:2.5px solid var(--ink);
+  border-left:6px solid var(--pink);
+  border-radius:14px;
+  padding:10px 12px;
+  font-size:12.5px;
+  font-weight:700;
+  line-height:1.65;
+  color:var(--ink);
+  text-align:left;
+  box-shadow:3px 3px 0 rgba(30,44,66,.12);
+}
+.top-invite b{ color:var(--pink); font-weight:900; }
+
+/* 質問・性別・休憩 */
+.quiz-panel{
+  background:var(--card);
+  border:3px solid var(--ink);
+  border-radius:20px;
+  padding:18px 14px 20px;
+  margin-top:8px;
+  box-shadow:5px 5px 0 var(--ink);
+}
+.progress{ margin:2px 0 14px; }
+.depth-strip{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:8px;
+}
+.depth-badges{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.depth-chip{
+  display:inline-block;
+  background:var(--accent);
+  color:#ffffff;
+  font-size:11.5px;
+  font-weight:900;
+  padding:3px 10px;
+  border-radius:99px;
+  border:2px solid var(--ink);
+  letter-spacing:.03em;
+}
+.depth-meter{
+  display:inline-block;
+  background:var(--gold);
+  color:var(--ink);
+  font-size:10.5px;
+  font-weight:900;
+  padding:2px 8px;
+  border-radius:8px;
+  border:2px solid var(--ink);
+  letter-spacing:.05em;
+}
+.progress .num{
+  font-size:12.5px;
+  color:var(--ink);
+  text-align:right;
+  font-weight:900;
+}
+.bar{
+  height:14px;
+  background:var(--track);
+  border:2px solid var(--ink);
+  border-radius:99px;
+  overflow:hidden;
+}
+.bar i{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg, var(--gold), var(--accent));
+  border-radius:99px;
+  transition:width .3s;
+}
+.chapter-banner{
+  margin-top:10px;
+  background:#f1f9fd;
+  border:2px solid var(--ink);
+  border-left:5px solid var(--accent);
+  border-radius:10px;
+  padding:6px 10px;
+  font-size:12px;
+  font-weight:800;
+  color:var(--ink);
+  text-align:left;
+}
+.chapter-banner.is-entering{
+  animation:chapterPulse .55s ease;
+}
+@keyframes chapterPulse{
+  0%{ background:#fff3c4; transform:translateY(-2px); }
+  100%{ background:#f1f9fd; transform:none; }
+}
+.q{
+  font-size:19px;
+  font-weight:900;
+  line-height:1.55;
+  min-height:66px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:0 4px;
+}
+.opts,.gender-opts{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+.opt{
+  background:#f8fcff;
+  border:2.5px solid var(--ink);
+  border-radius:14px;
+  padding:14px 15px;
+  font-size:15px;
+  font-weight:700;
+  text-align:left;
+  cursor:pointer;
+  font-family:inherit;
+  color:var(--ink);
+  line-height:1.5;
+  box-shadow:0 3px 0 var(--ink);
+  transition:transform .08s ease, background-color .12s ease, box-shadow .08s ease;
+}
+.opt:hover{ background:#e8f6fd; }
+.opt:active{ transform:translateY(2px); box-shadow:0 1px 0 var(--ink); background:#d5eefb; }
+.note{ text-align:center; color:var(--sub); font-size:12.5px; font-weight:700; line-height:1.7; margin:12px 0; }
+
+/* サブ海獣（もう一つの顔） */
+.sub-type-box{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  margin-top:12px;
+  background:#ffffff;
+  border:2.5px solid var(--ink);
+  border-radius:14px;
+  padding:10px 12px;
+  text-align:left;
+  box-shadow:3px 3px 0 rgba(30,44,66,.1);
+}
+.result-hero.is-rare .sub-type-box{
+  border-color:var(--gold-dark);
+  background:#fffdf4;
+}
+.sub-type-thumb{
+  width:52px;
+  height:52px;
+  flex-shrink:0;
+  border-radius:12px;
+  overflow:hidden;
+  border:2px solid var(--ink);
+  background:var(--track);
+}
+.sub-type-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.sub-type-info{ min-width:0; flex:1; }
+.sub-type-tag{
+  display:inline-block;
+  background:var(--track);
+  color:var(--ink);
+  font-size:10.5px;
+  font-weight:900;
+  padding:1px 8px;
+  border-radius:99px;
+  border:1.5px solid var(--ink);
+  margin-bottom:3px;
+}
+.sub-type-title{
+  display:block;
+  font-size:13.5px;
+  font-weight:900;
+  color:var(--ink);
+  line-height:1.35;
+}
+.sub-type-line{
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  color:var(--sub);
+  line-height:1.48;
+  margin-top:2px;
+}
+
+/* 結果ヒーローカード */
+.result-hero{
+  background:var(--card);
+  border:3px solid var(--ink);
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:6px 6px 0 var(--ink);
+}
+.result-hero.is-rare{
+  background:linear-gradient(180deg, #fffdf2 0%, #fff9e2 100%);
+  border:4px solid var(--gold-frame);
+  outline:3px solid var(--gold);
+  box-shadow:0 8px 24px rgba(212,158,24,.35), 6px 6px 0 var(--gold-dark);
+}
+#scr-result.on .result-hero{
+  animation:popReveal .42s cubic-bezier(.22,1,.36,1) both;
+}
+.result-banner{
+  background:var(--type-color);
+  color:#ffffff;
+  padding:10px 14px;
+  border-bottom:3px solid var(--ink);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  text-shadow:0 1px 0 rgba(0,0,0,.25);
+}
+.result-hero.is-rare .result-banner{
+  background:linear-gradient(135deg, #b87e08 0%, #e6b422 50%, #b87e08 100%);
+  border-bottom-color:var(--gold-dark);
+}
+.result-banner .badge-pill{
+  background:var(--gold);
+  color:var(--ink);
+  text-shadow:none;
+  font-size:11.5px;
+  font-weight:900;
+  padding:2px 10px;
+  border-radius:99px;
+  border:2px solid var(--ink);
+}
+.result-banner .label{
+  font-size:14px;
+  font-weight:900;
+  letter-spacing:.04em;
+}
+.result-hero-body{
+  padding:14px 14px 18px;
+  text-align:center;
+  position:relative;
+}
+.result-photo-stage{
+  position:relative;
+  max-width:340px;
+  margin:0 auto;
+}
+.avatar{
+  width:100%;
+  aspect-ratio:1/1;
+  border-radius:20px;
+  overflow:hidden;
+  margin:0 auto;
+  border:4px solid var(--type-color);
+  outline:3px solid var(--ink);
+  background:var(--type-pastel);
+  box-shadow:0 5px 0 rgba(30,44,66,.15);
+}
+.result-hero.is-rare .avatar{
+  border:5px solid var(--gold);
+  outline:3px solid var(--gold-dark);
+  box-shadow:0 6px 18px rgba(212,158,24,.35);
+}
+.avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.rare-stamp{
+  position:absolute;
+  bottom:-10px;
+  right:-8px;
+  background:linear-gradient(180deg, #fffdf0 0%, #fff3c4 100%);
+  border:3px solid var(--gold-dark);
+  outline:2px solid var(--gold);
+  border-radius:10px;
+  padding:5px 10px;
+  color:var(--gold-dark);
+  font-weight:900;
+  line-height:1.15;
+  text-align:center;
+  transform:rotate(-7deg);
+  box-shadow:2px 3px 0 rgba(120,82,8,.32);
+  z-index:3;
+}
+.rare-stamp span{
+  display:block;
+  font-size:11px;
+  letter-spacing:.06em;
+}
+.rare-stamp small{
+  display:block;
+  font-size:10px;
+  color:#7a4e04;
+  margin-top:1px;
+}
+.result-group-tag{
+  display:inline-block;
+  margin-top:16px;
+  padding:3px 12px;
+  border-radius:99px;
+  font-size:12px;
+  font-weight:900;
+  border:2px solid var(--ink);
+  background:var(--type-pastel);
+  color:var(--ink);
+}
+.result-hero.is-rare .result-group-tag{
+  background:var(--gold);
+  border-color:var(--gold-dark);
+}
+.result-name-wrap{
+  margin:10px 2px 10px;
+}
+.result-hero h2{
+  font-size:clamp(26px, 7.8vw, 35px);
+  font-weight:900;
+  line-height:1.3;
+  color:var(--ink);
+  display:inline;
+  background:linear-gradient(transparent 62%, var(--type-pastel) 62%);
+  padding:0 6px 2px;
+}
+.result-hero.is-rare h2{
+  background:linear-gradient(transparent 62%, rgba(248,200,56,.62) 62%);
+}
+.short-box{
+  position:relative;
+  background:#f4faff;
+  border:2.5px solid var(--ink);
+  border-left:7px solid var(--type-color);
+  border-radius:14px;
+  padding:13px 14px;
+  margin:14px 0 0;
+  text-align:left;
+  font-size:15px;
+  font-weight:800;
+  line-height:1.65;
+  color:var(--ink);
+  box-shadow:3px 3px 0 rgba(30,44,66,.12);
+}
+.result-hero.is-rare .short-box{
+  background:#fff8df;
+  border-color:var(--gold-dark);
+  border-left:7px solid var(--gold-frame);
+}
+.short-box::before{
+  content:"";
+  position:absolute;
+  top:-9px;
+  left:28px;
+  width:13px;
+  height:13px;
+  background:#f4faff;
+  border-top:2.5px solid var(--ink);
+  border-left:2.5px solid var(--ink);
+  transform:rotate(45deg);
+}
+.result-hero.is-rare .short-box::before{
+  background:#fff8df;
+  border-color:var(--gold-dark);
+}
+
+/* 結果詳細カード */
+.result-detail{
+  background:var(--card);
+  border:3px solid var(--ink);
+  border-radius:20px;
+  padding:18px 14px;
+  margin-top:16px;
+  box-shadow:5px 5px 0 var(--ink);
+}
+.detail-head{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--ink);
+  color:var(--gold);
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.06em;
+  padding:4px 12px;
+  border-radius:8px;
+  margin-bottom:12px;
+}
+.desc{
+  font-size:14.5px;
+  line-height:1.88;
+  text-align:left;
+  color:var(--ink);
+  white-space:pre-line;
+}
+
+/* 3指標パラメータ＆取扱説明書 */
+.metrics-box{
+  margin-top:16px;
+  padding-top:14px;
+  border-top:2px dashed var(--line);
+}
+.section-mini-head{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--ink);
+  color:var(--gold);
+  font-size:11.5px;
+  font-weight:900;
+  letter-spacing:.05em;
+  padding:4px 11px;
+  border-radius:8px;
+  margin-bottom:10px;
+}
+.metrics-list{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+.metric-row{
+  background:#f8fcff;
+  border:2px solid var(--ink);
+  border-radius:12px;
+  padding:8px 11px;
+}
+.metric-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:12.5px;
+  font-weight:900;
+  margin-bottom:5px;
+}
+.metric-val{
+  color:var(--accent-dark);
+  font-weight:900;
+}
+.metric-track{
+  height:10px;
+  background:var(--track);
+  border:1.5px solid var(--ink);
+  border-radius:99px;
+  overflow:hidden;
+}
+.metric-track i{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg, var(--gold), var(--type-color));
+  border-radius:99px;
+}
+.torisetsu-box{
+  margin-top:16px;
+  padding-top:14px;
+  border-top:2px dashed var(--line);
+}
+.torisetsu-list{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.torisetsu-row{
+  background:#fffdf6;
+  border:2px solid var(--ink);
+  border-left:5px solid var(--type-color);
+  border-radius:12px;
+  padding:9px 11px;
+  text-align:left;
+}
+.torisetsu-label{
+  display:inline-block;
+  font-size:11px;
+  font-weight:900;
+  color:var(--ink);
+  background:var(--type-pastel);
+  border:1.5px solid var(--ink);
+  border-radius:6px;
+  padding:1px 7px;
+  margin-bottom:4px;
+}
+.torisetsu-text{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.55;
+  color:var(--ink);
+}
+
+/* 相性カード */
+.compat{
+  margin-top:16px;
+  border-top:2px dashed var(--line);
+  padding-top:16px;
+  text-align:left;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.compat-card{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  background:#f8fcff;
+  border:2.5px solid var(--ink);
+  border-radius:14px;
+  padding:10px;
+}
+.compat-card.good{ background:#f1fbf5; }
+.compat-card.bad{ background:#fff4f5; }
+.compat-thumb{
+  width:58px;
+  height:58px;
+  flex-shrink:0;
+  border-radius:12px;
+  overflow:hidden;
+  border:2px solid var(--ink);
+  background:var(--track);
+}
+.compat-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.compat-info{ min-width:0; flex:1; }
+.compat-tag{
+  display:inline-block;
+  font-size:10.5px;
+  font-weight:900;
+  padding:1px 8px;
+  border-radius:6px;
+  border:1.5px solid var(--ink);
+  margin-bottom:4px;
+}
+.compat-card.good .compat-tag{ background:#b7f0cc; color:var(--ink); }
+.compat-card.bad .compat-tag{ background:#ffc2cb; color:var(--ink); }
+.compat-name{
+  display:block;
+  font-size:14px;
+  font-weight:900;
+  color:var(--ink);
+  line-height:1.35;
+}
+.compat-note{
+  display:block;
+  font-size:12px;
+  color:var(--sub);
+  font-weight:700;
+  line-height:1.48;
+  margin-top:2px;
+}
+
+/* シェア＆保存アクションブロック */
+.share-cta-box{
+  margin-top:18px;
+  text-align:center;
+}
+.share-call{
+  display:inline-block;
+  background:var(--ink);
+  color:var(--gold);
+  font-size:12.5px;
+  font-weight:900;
+  padding:4px 14px;
+  border-radius:99px;
+  letter-spacing:.05em;
+}
+.share-encourage{
+  margin:10px 0 12px;
+  background:rgba(255,255,255,.92);
+  border:2px dashed #9fc5d9;
+  border-radius:12px;
+  padding:9px 10px;
+  font-size:12px;
+  font-weight:800;
+  line-height:1.6;
+  color:var(--ink);
+  text-align:center;
+}
+.share-actions{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:10px;
+}
+.share-actions .btn{
+  margin-top:0;
+  font-size:15.5px;
+  padding:15px 12px;
+}
+.btn.x-post{
+  background:linear-gradient(180deg, #2d3e59 0%, var(--ink) 100%);
+  color:#ffffff;
+  box-shadow:0 5px 0 var(--accent);
+}
+.btn.x-post:active{
+  transform:translateY(3px);
+  box-shadow:0 2px 0 var(--accent);
+}
+.x-hint{
+  background:#ffffff;
+  border:2px solid var(--ink);
+  border-left:5px solid var(--accent);
+  border-radius:12px;
+  padding:8px 11px;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.55;
+  color:var(--ink);
+  text-align:left;
+}
+.x-hint.is-copied{ background:#eefbe8; border-left-color:#2c8a3e; }
+.x-hint.is-fallback{ background:#fff7df; border-left-color:var(--gold-dark); }
+.x-hint code{
+  background:rgba(30,44,66,.08);
+  padding:1px 5px;
+  border-radius:4px;
+  font-size:11px;
+  font-family:monospace;
+}
+#btn-share{ display:none; }
+.share-hint{ display:none; }
+.share-hint.is-visible{ display:block; }
+.share-cta-box.env-mobile #btn-share{ display:block; order:1; }
+.share-cta-box.env-mobile #share-hint{ order:2; }
+.share-cta-box.env-mobile #btn-x-post{ order:3; }
+.share-cta-box.env-mobile #btn-card{ order:4; }
+.share-cta-box.env-mobile #btn-x-image,
+.share-cta-box.env-mobile #x-hint{ display:none; }
+
+.card-preview-box{
+  display:none;
+  margin-top:16px;
+  text-align:center;
+  background:var(--card);
+  border:3px solid var(--ink);
+  border-radius:18px;
+  padding:14px;
+  box-shadow:5px 5px 0 var(--ink);
+}
+.card-preview-box img{
+  width:100%;
+  max-width:360px;
+  border-radius:14px;
+  border:2.5px solid var(--ink);
+  box-shadow:0 4px 14px rgba(0,0,0,.12);
+}
+
+/* 作者ブロック */
+.author-box{
+  margin-top:20px;
+  background:var(--card);
+  border:2.5px solid var(--ink);
+  border-radius:18px;
+  padding:16px 14px;
+  box-shadow:4px 4px 0 var(--ink);
+  text-align:left;
+}
+.author-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.author-head h2{ font-size:16px; font-weight:900; color:var(--ink); }
+.author-handle{
+  display:inline-block;
+  font-size:11.5px;
+  font-weight:900;
+  color:var(--ink);
+  background:var(--gold);
+  border:2px solid var(--ink);
+  padding:2px 10px;
+  border-radius:99px;
+  line-height:1.4;
+}
+.author-desc{ font-size:13px; font-weight:700; line-height:1.75; color:var(--ink); }
+.author-actions{ display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+.author-actions .btn{
+  margin-top:0;
+  font-size:14.5px;
+  padding:13px 14px;
+  text-decoration:none;
+  text-align:center;
+}
+
+/* 海獣図鑑 */
+.alltypes{
+  margin-top:26px;
+  background:rgba(255,255,255,.82);
+  border:2.5px solid var(--ink);
+  border-radius:20px;
+  padding:16px 10px 14px;
+  box-shadow:4px 4px 0 rgba(30,44,66,.12);
+}
+.alltypes h2{ font-size:17px; font-weight:900; text-align:center; }
+.alltypes p{
+  font-size:12px;
+  font-weight:700;
+  color:var(--sub);
+  text-align:center;
+  margin:4px 0 12px;
+}
+.grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:7px; }
+.grid-item{
+  background:#f4f9fc;
+  border:2px solid #b8cfe0;
+  border-radius:12px;
+  padding:4px 4px 6px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  position:relative;
+  transition:border-color .2s, transform .2s;
+}
+.grid-item.is-secret{
+  background:#f2f4f8;
+  border:2px dashed #9daabc;
+}
+.grid-item.got{
+  border:2.5px solid var(--ink);
+  background:#ffffff;
+  box-shadow:3px 3px 0 var(--accent);
+}
+.grid-item.is-rare-got{
+  border:2.5px solid var(--gold-dark);
+  background:#fffdf0;
+  box-shadow:3px 3px 0 var(--gold);
+}
+.grid-item.got::after{
+  content:"GET";
+  position:absolute;
+  top:-5px;
+  right:-4px;
+  background:var(--gold);
+  color:var(--ink);
+  font-size:8.5px;
+  font-weight:900;
+  padding:1px 5px;
+  border-radius:6px;
+  border:1.5px solid var(--ink);
+  z-index:2;
+}
+.grid-item.is-rare-got::after{
+  content:"RARE";
+  background:linear-gradient(135deg, #f8c838, #e0a00c);
+  border-color:var(--gold-dark);
+}
+.grid-thumb{
+  width:100%;
+  aspect-ratio:1/1;
+  border-radius:8px;
+  overflow:hidden;
+  background:var(--track);
+  border:1.5px solid rgba(30,44,66,.22);
+}
+.grid-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.grid-item small{
+  display:block;
+  font-size:9.5px;
+  font-weight:800;
+  letter-spacing:-.02em;
+  color:var(--sub);
+  margin-top:5px;
+  line-height:1.25;
+  overflow-wrap:anywhere;
+}
+.grid-item.got small{
+  color:var(--ink);
+  font-weight:900;
+}
+
+footer{
+  text-align:center;
+  color:var(--sub);
+  font-size:11px;
+  font-weight:700;
+  margin-top:28px;
+  line-height:1.85;
+}
+footer a{ color:var(--ink); }
+
+@media (max-width:360px){
+  .hero-sticker{ right:-8px; font-size:10px; }
+  .grid{ gap:5px; }
+}
+@media (prefers-reduced-motion:reduce){
+  .screen.on, #scr-result.on .result-hero{ animation:none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- トップ -->
+  <section id="scr-top" class="screen on">
+    <div class="hero">
+      <div class="hero-header">
+        <div class="noren-bar">🌊 職場・学校・日常のトリセツがわかる！全12タイプ 🌊</div>
+        <div>
+          <div class="hero-title-wrap">
+            <h1>職場・学校 海獣診断</h1>
+            <span class="hero-sticker">全12タイプ!</span>
+          </div>
+        </div>
+        <p class="subtitle">海獣たちの生態＆取扱説明書診断</p>
+      </div>
+      <div class="collage-board">
+        <div class="collage-rows" id="hero-collage"></div>
+        <div class="collage-teaser">✨ <b>11種の海獣たちが勢ぞろい！</b><br>実はもう1種「やさしい選択の先で出会える幻枠」が潜んでいるかも…？</div>
+      </div>
+      <p class="lead">12の質問（海面→浅瀬→深海の3章）に答えるだけで、<br>日常の振る舞いや本音を12種の海獣に例えて診断！<br>「取扱説明書」＆「もう一つの顔」もわかります。</p>
+    </div>
+    <button class="btn btn-hero" id="btn-start">🐬 診断をはじめる！</button>
+    <button class="btn resume-btn" id="btn-resume" style="display:none">つづきから再開する</button>
+    <p class="meta" id="meta-info"></p>
+    <div class="top-invite">
+      <b>🌊 友達や職場の仲間とも結果を比べよう！</b><br>
+      自分の海獣がわかったらXでシェアして、同僚やクラスメイトの海獣トリセツもチェックしてみてね！好相性のバディも見つかるかも🐟
+    </div>
+    <div class="alltypes">
+      <h2>海獣図鑑（<span id="got-count">0</span>/<span id="total-count">12</span>）</h2>
+      <p>11種の仲間を公開中！残り1種は見つけた人だけのシークレット</p>
+      <div class="grid" id="grid-top"></div>
+    </div>
+  </section>
+
+  <!-- 性別（任意・統計用） -->
+  <section id="scr-gender" class="screen">
+    <div class="quiz-panel">
+      <p class="q">はじめに、差し支えなければ<br>教えてください</p>
+      <p class="note">統計のためにだけ使います。結果には一切影響しません。<br>答えたくない場合はスキップできます。</p>
+      <div class="gender-opts">
+        <button class="opt" data-gender="female">女性</button>
+        <button class="opt" data-gender="male">男性</button>
+        <button class="opt" data-gender="other">その他</button>
+        <button class="opt" data-gender="skip">答えたくない（スキップ）</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 質問（3章・海の深さ進行） -->
+  <section id="scr-q" class="screen">
+    <div class="quiz-panel">
+      <div class="progress">
+        <div class="depth-strip">
+          <div class="depth-badges">
+            <span class="depth-chip" id="q-chapter-badge">Chapter 1 / 3｜海面</span>
+            <span class="depth-meter" id="q-depth">DEPTH 5m</span>
+          </div>
+          <div class="num"><span id="q-num">1</span> / <span id="q-total">12</span>（<span id="q-pct">0</span>%）</div>
+        </div>
+        <div class="bar"><i id="q-bar" style="width:0%"></i></div>
+        <div class="chapter-banner" id="q-chapter-banner"></div>
+      </div>
+      <p class="q" id="q-text"></p>
+      <div class="opts" id="q-opts"></div>
+      <button class="btn sub" id="btn-back" style="margin-top:16px">← もどる</button>
+    </div>
+  </section>
+
+  <!-- 結果 -->
+  <section id="scr-result" class="screen">
+    <div class="result-hero" id="r-hero">
+      <div class="result-banner" id="r-banner">
+        <span class="badge-pill" id="r-pill">診断結果</span>
+        <span class="label" id="r-banner-label">あなたの海獣タイプは…</span>
+      </div>
+      <div class="result-hero-body">
+        <div class="result-photo-stage">
+          <div class="avatar" id="r-avatar"><img id="r-img" src="" alt=""></div>
+          <div class="rare-stamp" id="r-rare-stamp" style="display:none">
+            <span id="r-stamp-title">EXTINCT LEGEND</span>
+            <small id="r-stamp-years">1741-1768</small>
+          </div>
+        </div>
+        <span class="result-group-tag" id="r-group"></span>
+        <div class="result-name-wrap">
+          <h2 id="r-name"></h2>
+        </div>
+        <p class="short-box" id="r-short"></p>
+        <div class="sub-type-box" id="r-sub-box"></div>
+      </div>
+    </div>
+
+    <div class="result-detail">
+      <div class="detail-head">▶ 職場・学校での生態＆トリビア</div>
+      <p class="desc" id="r-desc"></p>
+      <div class="metrics-box" id="r-metrics"></div>
+      <div class="torisetsu-box" id="r-torisetsu"></div>
+      <div class="compat" id="r-compat"></div>
+    </div>
+
+    <div class="share-cta-box" id="share-cta-box">
+      <span class="share-call">＼ 結果をみんなに見せよう！ ／</span>
+      <p class="share-encourage">Xにシェアして職場や学校の仲間にも教えてみよう！<br>みんなの海獣タイプや取扱説明書もわかるかも🐟</p>
+      <div class="share-actions">
+        <button type="button" class="btn x-post" id="btn-x-post">𝕏 Xで結果を投稿する</button>
+        <button type="button" class="btn" id="btn-x-image">📋 カード画像をコピーしてXへ</button>
+        <p class="x-hint" id="x-hint" aria-live="polite"></p>
+        <button type="button" class="btn" id="btn-share">📤 結果をシェア</button>
+        <p class="x-hint is-fallback share-hint" id="share-hint" aria-live="polite"></p>
+        <button type="button" class="btn secondary" id="btn-card">📸 結果カードを画像で保存</button>
+      </div>
+    </div>
+
+    <div id="card-preview" class="card-preview-box">
+      <img id="card-img" alt="結果カード">
+      <p class="note">画像を長押し（PCでは右クリック）でも保存できます</p>
+      <a id="card-dl" class="btn" href="#" download style="text-decoration:none;">⬇ この画像をダウンロード</a>
+    </div>
+
+    <button class="btn sub" id="btn-retry">🔄 もう一度診断する</button>
+
+    <section class="author-box" aria-labelledby="author-title">
+      <div class="author-head">
+        <h2 id="author-title">この診断を作った人</h2>
+        <span class="author-handle">@Tosh1000950</span>
+      </div>
+      <p class="author-desc">診断をいろいろ作って、少しずつ増やしています。他の診断も遊んでみてね。新作をいち早く知りたい人は、フォローしてもらえると嬉しいです。</p>
+      <div class="author-actions">
+        <a class="btn x-post" href="https://twitter.com/intent/follow?screen_name=Tosh1000950" target="_blank" rel="noopener noreferrer">Xでフォローする</a>
+        <a class="btn sub" href="https://tosh1000950.github.io/shindan/">他の診断も見る</a>
+      </div>
+    </section>
+
+    <div class="alltypes">
+      <h2>海獣図鑑（<span id="got-count2">0</span>/<span id="total-count2">12</span>）</h2>
+      <p>11種の仲間を公開中！残り1種は見つけた人だけのシークレット</p>
+      <div class="grid" id="grid-result"></div>
+    </div>
+  </section>
+
+  <footer>
+    エンタメ診断です。結果は気軽に楽しんでください。<br>
+    匿名の統計（結果の種類など）を今後の改善に利用しています。<br>
+    <a href="../../">Tosh1 トップへ</a>
+  </footer>
+</div>
+
+<script>
+"use strict";
+const DATA = {
+  "meta": {
+    "id": "sea-beast",
+    "title": "職場学校海獣診断",
+    "displayTitle": "職場・学校 海獣診断",
+    "subtitle": "海獣たちの生態＆取扱説明書診断",
+    "description": "12の質問に答えるだけで、日常の振る舞いや本音を12種の海獣に例えて診断！あなたの「取扱説明書」と「もう一つの顔」、好相性もわかる性格診断です。",
+    "ogDescription": "12の質問でわかる、あなたの海獣タイプと取扱説明書！もう一つの顔＆やさしい人にだけ出会える幻枠「ステラーカイギュウ」も潜んでいるかも…？",
+    "baseUrl": "https://tosh1000950.github.io/shindan/sea-beast/",
+    "shareBaseUrl": "https://tosh1000950.github.io/shindan/sea-beast/share/",
+    "portalUrl": "https://tosh1000950.github.io/shindan/",
+    "ga4Id": "G-ZY9E6YLPBM",
+    "statsUrl": "https://script.google.com/macros/s/AKfycbzywRRO-oaAFc4HR1jTKqv-6asGxOiKlzzYMn0hQ8-5eLjy89kFb0w4KzxlhnwjWeoqGg/exec",
+    "hashtag": "#職場学校海獣診断",
+    "authorHandle": "@Tosh1000950",
+    "followUrl": "https://twitter.com/intent/follow?screen_name=Tosh1000950",
+    "shareFollowLine": "他の診断も作ってます！新作をいち早く知りたい人は @Tosh1000950 をフォローしてね",
+    "chapters": [
+      {
+        "id": 1,
+        "name": "海面",
+        "en": "Surface",
+        "depth": "DEPTH 5m",
+        "badge": "Chapter 1 / 3｜海面",
+        "note": "初対面やピンチの場での立ち位置を探ります"
+      },
+      {
+        "id": 2,
+        "name": "浅瀬",
+        "en": "Shallows",
+        "depth": "DEPTH 40m",
+        "badge": "Chapter 2 / 3｜浅瀬",
+        "note": "仲間との距離感やいつもの役割が見えてきます"
+      },
+      {
+        "id": 3,
+        "name": "夕凪と深海",
+        "en": "Calm & Deep",
+        "depth": "DEPTH 150m",
+        "badge": "Chapter 3 / 3｜夕凪と深海",
+        "note": "ひとりの時間や大切にしている本音に潜ります"
+      }
+    ],
+    "scoring": {
+      "mode": "hybrid_normalized",
+      "typeWeight": 0.85,
+      "groupWeight": 0.15,
+      "mainPts": 3.0,
+      "subPts": 0.5,
+      "groupMainPts": 2,
+      "groupSubPts": 1,
+      "normalTypeDenom": 14.0,
+      "groupDenom": 24.0
+    },
+    "rareGate": {
+      "typeId": "kaiju",
+      "minPeaceGate": 7,
+      "maxPeaceGate": 11,
+      "kaijuTypeDenom": 14.5,
+      "badgeText": "幻枠レア",
+      "stampTitle": "EXTINCT LEGEND",
+      "stampYears": "1741-1768",
+      "rateText": "伝説の幻枠"
+    }
+  },
+  "groups": [
+    {
+      "id": "leader",
+      "name": "統率系",
+      "color": "#2f6fb3",
+      "badgeBg": "#e3f0ff"
+    },
+    {
+      "id": "loved",
+      "name": "愛され系",
+      "color": "#d65a7b",
+      "badgeBg": "#ffe8ef"
+    },
+    {
+      "id": "unique",
+      "name": "個性派系",
+      "color": "#7b5eb5",
+      "badgeBg": "#efe9ff"
+    },
+    {
+      "id": "mypace",
+      "name": "マイペース系",
+      "color": "#2b8f74",
+      "badgeBg": "#e2f7f0"
+    }
+  ],
+  "typeOrder": [
+    "orca",
+    "todo",
+    "zatto",
+    "iruka",
+    "beluga",
+    "rakko",
+    "seiuchi",
+    "ikkaku",
+    "kaiju",
+    "gomafu",
+    "jugon",
+    "nezumi"
+  ],
+  "collageOrder": [
+    "orca",
+    "todo",
+    "zatto",
+    "iruka",
+    "beluga",
+    "rakko",
+    "seiuchi",
+    "ikkaku",
+    "gomafu",
+    "jugon",
+    "nezumi"
+  ],
+  "types": {
+    "orca": {
+      "id": "orca",
+      "name": "シャチ",
+      "group": "統率系",
+      "groupId": "leader",
+      "isRare": false,
+      "color": "#2b6cb0",
+      "pastel": "#d1edfe",
+      "short": "静かな海面の下で、すでに10手先まで泳いでいる司令塔",
+      "long": "群れごとに独自の方言を持ち、緻密な連携で海の頂点に立つシャチのように、あなたも場の空気と人間関係を瞬時に読み切るスマートな戦略家です。クールで余裕があるように見えますが、実は「自分のホームや仲間」と認めた相手に対しては驚くほど情が厚く、裏では抜かりなく準備を重ねている隠れ努力家。感情で騒ぐより静かな実力で結果を出す姿勢が、知らず知らず周囲の信頼を集めています。",
+      "torisetsu": {
+        "env": "目的がハッキリしていて、自分の裁量で動けるプロジェクト",
+        "ask": "「ここ、あなたの判断に任せたい」と腕を信頼してストレートに委ねる",
+        "leave": "見通しもなく根性論だけで走り出そうとしている会議の直後（頭の中でため息をついています）"
+      },
+      "metrics": {
+        "drive": 5,
+        "harmony": 3,
+        "myworld": 4
+      },
+      "subLine": "心の奥では常に状況を俯瞰し、一番スマートな一手を選ぶシャチ流の冷静さも隠し持っています。",
+      "good": "ikkaku",
+      "goodNote": "静かな知性同士で無駄なく噛み合う無敵バディ",
+      "bad": "zatto",
+      "badNote": "大らかさに計画を揺さぶられがち"
+    },
+    "todo": {
+      "id": "todo",
+      "name": "トド",
+      "group": "統率系",
+      "groupId": "leader",
+      "isRare": false,
+      "color": "#c76b18",
+      "pastel": "#ffdfb3",
+      "short": "迷っている全員の背中を、勢いごと前へ押す頼れる親分肌",
+      "long": "体重1トン級にも達する圧倒的な迫力と、荒波の岩場でも臆せず陣取るトドさながら、停滞した現場に飛び込んで道をこじ開ける突破力の持ち主です。細かい理屈をこねるより「まずやってみよう」と体を動かすエネルギーにあふれ、実は後輩や身近な人が困っていると放っておけない熱い人情派。少し声が大きく見えたり急ぎ足になったりする不器用さすら、周りからは「安心感の象徴」として愛されています。",
+      "torisetsu": {
+        "env": "スピード勝負の立ち上げ現場や、誰かのひと言待ちで止まっているチーム",
+        "ask": "「ここ一番、力を貸してほしい！」とシンプルかつ熱量高めに頼る",
+        "leave": "せっかく勢いに乗って動いた直後に「やっぱり元に戻すかも」と延々保留にされたとき"
+      },
+      "metrics": {
+        "drive": 5,
+        "harmony": 4,
+        "myworld": 2
+      },
+      "subLine": "いざという場面では迷わず先頭に立って周囲を引っ張る、トド譲りの男前な度胸が顔を出します。",
+      "good": "beluga",
+      "goodNote": "熱い推進力にやさしい調整力が重なり合う名コンビ",
+      "bad": "orca",
+      "badNote": "冷静な正論に一歩先を越されがち"
+    },
+    "zatto": {
+      "id": "zatto",
+      "name": "ザトウクジラ",
+      "group": "統率系",
+      "groupId": "leader",
+      "isRare": false,
+      "color": "#4f54a8",
+      "pastel": "#dbdbfd",
+      "short": "気づけばみんなの盾になって笑っている、海の大きな守り手",
+      "long": "数千キロもの海を旅して美しい歌を響かせ、ときには仲間との呼吸を合わせて大きな狩りもこなすザトウクジラ。野生では別の生き物の近くに現れて結果的に守るような動きが観察され、その意図をめぐって研究者の間でも議論が続くほど不思議な包容力を持つ存在です。あなたも小さな損得勘定にとらわれず、気づけば誰かのフォロー役を買って出てしまうスケールの大きな優しさの持ち主。大らかすぎて細かい予定をうっかり忘れがちなところも、あなたの魅力の一部です。",
+      "torisetsu": {
+        "env": "伸び伸びと意見を出し合える、オープンで風通しのよい場",
+        "ask": "「細かいことはあとで整えるから、まず全体の力になって！」と大きく頼む",
+        "leave": "重箱の隅をつつくような細かいルールチェックばかり続く一日"
+      },
+      "metrics": {
+        "drive": 4,
+        "harmony": 5,
+        "myworld": 3
+      },
+      "subLine": "細かい利害よりも「みんなが大きく笑えるか」を自然に優先してしまう、ザトウクジラのような器の広さも持ち味です。",
+      "good": "kaiju",
+      "goodNote": "深い包容力同士で言葉がなくても安心できる関係",
+      "bad": "orca",
+      "badNote": "クールな計算に少し気圧されがち"
+    },
+    "iruka": {
+      "id": "iruka",
+      "name": "イルカ",
+      "group": "愛され系",
+      "groupId": "loved",
+      "isRare": false,
+      "color": "#238b6e",
+      "pastel": "#dffdeb",
+      "short": "名前を呼ぶように空気をほどく、水面の明るい太陽",
+      "long": "仲間同士を固有のホイッスル音で呼び合い、エコーロケーションで周囲の気配を素早くキャッチする（ハンドウイルカのような）高い社交性そのままに、あなたがいるだけで場の会話がパッと明るくなります。相手のテンションや話題の切れ目に気づくのがとても早く、初対面同士をつなぐ天性の橋渡し役。そのぶん、陰でひとり分の充電が切れるほど気を遣いすぎていることもあるので、ときどき「気楽でいいよ」と言ってくれる人のそばが大切です。",
+      "torisetsu": {
+        "env": "人との会話やリアクションが飛び交う、にぎやかなチームや企画",
+        "ask": "「あなたがいると絶対楽しくなるから！」とムード作りへの期待を伝える",
+        "leave": "盛り上げ役をやりきって帰宅したあと、無音でお布団に沈みたい夜"
+      },
+      "metrics": {
+        "drive": 4,
+        "harmony": 5,
+        "myworld": 2
+      },
+      "subLine": "実は場の温度を上げるのがとても上手で、必要な瞬間にはイルカのように明るいパスをスッと回せます。",
+      "good": "rakko",
+      "goodNote": "陽気な明るさとマイペースな器用さが疲れず続く仲",
+      "bad": "todo",
+      "badNote": "ストレートな熱量に圧倒されがち"
+    },
+    "beluga": {
+      "id": "beluga",
+      "name": "ベルーガ",
+      "group": "愛され系",
+      "groupId": "loved",
+      "isRare": false,
+      "color": "#d1547c",
+      "pastel": "#fed4e3",
+      "short": "やわらかな言葉の音色で、尖った空気まで丸くする海の調停者",
+      "long": "氷の海で豊かに鳴き声を操ることから「海のカナリア」と呼ばれ、柔らかな首と表情豊かな姿で親しまれるベルーガタイプ。あなたは誰かの小さな違和感や寂しさをそっと拾い上げ、角を立てずに場を和ませる名人です。自分から激しく前に出なくても、不思議とあなたがいるグループの居心地が抜群によくなるはず。ただ、みんなの機嫌を気にしすぎて自分の本音だけを後回しにしがちなので、たまには小さなわがままを口にしても大丈夫です。",
+      "torisetsu": {
+        "env": "お互いを尊重しながら丁寧に対話できる、あたたかい人間関係",
+        "ask": "「あなたの柔らかい言い方だとみんな安心するんだよね」と感謝を添える",
+        "leave": "誰かが感情的にぶつかり合う板挟みの役を頼まれてしまった直後"
+      },
+      "metrics": {
+        "drive": 2,
+        "harmony": 5,
+        "myworld": 3
+      },
+      "subLine": "相手の気持ちの温度に敏感で、ベルーガのように角の取れたやさしい言葉で場をつなぐ一面も輝いています。",
+      "good": "todo",
+      "goodNote": "力強い背中をやわらかく支えて最高の力を引き出せる相手",
+      "bad": "nezumi",
+      "badNote": "静かすぎて本音が読めずソワソワ"
+    },
+    "rakko": {
+      "id": "rakko",
+      "name": "ラッコ",
+      "group": "愛され系",
+      "groupId": "loved",
+      "isRare": false,
+      "color": "#c97828",
+      "pastel": "#feeccf",
+      "short": "お気に入りの石と美学を大切に抱える、マイワールド職人",
+      "long": "入念に毛皮を手入れして冷たい海を生き抜き、お気に入りの石を脇のポケットに大切そうにしまいながら手先器用に貝を割るラッコのように、あなたは愛らしい見た目の中に「譲れないこだわりの技術と習慣」をしっかり持っています（もちろん予想外のトラブルには意外と柔軟に対応できる器用さも持ち合わせています）。ベタベタしすぎない適度な距離感が心地よく、海藻にくるまって眠るように自分だけの安心ルールを整えているときが一番輝きます。",
+      "torisetsu": {
+        "env": "ひとりの作業領域が保たれ、丁寧な仕事ぶりやこだわりを喜んでもらえる環境",
+        "ask": "「この部分、あなたのセンスと手先の器用さで仕上げてほしい」と具体的に任せる",
+        "leave": "自分の作業リズムや大事なマイルーティンを、理由もなく何度も中断されたとき"
+      },
+      "metrics": {
+        "drive": 3,
+        "harmony": 3,
+        "myworld": 5
+      },
+      "subLine": "自分のリズムと「これだけは丁寧にやりたい」というこだわりを大切にする、ラッコ仕込みの職人気質ものぞきます。",
+      "good": "iruka",
+      "goodNote": "適度な距離のまま笑顔で楽しく噛み合える心地よい相棒",
+      "bad": "iruka",
+      "badNote": "にぎやかなノリにペースを乱されがち"
+    },
+    "seiuchi": {
+      "id": "seiuchi",
+      "name": "セイウチ",
+      "group": "個性派系",
+      "groupId": "unique",
+      "isRare": false,
+      "color": "#8d5a42",
+      "pastel": "#edddd4",
+      "short": "見た目の迫力より何倍も繊細に、ヒゲで真実を探り当てる渋い名匠",
+      "long": "立派なキバは冷たい氷へ這い上がるピッケルのように堂々と使いこなしつつ、実際の仕事では400〜700本もの敏感な口ヒゲで海底の獲物を正確に探り当てるセイウチ。あなたも「どっしり動じない貫禄」の奥に、並外れた観察眼と職人のような細やかさを隠し持っています。お世辞や表面のテンションでは動かないぶん、一度心を許して肩を並べて休息を許した仲間には、氷の上で寄り添い合うように揺るぎない誠実さを注ぎます。",
+      "torisetsu": {
+        "env": "小手先の流行より、確かな中身と粘り強さが評価される場",
+        "ask": "見栄や飾りを抜きにして「実はこういう理由で困っていて」と本音で相談する",
+        "leave": "中身の伴わない大げさな褒め言葉で、とりあえず急かされたとき"
+      },
+      "metrics": {
+        "drive": 3,
+        "harmony": 3,
+        "myworld": 4
+      },
+      "subLine": "雰囲気に流されず、セイウチの鋭敏なヒゲのように本質を静かに嗅ぎ分ける渋い判断力も備わっています。",
+      "good": "nezumi",
+      "goodNote": "口数少なくても観察眼の鋭さで静かに通じ合える組み合わせ",
+      "bad": "iruka",
+      "badNote": "フットワークの軽さに目が回りそう"
+    },
+    "ikkaku": {
+      "id": "ikkaku",
+      "name": "イッカク",
+      "group": "個性派系",
+      "groupId": "unique",
+      "isRare": false,
+      "color": "#7f52a8",
+      "pastel": "#efdafd",
+      "short": "凍る海の奥底をひとり究め、気づけば誰より深い答えを持つ探求者",
+      "long": "氷のわずかな隙間から冷たい海の深みへと静かに潜り、周囲の変化を敏感に感じ取る螺旋の角を持つことから「海のユニコーン」とも呼ばれるイッカクタイプ。みんなが同じ話題で盛り上がっているときも、あなたは一歩引いた角度から「それって本当はこうじゃない？」という鋭い視点を見つけています。普段は無口やマイペースに見られがちですが、いざ自分の専門領域や好きなテーマが話題に上ると、誰よりも深い知識と美学で静かに周りを驚かせます。",
+      "torisetsu": {
+        "env": "同調圧力が少なく、自分のペースでリサーチや思考を深掘りできる場所",
+        "ask": "「他の人が見落としがちな穴場視点、ぜひ教えてほしい」と知性を頼る",
+        "leave": "「理由はいいからみんなと同じように盛り上がって」と浅いノリを強要されたとき"
+      },
+      "metrics": {
+        "drive": 3,
+        "harmony": 2,
+        "myworld": 5
+      },
+      "subLine": "流氷の隙間から深海へ潜るイッカクのように、みんなと違う角度から核心を突く独自性も光っています。",
+      "good": "orca",
+      "goodNote": "目的を共有できれば最強の参謀と司令塔になる知的ペア",
+      "bad": "beluga",
+      "badNote": "おしゃべりが楽しくて思考が脱線しがち"
+    },
+    "kaiju": {
+      "id": "kaiju",
+      "name": "ステラーカイギュウ",
+      "group": "個性派系",
+      "groupId": "unique",
+      "isRare": true,
+      "color": "#b8860b",
+      "pastel": "#eefdc5",
+      "short": "ただそこにいてくれるだけで海の波が凪ぐ、伝説のやさしい巨人",
+      "long": "1741年に博物学者ステラーによって記録され、穏やかで警戒心が低く仲間を思いやるように寄り添ったと（※当時の観察記に）伝えられながら、わずか約27年後には姿を消してしまった幻の巨獣・ステラーカイギュウ。そのレアな運命を今の時代に引き当てたあなたは、競争や駆け引きに染まらない希少な優しさの持ち主です。目立とうとしなくても、ただそばにいて話を聞いてくれるだけで周囲のトゲが抜けていく——そんな絶滅危惧種級にあたたかい安心感が、あなたの最大の才能です。",
+      "torisetsu": {
+        "env": "誰かを蹴落とす必要がなく、穏やかなペースでお互いを労わり合える場所",
+        "ask": "強い口調で急かさず、「ゆっくりで大丈夫だから力を貸してもらえる？」と優しく声をかける",
+        "leave": "誰かが誰かを責めたり、冷たい言葉が飛び交ったりする空間に長く居続けたあと"
+      },
+      "metrics": {
+        "drive": 2,
+        "harmony": 5,
+        "myworld": 4
+      },
+      "subLine": "争いよりまず安心をそっと手渡したくなる、伝説のステラーカイギュウ級の深い優しさも根底に流れています。",
+      "good": "zatto",
+      "goodNote": "大きな愛と安心感で何も言わずに守り合える理想のペア",
+      "bad": "todo",
+      "badNote": "勢いの良さに遠慮しすぎて圧倒されがち"
+    },
+    "gomafu": {
+      "id": "gomafu",
+      "name": "ゴマフアザラシ",
+      "group": "マイペース系",
+      "groupId": "mypace",
+      "isRare": false,
+      "color": "#4474a8",
+      "pastel": "#d7e9fe",
+      "short": "日だまりの上で丸くなりながら、ちゃんと自分の快適さだけは外さない癒やし上手",
+      "long": "氷の上でごろんと丸くなって日向ぼっこを楽しむゴマフアザラシのように、周囲がバタバタしていても「まあ、お茶でも飲もうよ」と思わせる無敵のゆるやかさを持っています。おっとりのほほんと見える一方で、実は興味を惹かれたものや水の中での自分の得意分野では意外と器用な好奇心を見せることも。無理に競って心をすり減らすより、「今日もそこそこご機嫌でいられるか」を自然に守れる、現代社会で一番長生きできそうなマイペースの達人です。",
+      "torisetsu": {
+        "env": "ギスギスした競争がなく、のびのびと自分のリズムで過ごせる安心環境",
+        "ask": "「これお願いできる？ お礼に美味しいおやつ持ってくるね」と気負わせず頼む",
+        "leave": "分刻みの予定詰め込みや、ピリピリした空気の中で即断を求められるとき"
+      },
+      "metrics": {
+        "drive": 2,
+        "harmony": 4,
+        "myworld": 5
+      },
+      "subLine": "忙しいときほど力を抜いて丸くなれる、ゴマフアザラシみたいな脱力スキルも密かにあなたを助けています。",
+      "good": "jugon",
+      "goodNote": "何もしない休日さえ最高に贅沢に楽しめる究極の凪コンビ",
+      "bad": "iruka",
+      "badNote": "明るい輪へ引っ張り出されがち"
+    },
+    "jugon": {
+      "id": "jugon",
+      "name": "ジュゴン",
+      "group": "マイペース系",
+      "groupId": "mypace",
+      "isRare": false,
+      "color": "#4f8f34",
+      "pastel": "#defac3",
+      "short": "争いの波から一歩降りて、自分の海草畑を愛するスローライフの賢者",
+      "long": "あたたかな浅瀬でのんびりと海草を食べ歩き、人魚伝説のモデルともいわれるほど穏やかで争いを好まないジュゴン。あなたも他人のスピードや世間の焦りに「自分は自分だしな」と微笑んで距離を取れる、芯の強いマイペースな平和主義者です。一見スローに見えても、本当に心地よい暮らし方や好きな時間の守り方には一切ブレない賢さを持っています。急かされなければコツコツ丁寧に海草の道を耕すように、気づけば確かな足跡を残しているタイプです。",
+      "torisetsu": {
+        "env": "自分のペースや生活リズムを尊重してくれる、日だまりのような職場・友人関係",
+        "ask": "余裕ある締切を先に伝えて、「ゆっくりあなたのペースで大丈夫」と任せる",
+        "leave": "「早く早く！」と意味のないスピード競争に巻き込まれそうになるとき"
+      },
+      "metrics": {
+        "drive": 1,
+        "harmony": 4,
+        "myworld": 5
+      },
+      "subLine": "周囲の騒がしさに急かされず、自分の心地よいペースを保ち続けるジュゴン譲りの穏やかさも持っています。",
+      "good": "gomafu",
+      "goodNote": "無理せず心地よい時間を分かち合える、海いちばんの癒やしペア",
+      "bad": "orca",
+      "badNote": "スピーディな正論に慌てさせられがち"
+    },
+    "nezumi": {
+      "id": "nezumi",
+      "name": "ネズミイルカ",
+      "group": "マイペース系",
+      "groupId": "mypace",
+      "isRare": false,
+      "color": "#68529e",
+      "pastel": "#eae1fb",
+      "short": "目立たない場所から気配を消し、実は誰より細かく支えている静かな俊足",
+      "long": "クジラ・イルカ類の中でも小柄でシャイな体つきながら、高周波のクリック音で周囲を精密に探り、いざとなればスッと素早く泳ぎ抜けるネズミイルカタイプ。あなたは前に出て自己アピールするより、人混みから一歩引いた静かな位置で「誰も気づいていないほころび」に真っ先に気づける縁の下のスペシャリストです。控えめでおとなしそうに見られても、内側の処理スピードと観察眼はかなり俊敏。騒がしい場所を苦手とする分、少数の信頼できる相手といるときが一番素顔が出ます。",
+      "torisetsu": {
+        "env": "大声でアピールする人より、静かな気配りや正確な仕事がきちんと届く環境",
+        "ask": "大勢のチャットではなく個別メッセージで、「いつも細かいところ助かってます」と静かに頼む",
+        "leave": "予告なしの大人数飲み会や、いきなり全員の前で一言コメントを求められたとき"
+      },
+      "metrics": {
+        "drive": 3,
+        "harmony": 3,
+        "myworld": 5
+      },
+      "subLine": "一歩引いた場所から全体をよく観察し、静かに正確さを効かせるネズミイルカ気質も顔を覗かせています。",
+      "good": "seiuchi",
+      "goodNote": "派手さより中身と観察眼でリスペクトし合える静かな実力派ペア",
+      "bad": "iruka",
+      "badNote": "まぶしすぎる社交性に消耗しがち"
+    }
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "chapter": 1,
+      "text": "初めましてが混ざる集まりや新しいチーム。始まって最初の5分、あなたはまずどう動く？",
+      "choices": [
+        {
+          "code": "A",
+          "text": "緊張していそうな人の近くで、ゆったり頷いたりやわらかい相槌を打って、場のトゲトゲ感をそっと溶かす",
+          "main": "kaiju",
+          "sub": "zatto",
+          "gate": 2
+        },
+        {
+          "code": "B",
+          "text": "全体の中で「誰がどう動きそうか」を静かに見定めながら、自分の力が一番出しやすい持ち場を頭の中で確保する",
+          "main": "orca",
+          "sub": "rakko",
+          "gate": 0
+        },
+        {
+          "code": "C",
+          "text": "自分から明るく挨拶してちょっとした雑談を振り、場のテンションを早めに温めていく",
+          "main": "iruka",
+          "sub": "beluga",
+          "gate": 0
+        },
+        {
+          "code": "D",
+          "text": "端のほうで落ち着ける定位置をまず確保して、全体の雰囲気が掴めるまで静かに様子を眺める",
+          "main": "gomafu",
+          "sub": "nezumi",
+          "gate": 0
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "chapter": 1,
+      "text": "話し合いや会議で意見が割れて、空気が少しピリピリし始めた瞬間。あなたの反応は？",
+      "choices": [
+        {
+          "code": "A",
+          "text": "「そろそろここを決めようか」と腹をくくって声を張り、曖昧な流れをグッと前へ押し出す",
+          "main": "todo",
+          "sub": "zatto",
+          "gate": 0
+        },
+        {
+          "code": "B",
+          "text": "双方の言い分を「つまりこういうことですよね」と丸い言葉で言い換えて、お互いが引きやすい空気をつくる",
+          "main": "beluga",
+          "sub": "kaiju",
+          "gate": 1
+        },
+        {
+          "code": "C",
+          "text": "勢いや声の大きさに流されず、「で、一番大事な論点はどこ？」と落ち着いて核心だけを確かめる",
+          "main": "seiuchi",
+          "sub": "ikkaku",
+          "gate": 0
+        },
+        {
+          "code": "D",
+          "text": "正直こういう張りつめた空気は消耗するので、嵐が過ぎるまで一歩引いて静かにやり過ごす",
+          "main": "nezumi",
+          "sub": "jugon",
+          "gate": 0
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "chapter": 1,
+      "text": "チームや友人との企画で、思いがけないアクシデント発生！最初に出る行動は？",
+      "choices": [
+        {
+          "code": "A",
+          "text": "「よし、動くぞ！」とまず先陣を切って手を動かし、周りにもテキパキと声をかけて巻き込む",
+          "main": "todo",
+          "sub": "iruka",
+          "gate": 0
+        },
+        {
+          "code": "B",
+          "text": "大騒ぎする前に自分の手元で片づけられるパーツを黙々と直し、手際よく突破口を整える",
+          "main": "rakko",
+          "sub": "ikkaku",
+          "gate": 0
+        },
+        {
+          "code": "C",
+          "text": "一度どっしり腰を据え、何がどう詰まっているのか全体像をクールに洗い出してから手を打つ",
+          "main": "seiuchi",
+          "sub": "orca",
+          "gate": 0
+        },
+        {
+          "code": "D",
+          "text": "「慌てても仕方ないしね」と呼吸を整えつつ、目の前のいちばん穏便な対処からゆっくり片づける",
+          "main": "jugon",
+          "sub": "gomafu",
+          "gate": 0
+        }
+      ]
+    },
+    {
+      "id": "Q4",
+      "chapter": 1,
+      "text": "複数人のチャットやグループLINEがワイワイ動いているとき、あなたの画面と動き方は？",
+      "choices": [
+        {
+          "code": "A",
+          "text": "みんなが盛り上がっているのを温かく見守りつつ、誰かが困ったときや節目で「それいいね！」と大きな一言を添える",
+          "main": "zatto",
+          "sub": "iruka",
+          "gate": 0
+        },
+        {
+          "code": "B",
+          "text": "スルーされる人が出ないように、スタンプや温かいひと言をテンポよく返して場の温度を保つ",
+          "main": "beluga",
+          "sub": "todo",
+          "gate": 0
+        },
+        {
+          "code": "C",
+          "text": "普段はあまり連投しないけれど、論点がズレたときや誰も気づいていない情報があるときだけピンポイントで投下する",
+          "main": "ikkaku",
+          "sub": "seiuchi",
+          "gate": 0
+        },
+        {
+          "code": "D",
+          "text": "基本は既読で流れを穏やかに把握しておいて、自分に関わる返信だけを簡潔かつ丁寧に返す",
+          "main": "nezumi",
+          "sub": "gomafu",
+          "gate": 0
+        }
+      ]
+    },
+    {
+      "id": "Q5",
+      "chapter": 2,
+      "text": "後輩や友人が「ちょっと聞いてもらえますか…」と悩んで近づいてきた。どんなふうに向き合う？",
+      "choices": [
+        {
+          "code": "A",
+          "text": "話の要点を素早く整理して、「まずここから手をつけるといいかも」と一番効く解決ルートを一緒に組む",
+          "main": "orca",
+          "sub": "ikkaku",
+          "gate": 0
+        },
+        {
+          "code": "B",
+          "text": "ベタベタ踏み込みすぎず、「そういう日もあるよね〜」と同じ空間で手を動かしながら気楽に話を聞く",
+          "main": "rakko",
+          "sub": "seiuchi",
+          "gate": 0
+        },
+        {
+          "code": "C",
+          "text": "アドバイスを急がず、まずは「それはしんどかったね」と相手の気持ちをそのまま受け止めて安心させる",
+          "main": "kaiju",
+          "sub": "beluga",
+          "gate": 2
+        },
+        {
+          "code": "D",
+          "text": "温かい飲み物でも勧めながら、急かさずのんびり相手のペースで言葉が出てくるのを待つ",
+          "main": "jugon",
+          "sub": "nezumi",
+          "gate": 0
+        }
+      ]
+    },
+    {
+      "id": "Q6",
+      "chapter": 2,
+      "text": "「みんなで旅行やイベントをやろう！」と決まったとき、気づいたら引き受けている役回りは？",
+      "choices": [
+        {
+          "code": "A",
+          "text": "「この日で行くよ！」と日程をバシッと決めたり、みんなの背中を力強く押して実現させる旗振り役",
+          "main": "todo",
+          "sub": "zatto",
+          "gate": 0
+        },
+        {
+          "code": "B",
+          "text": "参加メンバー全員の希望を楽しくすくい上げて、当日までのワクワク感をつなぐムード＆連絡係",
+          "main": "iruka",
+          "sub": "beluga",
+          "gate": 0
+        },
+        {
+          "code": "C",
+          "text": "アクセスの最適ルートや穴場スポット、混雑・雨天時の代替案など、見落とされがちな裏の攻略係",
+          "main": "ikkaku",
+          "sub": "orca",
+          "gate": 0
+        },
+        {
+          "code": "D",
+          "text": "決まったプランに「楽しみすぎる！」と無邪気に乗りつつ、当日はのほほんと場の空気を和ませる癒やし枠",
+          "main": "gomafu",
+          "sub": "jugon",
+          "gate": 0
+        }
+      ]
+    },
+    {
+      "id": "Q7",
+      "chapter": 2,
+      "text": "ちょっとクセは強いけれど腕は立つ先輩・同僚とペアを組むことに。どう付き合う？",
+      "choices": [
+        {
+          "code": "A",
+          "text": "相手のアクの強さも「味があって面白い」と大らかに面白がり、広い器で受け止めて一緒に大きな仕事を転がす",
+          "main": "zatto",
+          "sub": "iruka",
+          "gate": 0
+        },
+        {
+          "code": "B",
+          "text": "お互いの領域に踏み込みすぎず心地よい距離を保ちつつ、自分の得意パートの質をしっかり合わせていく",
+          "main": "rakko",
+          "sub": "jugon",
+          "gate": 0
+        },
+        {
+          "code": "C",
+          "text": "小手先でごまかさずドーンと構えて正面から付き合い、折に触れてじっくり本音や仕事の流儀を語り合う",
+          "main": "seiuchi",
+          "sub": "kaiju",
+          "gate": 0
+        },
+        {
+          "code": "D",
+          "text": "相手のペースに巻き込まれて疲れないよう礼儀正しく距離を取り、自分の作業ペースを淡々と守り抜く",
+          "main": "gomafu",
+          "sub": "nezumi",
+          "gate": 0
+        }
+      ]
+    },
+    {
+      "id": "Q8",
+      "chapter": 2,
+      "text": "自分の頑張りや気配りが褒められたとき、心の中で思わずグッとくるひと言はどれ？",
+      "choices": [
+        {
+          "code": "A",
+          "text": "「さすがのクオリティ。あなたに任せたら外さないって信頼してるよ」",
+          "main": "orca",
+          "sub": "seiuchi",
+          "gate": 0
+        },
+        {
+          "code": "B",
+          "text": "「あなたがいてくれると、この場そのものがすごく心地よく回るんだよね」",
+          "main": "beluga",
+          "sub": "rakko",
+          "gate": 1
+        },
+        {
+          "code": "C",
+          "text": "「あなたが近くにいるだけで、みんな自然と安心してホッとできるんだよ」",
+          "main": "kaiju",
+          "sub": "zatto",
+          "gate": 2
+        },
+        {
+          "code": "D",
+          "text": "「普段は控えめなのに、気づきにくい細かいところまできっちり支えてくれて助かってる」",
+          "main": "nezumi",
+          "sub": "gomafu",
+          "gate": 0
+        }
+      ]
+    },
+    {
+      "id": "Q9",
+      "chapter": 3,
+      "text": "休日の午後、急に予定がまるごと空いた！一番エネルギーが戻ってくる過ごし方は？",
+      "choices": [
+        {
+          "code": "A",
+          "text": "体を動かしたり溜めていた用事を一気に片づけたりして、夕方には「今日はやったぞ！」と爽快な達成感を味わう",
+          "main": "todo",
+          "sub": "orca",
+          "gate": 0
+        },
+        {
+          "code": "B",
+          "text": "お気に入りの道具や日課を丁寧に愛でながら、誰にも邪魔されない自分だけの快適ゾーンに浸る",
+          "main": "rakko",
+          "sub": "seiuchi",
+          "gate": 0
+        },
+        {
+          "code": "C",
+          "text": "普段なかなか潜れないマニアックな知識や趣味の世界を、時間を忘れてとことん深く掘り下げる",
+          "main": "ikkaku",
+          "sub": "nezumi",
+          "gate": 0
+        },
+        {
+          "code": "D",
+          "text": "好きなものを美味しく食べたら、ふかふかの場所でうとうとしながら「何もしない贅沢」を味わう",
+          "main": "jugon",
+          "sub": "gomafu",
+          "gate": 0
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "chapter": 3,
+      "text": "「外から見えるあなた」と「自分の中のリアルな本音」のギャップ、一番近いのはどれ？",
+      "choices": [
+        {
+          "code": "A",
+          "text": "落ち着いて余裕そうに見られがちだけれど、内心ではかなりの負けず嫌いで、自分なりの完成度をいつも狙っている",
+          "main": "orca",
+          "sub": "todo",
+          "gate": 0
+        },
+        {
+          "code": "B",
+          "text": "いつも明るく器用に見られがちだけれど、実は周りの空気や相手への気遣いでこっそり充電を消費している",
+          "main": "iruka",
+          "sub": "rakko",
+          "gate": 0
+        },
+        {
+          "code": "C",
+          "text": "優しくておっとり見える通り争いは本当に苦手だけれど、誰かが雑に扱われたり冷たい空気になると静かに胸が痛む",
+          "main": "kaiju",
+          "sub": "beluga",
+          "gate": 2
+        },
+        {
+          "code": "D",
+          "text": "いつも平和でのほほんとして見られがちだけれど、実は「これだけは譲れない自分の快適ライン」を心の中に持っている",
+          "main": "gomafu",
+          "sub": "jugon",
+          "gate": 0
+        }
+      ]
+    },
+    {
+      "id": "Q11",
+      "chapter": 3,
+      "text": "周りで誰かが少し不器用なミスをして、気まずくなりかけている場面を見かけたら？",
+      "choices": [
+        {
+          "code": "A",
+          "text": "見過ごせずに大きなフォローや冗談を挟んで、「大丈夫大丈夫！」と自分がクッションになって場を丸くおさめる",
+          "main": "zatto",
+          "sub": "kaiju",
+          "gate": 1
+        },
+        {
+          "code": "B",
+          "text": "「こっちからやるとラクだよ〜！」と明るいテンションのまま自然に助け舟を出して、さりげなく立て直す",
+          "main": "iruka",
+          "sub": "todo",
+          "gate": 0
+        },
+        {
+          "code": "C",
+          "text": "その場しのぎの甘いフォローはせず、相手が次に同じ失敗をしないための現実的なポイントを落ち着いて伝える",
+          "main": "seiuchi",
+          "sub": "orca",
+          "gate": 0
+        },
+        {
+          "code": "D",
+          "text": "大勢の前で相手を追い詰めないよう、目立たないタイミングで解決のヒントや抜け道をそっと差し出す",
+          "main": "nezumi",
+          "sub": "ikkaku",
+          "gate": 0
+        }
+      ]
+    },
+    {
+      "id": "Q12",
+      "chapter": 3,
+      "text": "これから先も、人間関係や日々の暮らしの中で一番大切にしていたい感覚はどれ？",
+      "choices": [
+        {
+          "code": "A",
+          "text": "細かいことにとらわれすぎず、大切な仲間たちと笑いながらもっと広い景色へ進んでいくこと",
+          "main": "zatto",
+          "sub": "iruka",
+          "gate": 1
+        },
+        {
+          "code": "B",
+          "text": "やさしさとユーモアを手放さず、身近な場所にあたたかい安心の居場所を増やし続けること",
+          "main": "beluga",
+          "sub": "kaiju",
+          "gate": 1
+        },
+        {
+          "code": "C",
+          "text": "周囲の流行や声の大きさに振り回されず、自分だけの美学とこだわりの牙を静かに磨き続けること",
+          "main": "ikkaku",
+          "sub": "rakko",
+          "gate": 0
+        },
+        {
+          "code": "D",
+          "text": "誰かとの無理な競争から一歩降りて、自分の心地よいリズムと日だまりを堂々と守りきること",
+          "main": "jugon",
+          "sub": "todo",
+          "gate": 0
+        }
+      ]
+    }
+  ]
+};
+const DIAGNOSIS_ID = DATA.meta.id;
+const STATS_URL = DATA.meta.statsUrl;
+const SHARE_BASE = DATA.meta.shareBaseUrl;
+const CARD_FILE_PREFIX = DIAGNOSIS_ID + "-";
+
+let gender = "unknown";
+let idx = 0;
+let answers = [];
+let choiceOrders = [];
+let lastChapterShown = 0;
+let resultType = null;
+let resultSubType = null;
+let cardBlobUrl = null;
+let cardFileCache = null;
+let cardPromise = null;
+let cardTargetKey = null;
+
+const $ = id => document.getElementById(id);
+
+function show(id){
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("on"));
+  $(id).classList.add("on");
+  if (id !== "scr-q") {
+    document.body.removeAttribute("data-depth");
+  }
+  window.scrollTo(0, 0);
+}
+
+function sendStat(event, extra){
+  const payload = Object.assign({
+    diagnosis: DIAGNOSIS_ID,
+    event: event,
+    type: resultType ? resultType.id : "",
+    gender: gender
+  }, extra || {});
+  try {
+    gtag("event", event, { diagnosis: DIAGNOSIS_ID, result_type: payload.type, gender: gender });
+  } catch(e) {}
+  if (STATS_URL && STATS_URL.indexOf("__") !== 0) {
+    try {
+      fetch(STATS_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify(payload),
+        keepalive: true
+      });
+    } catch(e) {}
+  }
+}
+
+function createShuffledChoiceOrders(){
+  return DATA.questions.map(() => {
+    const arr = [0, 1, 2, 3];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  });
+}
+
+function isValidChoiceOrders(orders){
+  if (!Array.isArray(orders) || orders.length !== DATA.questions.length) return false;
+  return orders.every(o => Array.isArray(o) && o.length === 4 && [0,1,2,3].every(v => o.includes(v)));
+}
+
+function saveProgress(){
+  try {
+    localStorage.setItem(DIAGNOSIS_ID + "-progress", JSON.stringify({
+      idx: idx,
+      answers: answers,
+      choiceOrders: choiceOrders,
+      gender: gender
+    }));
+  } catch(e) {}
+}
+
+function loadProgress(){
+  try {
+    const p = JSON.parse(localStorage.getItem(DIAGNOSIS_ID + "-progress") || "null");
+    if (!p || !Array.isArray(p.answers)) return null;
+    if (typeof p.idx !== "number" || p.idx < 0 || p.idx >= DATA.questions.length) return null;
+    if (p.answers.length < p.idx) return null;
+    return p;
+  } catch(e) {
+    return null;
+  }
+}
+
+function clearProgress(){
+  try { localStorage.removeItem(DIAGNOSIS_ID + "-progress"); } catch(e) {}
+}
+
+function getGot(){
+  try {
+    const arr = JSON.parse(localStorage.getItem(DIAGNOSIS_ID + "-got") || "[]");
+    return Array.isArray(arr) ? arr : [];
+  } catch(e) {
+    return [];
+  }
+}
+
+function renderGrid(el){
+  const got = getGot();
+  const rareId = DATA.meta.rareGate.typeId;
+  el.innerHTML = DATA.typeOrder.map((id, i) => {
+    const t = DATA.types[id];
+    const has = got.includes(id);
+    if (id === rareId && !has) {
+      const no = String(i + 1).padStart(2, "0");
+      return '<div class="grid-item is-secret"><div class="grid-thumb"><img src="assets/secret.png" alt="海獣図鑑 No.' + no + '（シークレット）"></div><small>？？？</small></div>';
+    }
+    const cls = "grid-item" + (has ? " got" : "") + (has && t.isRare ? " is-rare-got" : "");
+    return '<div class="' + cls + '"><div class="grid-thumb"><img src="assets/chars/' + id + '.png" alt="' + t.name + '"></div><small>' + t.name + '</small></div>';
+  }).join("");
+  $("got-count").textContent = got.length;
+  const c2 = $("got-count2");
+  if (c2) c2.textContent = got.length;
+}
+
+function renderAllGrids(){
+  renderGrid($("grid-top"));
+  renderGrid($("grid-result"));
+}
+
+function renderHeroCollage(){
+  const box = $("hero-collage");
+  const ids = DATA.collageOrder;
+  const rows = [ids.slice(0, 4), ids.slice(4, 7), ids.slice(7, 11)];
+  box.innerHTML = rows.map(row =>
+    '<div class="collage-row">' + row.map(id => {
+      const t = DATA.types[id];
+      return '<div class="collage-cell"><img src="assets/chars/' + id + '.png" alt="' + t.name + '"></div>';
+    }).join("") + '</div>'
+  ).join("");
+}
+
+function initMeta(){
+  const qCount = DATA.questions.length;
+  const tCount = DATA.typeOrder.length;
+  $("meta-info").textContent = "全" + qCount + "問・約1分 ／ 全" + tCount + "タイプ ／ 結果は画像で保存できます";
+  $("q-total").textContent = qCount;
+  $("total-count").textContent = tCount;
+  $("total-count2").textContent = tCount;
+}
+
+function startQuiz(resume){
+  if (resume) {
+    const p = loadProgress();
+    if (p) {
+      idx = p.idx;
+      answers = p.answers.slice();
+      choiceOrders = isValidChoiceOrders(p.choiceOrders) ? p.choiceOrders : createShuffledChoiceOrders();
+      gender = p.gender || "unknown";
+      lastChapterShown = 0;
+      showQuestion();
+      return;
+    }
+  }
+  idx = 0;
+  answers = [];
+  choiceOrders = createShuffledChoiceOrders();
+  gender = "unknown";
+  lastChapterShown = 0;
+  show("scr-gender");
+}
+
+function showQuestion(){
+  if (idx >= DATA.questions.length) {
+    showResult();
+    return;
+  }
+  const q = DATA.questions[idx];
+  const chId = q.chapter || (idx < 4 ? 1 : idx < 8 ? 2 : 3);
+  const chObj = (DATA.meta.chapters || []).find(c => c.id === chId) || { id: chId, badge: "Chapter " + chId + " / 3", depth: "DEPTH", note: "" };
+  document.body.setAttribute("data-depth", String(chId));
+  $("q-chapter-badge").textContent = chObj.badge;
+  $("q-depth").textContent = chObj.depth;
+  const banner = $("q-chapter-banner");
+  banner.textContent = chObj.badge + " — " + chObj.note;
+  if (lastChapterShown !== chId) {
+    lastChapterShown = chId;
+    banner.classList.remove("is-entering");
+    void banner.offsetWidth;
+    banner.classList.add("is-entering");
+  }
+  $("q-num").textContent = idx + 1;
+  const pct = Math.round(idx / DATA.questions.length * 100);
+  $("q-pct").textContent = pct;
+  $("q-bar").style.width = pct + "%";
+  $("q-text").textContent = q.text;
+  const box = $("q-opts");
+  box.innerHTML = "";
+  const order = (choiceOrders[idx] && choiceOrders[idx].length === 4) ? choiceOrders[idx] : [0,1,2,3];
+  order.forEach(origIdx => {
+    const ch = q.choices[origIdx];
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.textContent = ch.text;
+    b.onclick = () => {
+      answers[idx] = origIdx;
+      idx++;
+      saveProgress();
+      showQuestion();
+    };
+    box.appendChild(b);
+  });
+  $("btn-back").style.visibility = idx === 0 ? "hidden" : "visible";
+  show("scr-q");
+}
+
+/* 2段階ハイブリッド正規化スコアリング＋5段階決定的タイブレーク＋peaceGate */
+function judge(ansIndices){
+  const order = DATA.typeOrder;
+  const scfg = DATA.meta.scoring;
+  const rg = DATA.meta.rareGate;
+  const rawType = {};
+  const mainCnt = {};
+  const firstMain = {};
+  order.forEach(id => { rawType[id] = 0; mainCnt[id] = 0; firstMain[id] = 999; });
+  const rawGroup = {};
+  DATA.groups.forEach(g => { rawGroup[g.id] = 0; });
+  let peaceGate = 0;
+
+  DATA.questions.forEach((q, qi) => {
+    const ch = q.choices[ansIndices[qi]];
+    if (!ch) return;
+    rawType[ch.main] += scfg.mainPts;
+    mainCnt[ch.main] += 1;
+    if (firstMain[ch.main] === 999) firstMain[ch.main] = qi;
+    const gm = DATA.types[ch.main].groupId;
+    rawGroup[gm] += scfg.groupMainPts;
+    if (ch.sub) {
+      rawType[ch.sub] += scfg.subPts;
+      const gs = DATA.types[ch.sub].groupId;
+      if (gs !== gm) rawGroup[gs] += scfg.groupSubPts;
+    }
+    peaceGate += (ch.gate || 0);
+  });
+
+  const gateOpen = peaceGate >= rg.minPeaceGate;
+  const candidates = gateOpen ? order.slice() : order.filter(id => id !== rg.typeId);
+  const finalScore = {};
+  candidates.forEach(id => {
+    const denom = id === rg.typeId ? rg.kaijuTypeDenom : scfg.normalTypeDenom;
+    const gid = DATA.types[id].groupId;
+    const tn = rawType[id] / denom;
+    const gn = rawGroup[gid] / scfg.groupDenom;
+    finalScore[id] = scfg.typeWeight * tn + scfg.groupWeight * gn;
+  });
+
+  const ranked = candidates.slice().sort((a, b) => {
+    const sdiff = finalScore[b] - finalScore[a];
+    if (Math.abs(sdiff) > 1e-12) return sdiff;
+    if (mainCnt[b] !== mainCnt[a]) return mainCnt[b] - mainCnt[a];
+    const rdiff = rawType[b] - rawType[a];
+    if (Math.abs(rdiff) > 1e-12) return rdiff;
+    if (firstMain[a] !== firstMain[b]) return firstMain[a] - firstMain[b];
+    return order.indexOf(a) - order.indexOf(b);
+  });
+
+  return {
+    main: DATA.types[ranked[0]],
+    sub: DATA.types[ranked[1] || ranked[0]],
+    ranked: ranked,
+    gateScore: peaceGate,
+    gateOpen: gateOpen,
+    finalScore: finalScore,
+    rawType: rawType,
+    rawGroup: rawGroup
+  };
+}
+
+function resetCardPreview(){
+  if (cardBlobUrl) {
+    try { URL.revokeObjectURL(cardBlobUrl); } catch(e) {}
+    cardBlobUrl = null;
+  }
+  cardFileCache = null;
+  cardPromise = null;
+  cardTargetKey = null;
+  $("card-preview").style.display = "none";
+  $("card-img").removeAttribute("src");
+  const dl = $("card-dl");
+  if (dl) { dl.setAttribute("href", "#"); dl.setAttribute("download", ""); }
+  resetXHint();
+  resetShareHint();
+}
+
+function isGoodSecretFor(t){
+  if (!t) return false;
+  const got = getGot();
+  return t.good === DATA.meta.rareGate.typeId && !got.includes(t.good);
+}
+
+function showResult(){
+  const judged = judge(answers);
+  resultType = judged.main;
+  resultSubType = judged.sub;
+  clearProgress();
+  resetCardPreview();
+  initShareLayout();
+
+  const got = getGot();
+  if (!got.includes(resultType.id)) {
+    got.push(resultType.id);
+    try { localStorage.setItem(DIAGNOSIS_ID + "-got", JSON.stringify(got)); } catch(e) {}
+  }
+
+  const isRare = Boolean(resultType.isRare);
+  const hero = $("r-hero");
+  hero.classList.toggle("is-rare", isRare);
+  $("scr-result").style.setProperty("--type-color", resultType.color);
+  $("scr-result").style.setProperty("--type-pastel", resultType.pastel);
+  $("r-pill").textContent = isRare ? DATA.meta.rareGate.badgeText : "診断結果";
+  $("r-banner-label").textContent = isRare ? "伝説の海獣を引き当てました！" : "あなたの海獣タイプは…";
+  $("r-rare-stamp").style.display = isRare ? "block" : "none";
+  $("r-stamp-title").textContent = DATA.meta.rareGate.stampTitle;
+  $("r-stamp-years").textContent = DATA.meta.rareGate.stampYears;
+
+  $("r-img").src = "assets/chars/" + resultType.id + ".png";
+  $("r-img").alt = resultType.name;
+  $("r-group").textContent = isRare
+    ? (resultType.group + " ・ " + DATA.meta.rareGate.badgeText + "（" + DATA.meta.rareGate.rateText + "）")
+    : resultType.group;
+  $("r-name").textContent = resultType.name;
+  $("r-short").textContent = resultType.short;
+
+  // サブ海獣（もう一つの顔）
+  $("r-sub-box").innerHTML =
+    '<div class="sub-type-thumb"><img src="assets/chars/' + resultSubType.id + '.png" alt="' + resultSubType.name + '"></div>'
+    + '<div class="sub-type-info">'
+      + '<span class="sub-type-tag">🌊 もう一つの顔</span>'
+      + '<b class="sub-type-title">' + resultSubType.name + '（' + resultSubType.group + '）寄り</b>'
+      + '<span class="sub-type-line">' + resultSubType.subLine + '</span>'
+    + '</div>';
+
+  $("r-desc").textContent = resultType.long;
+
+  // 3指標パラメータ
+  const m = resultType.metrics || { drive: 3, harmony: 3, myworld: 3 };
+  const metricDefs = [
+    { label: "推進力", val: m.drive },
+    { label: "協調ゆとり", val: m.harmony },
+    { label: "マイワールド度", val: m.myworld }
+  ];
+  $("r-metrics").innerHTML =
+    '<div class="section-mini-head">▶ 3つの海獣パラメータ</div>'
+    + '<div class="metrics-list">'
+    + metricDefs.map(md =>
+        '<div class="metric-row">'
+          + '<div class="metric-head"><span>' + md.label + '</span><span class="metric-val">' + md.val + ' / 5</span></div>'
+          + '<div class="metric-track"><i style="width:' + (md.val * 20) + '%"></i></div>'
+        + '</div>'
+      ).join("")
+    + '</div>';
+
+  // 取扱説明書
+  const tori = resultType.torisetsu || { env: "", ask: "", leave: "" };
+  $("r-torisetsu").innerHTML =
+    '<div class="section-mini-head">▶ あなたの取扱説明書（トリセツ）</div>'
+    + '<div class="torisetsu-list">'
+      + '<div class="torisetsu-row"><span class="torisetsu-label">✨ 輝く環境</span><span class="torisetsu-text">' + tori.env + '</span></div>'
+      + '<div class="torisetsu-row"><span class="torisetsu-label">🤝 喜ばれる頼み方</span><span class="torisetsu-text">' + tori.ask + '</span></div>'
+      + '<div class="torisetsu-row"><span class="torisetsu-label">🌙 そっとしてほしい瞬間</span><span class="torisetsu-text">' + tori.leave + '</span></div>'
+    + '</div>';
+
+  const goodType = DATA.types[resultType.good];
+  const badType = DATA.types[resultType.bad];
+  const goodIsSecret = isGoodSecretFor(resultType);
+  const goodThumb = goodIsSecret ? "assets/secret.png" : ("assets/chars/" + goodType.id + ".png");
+  const goodName = goodIsSecret ? "？？？《幻枠レア》" : (goodType.name + "（" + goodType.group + "）");
+  const goodNote = goodIsSecret
+    ? "まだ図鑑に現れていない伝説の海獣。やさしい選択の先にいる最高の相棒かも！"
+    : (resultType.goodNote || goodType.short);
+
+  $("r-compat").innerHTML =
+    '<div class="compat-card good">'
+      + '<div class="compat-thumb"><img src="' + goodThumb + '" alt="' + (goodIsSecret ? "シークレット海獣" : goodType.name) + '"></div>'
+      + '<div class="compat-info"><span class="compat-tag">🤝 最高の相性</span><b class="compat-name">' + goodName + '</b><span class="compat-note">' + goodNote + '</span></div>'
+    + '</div>'
+    + '<div class="compat-card bad">'
+      + '<div class="compat-thumb"><img src="assets/chars/' + badType.id + '.png" alt="' + badType.name + '"></div>'
+      + '<div class="compat-info"><span class="compat-tag">⚡ クセになる刺激相手</span><b class="compat-name">' + badType.name + '（' + badType.group + '）</b><span class="compat-note">' + resultType.badNote + '</span></div>'
+    + '</div>';
+
+  renderAllGrids();
+  show("scr-result");
+  sendStat("result_view");
+  prepareCardImage(resultType, resultSubType);
+}
+
+function shareText(){
+  const r = resultType;
+  const s = resultSubType;
+  const rg = DATA.meta.rareGate;
+  const rareTag = r.isRare ? ("✨【" + rg.badgeText + "（" + rg.rateText + "）】✨ ") : "";
+  const subTxt = s ? ("\nもう一つの顔は「" + s.name + "」寄り🌊 ") : "\n";
+  return rareTag
+    + "私の職場・学校での海獣タイプは「" + r.name + "（" + r.group + "）」でした！"
+    + subTxt + r.short + "\n"
+    + "あなたの海獣トリセツも見てみて👇 " + DATA.meta.hashtag + "\n"
+    + DATA.meta.shareFollowLine;
+}
+
+/* Canvas 結果カード生成 (1080x1350) */
+function roundRectPath(ctx, x, y, w, h, r){
+  if (ctx.roundRect) {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+    return;
+  }
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function segmentJapaneseWords(text){
+  if (typeof Intl !== "undefined" && typeof Intl.Segmenter === "function") {
+    try {
+      const seg = new Intl.Segmenter("ja", { granularity: "word" });
+      return Array.from(seg.segment(text), s => s.segment);
+    } catch(e) {}
+  }
+  return Array.from(text);
+}
+
+function wrapBalancedJa(ctx, text, maxWidth){
+  if (ctx.measureText(text).width <= maxWidth) return [text];
+  const chars = Array.from(text);
+  const n = chars.length;
+  for (let i = Math.max(4, Math.floor(n * 0.28)); i < n - 3; i++) {
+    if (chars[i - 1] === "。") {
+      const l1 = chars.slice(0, i).join("");
+      const l2 = chars.slice(i).join("");
+      if (ctx.measureText(l1).width <= maxWidth && ctx.measureText(l2).width <= maxWidth) return [l1, l2];
+    }
+  }
+  const tokens = segmentJapaneseWords(text);
+  if (tokens.length >= 2) {
+    let best = null;
+    for (let i = 1; i < tokens.length; i++) {
+      const l1 = tokens.slice(0, i).join("");
+      const l2 = tokens.slice(i).join("");
+      const w1 = ctx.measureText(l1).width;
+      const w2 = ctx.measureText(l2).width;
+      if (w1 <= maxWidth && w2 <= maxWidth) {
+        const lastCh = l1[l1.length - 1];
+        const firstCh = l2[0];
+        if ("、。）」』！？".includes(firstCh)) continue;
+        const bonus = "、…".includes(lastCh) ? -160 : 0;
+        const score = Math.abs(w1 - w2) + bonus;
+        if (!best || score < best.score) best = { score, lines: [l1, l2] };
+      }
+    }
+    if (best) return best.lines;
+  }
+  const lines = [];
+  let line = "";
+  const noStart = "、。）」』！？";
+  for (let i = 0; i < chars.length; i++) {
+    const ch = chars[i];
+    if (ctx.measureText(line + ch).width > maxWidth && line.length > 0) {
+      if (noStart.includes(ch) && line.length > 1) {
+        lines.push(line + ch);
+        line = "";
+      } else {
+        lines.push(line);
+        line = ch;
+      }
+    } else {
+      line += ch;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function drawCardRareStamp(ctx, cx, cy, w, h, fontFamily){
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(-7 * Math.PI / 180);
+
+  ctx.fillStyle = "rgba(120,82,8,0.28)";
+  roundRectPath(ctx, -w / 2 + 4, -h / 2 + 6, w, h, 14);
+  ctx.fill();
+
+  ctx.fillStyle = "#fff8dc";
+  roundRectPath(ctx, -w / 2, -h / 2, w, h, 14);
+  ctx.fill();
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = "#b8820c";
+  ctx.stroke();
+
+  roundRectPath(ctx, -w / 2 + 8, -h / 2 + 8, w - 16, h - 16, 9);
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = "#d49e18";
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#b8820c";
+  ctx.font = "900 22px " + fontFamily;
+  ctx.fillText(DATA.meta.rareGate.stampTitle, 0, -14);
+  ctx.fillStyle = "#7a4e04";
+  ctx.font = "900 20px " + fontFamily;
+  ctx.fillText(DATA.meta.rareGate.stampYears, 0, 16);
+  ctx.restore();
+}
+
+function prepareCardImage(t, subT){
+  if (!t) return Promise.resolve(null);
+  const sType = subT || resultSubType || t;
+  const targetKey = t.id + ":" + sType.id;
+  if (cardFileCache && cardTargetKey === targetKey) return Promise.resolve(cardFileCache);
+  if (cardPromise && cardTargetKey === targetKey) return cardPromise;
+  const goodIsSecret = isGoodSecretFor(t);
+  cardTargetKey = targetKey;
+  cardPromise = new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const W = 1080, H = 1350;
+        const c = document.createElement("canvas");
+        c.width = W;
+        c.height = H;
+        const x = c.getContext("2d");
+        const isRare = Boolean(t.isRare);
+        const fontFamily = '"Hiragino Maru Gothic ProN","Hiragino Sans","BIZ UDPGothic","Noto Sans JP","Segoe UI Emoji","Apple Color Emoji",sans-serif';
+
+        // 1. 背景ドット
+        x.fillStyle = isRare ? "#fef8e4" : "#ecf8fc";
+        x.fillRect(0, 0, W, H);
+        const step = 28;
+        for (let dy = 0; dy <= H + step; dy += step) {
+          for (let dx = 0; dx <= W + step; dx += step) {
+            x.fillStyle = isRare ? "rgba(212,158,24,0.12)" : "rgba(30,136,184,0.08)";
+            x.beginPath(); x.arc(dx, dy, 2.5, 0, Math.PI * 2); x.fill();
+            x.fillStyle = isRare ? "rgba(248,200,56,0.14)" : "rgba(232,98,134,0.08)";
+            x.beginPath(); x.arc(dx + step / 2, dy + step / 2, 2.2, 0, Math.PI * 2); x.fill();
+          }
+        }
+
+        // 2. メインカード枠＋シャドウ
+        const cardX = 24, cardY = 24, cardW = 1018, cardH = 1288, cardR = 34;
+        const cardCX = cardX + cardW / 2;
+        x.fillStyle = isRare ? "#b8820c" : "#1e2c42";
+        roundRectPath(x, cardX + 14, cardY + 14, cardW, cardH, cardR);
+        x.fill();
+
+        x.save();
+        roundRectPath(x, cardX, cardY, cardW, cardH, cardR);
+        x.clip();
+        x.fillStyle = isRare ? "#fffdf2" : "#ffffff";
+        x.fillRect(cardX, cardY, cardW, cardH);
+
+        // 3. ヘッダー帯
+        const hdrH = 80;
+        x.fillStyle = isRare ? "#b8820c" : "#1e88b8";
+        x.fillRect(cardX, cardY, cardW, hdrH);
+        const stripeY = cardY + hdrH;
+        x.fillStyle = isRare ? "#7a4e04" : "#1e2c42";
+        x.fillRect(cardX, stripeY, cardW, 5);
+        x.fillStyle = isRare ? "#f8c838" : t.color;
+        x.fillRect(cardX, stripeY + 5, cardW, 8);
+        x.fillStyle = isRare ? "#7a4e04" : "#1e2c42";
+        x.fillRect(cardX, stripeY + 13, cardW, 3);
+
+        const hdrCY = cardY + hdrH / 2;
+        // 左ピル
+        const pillX = cardX + 28, pillW = 144, pillH = 42;
+        x.fillStyle = "#f8c838";
+        roundRectPath(x, pillX, hdrCY - pillH / 2, pillW, pillH, pillH / 2);
+        x.fill();
+        x.lineWidth = 3.5; x.strokeStyle = "#1e2c42"; x.stroke();
+        x.textAlign = "center"; x.textBaseline = "middle";
+        x.fillStyle = "#1e2c42"; x.font = "900 22px " + fontFamily;
+        x.fillText(isRare ? DATA.meta.rareGate.badgeText : "診断結果", pillX + pillW / 2, hdrCY + 1);
+
+        // 右ピル
+        const tagW = 176, tagH = 38, tagX = cardX + cardW - 28 - tagW;
+        x.fillStyle = "#1e2c42";
+        roundRectPath(x, tagX, hdrCY - tagH / 2, tagW, tagH, tagH / 2);
+        x.fill();
+        x.fillStyle = "#f8c838"; x.font = "900 19px " + fontFamily;
+        x.fillText(isRare ? DATA.meta.rareGate.rateText : "全12タイプ", tagX + tagW / 2, hdrCY + 1);
+
+        // 中央タイトル
+        x.font = "900 33px " + fontFamily;
+        x.fillStyle = "rgba(30,44,66,0.45)";
+        x.fillText(DATA.meta.displayTitle, cardCX + 2, hdrCY + 3);
+        x.fillStyle = "#ffffff";
+        x.fillText(DATA.meta.displayTitle, cardCX, hdrCY + 1);
+
+        // 4. 主役イラストパネル
+        const panelY = stripeY + 16;
+        const panelH = 446;
+        x.fillStyle = t.pastel;
+        x.fillRect(cardX, panelY, cardW, panelH);
+
+        const imgSz = 408;
+        const imgX = cardCX - imgSz / 2;
+        const imgY = panelY + (panelH - imgSz) / 2;
+        x.fillStyle = isRare ? "#b8820c" : "rgba(30,44,66,0.22)";
+        roundRectPath(x, imgX + 8, imgY + 8, imgSz, imgSz, 30);
+        x.fill();
+        x.save();
+        roundRectPath(x, imgX, imgY, imgSz, imgSz, 30);
+        x.clip();
+        x.drawImage(img, imgX, imgY, imgSz, imgSz);
+        x.restore();
+        x.lineWidth = isRare ? 9 : 6;
+        x.strokeStyle = isRare ? "#d49e18" : "#1e2c42";
+        roundRectPath(x, imgX, imgY, imgSz, imgSz, 30);
+        x.stroke();
+        if (isRare) {
+          x.lineWidth = 4;
+          x.strokeStyle = "#f8c838";
+          roundRectPath(x, imgX + 6, imgY + 6, imgSz - 12, imgSz - 12, 24);
+          x.stroke();
+          drawCardRareStamp(x, imgX + imgSz - 102, imgY + imgSz - 38, 250, 78, fontFamily);
+        }
+
+        const panelBot = panelY + panelH;
+        x.fillStyle = isRare ? "#b8820c" : "#1e2c42";
+        x.fillRect(cardX, panelBot, cardW, 5);
+
+        // 5. 最下部 URL バナー
+        const urlW = 946, urlH = 46;
+        const urlX = cardCX - urlW / 2, urlY = cardY + cardH - 18 - urlH;
+        x.fillStyle = "rgba(30,44,66,0.14)";
+        roundRectPath(x, urlX + 4, urlY + 4, urlW, urlH, 14);
+        x.fill();
+        x.save();
+        roundRectPath(x, urlX, urlY, urlW, urlH, 14);
+        x.clip();
+        x.fillStyle = isRare ? "#fff5d1" : "#f4faff";
+        x.fillRect(urlX, urlY, urlW, urlH);
+        x.fillStyle = isRare ? "#d49e18" : t.color;
+        x.fillRect(urlX, urlY, 12, urlH);
+        x.restore();
+        x.lineWidth = 3;
+        x.strokeStyle = isRare ? "#b8820c" : "#1e2c42";
+        roundRectPath(x, urlX, urlY, urlW, urlH, 14);
+        x.stroke();
+        x.textAlign = "center"; x.textBaseline = "middle";
+        x.fillStyle = "#1e2c42"; x.font = "800 22px " + fontFamily;
+        x.fillText("tosh1000950.github.io/shindan/sea-beast/", cardCX + 6, urlY + urlH / 2 + 1);
+
+        // 6. 下部コンテンツ（系統・タイプ名・短文・3指標・サブ+トリセツ・相性）
+        const zoneTop = panelBot + 12;
+        const zoneBot = urlY - 12;
+        const availH = zoneBot - zoneTop;
+
+        const grpTxt = isRare ? (t.group + " ・ " + DATA.meta.rareGate.badgeText) : t.group;
+        const gh = 36;
+        const nameSize = t.name.length >= 8 ? 56 : 66;
+        const nameH = nameSize;
+
+        x.font = "700 25px " + fontFamily;
+        const shortLines = wrapBalancedJa(x, t.short, 876);
+        const sLineH = 34;
+        const sPadY = shortLines.length >= 2 ? 14 : 18;
+        const sBoxH = sPadY * 2 + shortLines.length * sLineH;
+
+        const metH = 54;
+        const sBoxX = cardX + 36, sBoxW = cardW - 72;
+
+        const askText = "🤝 喜ばれる頼み方：" + (t.torisetsu ? t.torisetsu.ask : "");
+        x.font = "700 21px " + fontFamily;
+        const askLines = wrapBalancedJa(x, askText, sBoxW - 40);
+        const askLineH = 28;
+        const subBoxH = 16 + 34 + 6 + askLines.length * askLineH + 14;
+        const compatH = 84;
+
+        const gap1 = 12, gap2 = 14, gap3 = 14, gap4 = 12, gap5 = 12;
+        const usedH = gh + gap1 + nameH + gap2 + sBoxH + gap3 + metH + gap4 + subBoxH + gap5 + compatH;
+        const gy = zoneTop + Math.max(4, Math.floor((availH - usedH) / 2));
+
+        // 系統ピル
+        x.font = "900 21px " + fontFamily;
+        const gw = x.measureText(grpTxt).width + 40;
+        x.fillStyle = isRare ? "#f8c838" : t.color;
+        roundRectPath(x, cardCX - gw / 2, gy, gw, gh, gh / 2);
+        x.fill();
+        x.lineWidth = 2.5; x.strokeStyle = "#1e2c42"; x.stroke();
+        x.fillStyle = isRare ? "#1e2c42" : "#ffffff";
+        x.fillText(grpTxt, cardCX, gy + gh / 2 + 1);
+
+        // タイプ名
+        const nameY = gy + gh + gap1 + nameH / 2;
+        x.font = "900 " + nameSize + "px " + fontFamily;
+        const nw = x.measureText(t.name).width;
+        x.fillStyle = isRare ? "rgba(248,200,56,0.62)" : t.pastel;
+        roundRectPath(x, cardCX - nw / 2 - 16, nameY + 4, nw + 32, Math.round(nameSize * 0.45), 10);
+        x.fill();
+        x.fillStyle = "#1e2c42";
+        x.fillText(t.name, cardCX, nameY);
+
+        // 短文ボックス
+        const sBoxY = gy + gh + gap1 + nameH + gap2;
+        x.fillStyle = "rgba(30,44,66,0.12)";
+        roundRectPath(x, sBoxX + 4, sBoxY + 4, sBoxW, sBoxH, 14);
+        x.fill();
+        x.save();
+        roundRectPath(x, sBoxX, sBoxY, sBoxW, sBoxH, 14);
+        x.clip();
+        x.fillStyle = isRare ? "#fff8df" : "#f4faff";
+        x.fillRect(sBoxX, sBoxY, sBoxW, sBoxH);
+        x.fillStyle = isRare ? "#d49e18" : t.color;
+        x.fillRect(sBoxX, sBoxY, 12, sBoxH);
+        x.restore();
+        x.lineWidth = 3; x.strokeStyle = isRare ? "#b8820c" : "#1e2c42";
+        roundRectPath(x, sBoxX, sBoxY, sBoxW, sBoxH, 14);
+        x.stroke();
+        x.font = "700 25px " + fontFamily;
+        x.fillStyle = "#1e2c42";
+        shortLines.forEach((ln, i) => {
+          x.fillText(ln, cardCX + 4, sBoxY + sPadY + i * sLineH + sLineH / 2);
+        });
+
+        // 3指標ミニバー（3列）
+        const metY = sBoxY + sBoxH + gap3;
+        const mGap = 10;
+        const mW = (sBoxW - mGap * 2) / 3;
+        const metrics = t.metrics || { drive: 3, harmony: 3, myworld: 3 };
+        const mItems = [
+          { label: "推進力", val: metrics.drive },
+          { label: "協調ゆとり", val: metrics.harmony },
+          { label: "マイワールド度", val: metrics.myworld }
+        ];
+        mItems.forEach((mi, idxM) => {
+          const mx = sBoxX + idxM * (mW + mGap);
+          x.fillStyle = isRare ? "#fff9e6" : "#f8fcff";
+          roundRectPath(x, mx, metY, mW, metH, 12);
+          x.fill();
+          x.lineWidth = 2.2; x.strokeStyle = "#1e2c42"; x.stroke();
+          x.font = "900 17px " + fontFamily;
+          x.fillStyle = "#5e7088";
+          x.fillText(mi.label, mx + mW / 2, metY + 17);
+          const stars = "★".repeat(mi.val) + "☆".repeat(5 - mi.val);
+          x.font = "900 19px " + fontFamily;
+          x.fillStyle = isRare ? "#b8820c" : t.color;
+          x.fillText(stars, mx + mW / 2, metY + 39);
+        });
+
+        // サブ海獣 ＋ 喜ばれる頼み方
+        const subY = metY + metH + gap4;
+        x.fillStyle = "#ffffff";
+        roundRectPath(x, sBoxX, subY, sBoxW, subBoxH, 14);
+        x.fill();
+        x.lineWidth = 2.5; x.strokeStyle = isRare ? "#b8820c" : "#1e2c42"; x.stroke();
+        x.textAlign = "left";
+        x.font = "900 22px " + fontFamily;
+        x.fillStyle = isRare ? "#b8820c" : "#126085";
+        x.fillText("🌊 もう一つの顔：" + sType.name + "（" + sType.group + "）寄り", sBoxX + 18, subY + 28, sBoxW - 36);
+        x.font = "700 21px " + fontFamily;
+        x.fillStyle = "#1e2c42";
+        askLines.forEach((ln, i) => {
+          x.fillText(ln, sBoxX + 18, subY + 56 + i * askLineH + askLineH / 2, sBoxW - 36);
+        });
+        x.textAlign = "center";
+
+        // 相性ミニバー
+        const compatY = subY + subBoxH + gap5;
+        const halfW = (sBoxW - 14) / 2;
+        const goodT = DATA.types[t.good];
+        const badT = DATA.types[t.bad];
+        const goodLabel = goodIsSecret ? "？？？" : goodT.name;
+        const goodSub = goodIsSecret ? "（幻枠シークレット）" : ("（" + goodT.group + "）");
+        const boxes = [
+          { x: sBoxX, bg: "#eefbf3", tag: "🤝 相性◎", name: goodLabel, sub: goodSub },
+          { x: sBoxX + halfW + 14, bg: "#fff2f4", tag: "⚡ 刺激相手", name: badT.name, sub: "（" + t.badNote + "）" }
+        ];
+        boxes.forEach(bx => {
+          x.fillStyle = bx.bg;
+          roundRectPath(x, bx.x, compatY, halfW, compatH, 14);
+          x.fill();
+          x.lineWidth = 2.5; x.strokeStyle = "#1e2c42"; x.stroke();
+          x.font = "900 20px " + fontFamily;
+          x.fillStyle = "#5e7088";
+          x.fillText(bx.tag + "  " + bx.name, bx.x + halfW / 2, compatY + 27, halfW - 20);
+          x.font = "700 17px " + fontFamily;
+          x.fillStyle = "#1e2c42";
+          x.fillText(bx.sub, bx.x + halfW / 2, compatY + 57, halfW - 20);
+        });
+
+        x.restore();
+
+        // 外枠線
+        x.lineWidth = isRare ? 9 : 7;
+        x.strokeStyle = isRare ? "#b8820c" : "#1e2c42";
+        roundRectPath(x, cardX, cardY, cardW, cardH, cardR);
+        x.stroke();
+        if (isRare) {
+          x.lineWidth = 4;
+          x.strokeStyle = "#f8c838";
+          roundRectPath(x, cardX + 8, cardY + 8, cardW - 16, cardH - 16, cardR - 6);
+          x.stroke();
+        }
+
+        c.toBlob(b => {
+          if (!b || !resultType || resultType.id !== t.id) { cardPromise = null; resolve(null); return; }
+          if (cardBlobUrl) {
+            try { URL.revokeObjectURL(cardBlobUrl); } catch(e) {}
+          }
+          cardBlobUrl = URL.createObjectURL(b);
+          cardFileCache = new File([b], CARD_FILE_PREFIX + t.id + ".png", { type: "image/png" });
+          $("card-img").src = cardBlobUrl;
+          const dl = $("card-dl");
+          dl.href = cardBlobUrl;
+          dl.download = CARD_FILE_PREFIX + t.id + ".png";
+          resolve(cardFileCache);
+        }, "image/png");
+      } catch(e) {
+        cardPromise = null;
+        resolve(null);
+      }
+    };
+    img.onerror = () => { cardPromise = null; resolve(null); };
+    img.src = "assets/chars/" + t.id + ".png";
+  });
+  return cardPromise;
+}
+
+async function getCardFile(){
+  if (cardFileCache) return cardFileCache;
+  if (!resultType) return null;
+  const timeout = new Promise(resolve => setTimeout(() => resolve(null), 2000));
+  return await Promise.race([prepareCardImage(resultType, resultSubType), timeout]);
+}
+
+/* シェア導線（SHARE_FIX_SPEC / FOLLOW_FUNNEL_SPEC 完全準拠） */
+const DEFAULT_X_HINT_HTML = "💡 <b>結果カード画像つきで投稿したいとき：</b>上のボタンで画像をコピーし、開いたXの画面で <b>Ctrl+V</b>（Macは⌘+V）で貼り付けてね🌊";
+const SHARE_IMAGE_HINT_HTML = "⚠ <b>画像を添付できなかったため、テキストのみでXを開きました。</b>下の「📸 結果カードを画像で保存」ボタンから画像を保存して、Xの画面で手動で添付してね🌊";
+
+function resetXHint(){
+  const hint = $("x-hint");
+  if (!hint) return;
+  hint.className = "x-hint";
+  hint.innerHTML = DEFAULT_X_HINT_HTML;
+}
+
+function resetShareHint(){
+  const hint = $("share-hint");
+  if (!hint) return;
+  hint.className = "x-hint is-fallback share-hint";
+  hint.innerHTML = "";
+}
+
+function showShareImageHint(){
+  const hint = $("share-hint");
+  if (!hint) return;
+  hint.innerHTML = SHARE_IMAGE_HINT_HTML;
+  hint.className = "x-hint is-fallback share-hint is-visible";
+}
+
+function isMobileShareEnv(){
+  const ua = navigator.userAgent || "";
+  const isMobileUA = /iPhone|iPad|iPod|Android/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  return isMobileUA && typeof navigator.share === "function";
+}
+
+function initShareLayout(){
+  const box = $("share-cta-box");
+  if (!box) return;
+  box.classList.toggle("env-mobile", isMobileShareEnv());
+}
+
+function getTypeShareUrl(){
+  return SHARE_BASE + resultType.id + ".html";
+}
+
+function getCombinedShareText(){
+  return shareText() + "\n" + getTypeShareUrl();
+}
+
+function buildShareIntentUrl(combinedText){
+  return "https://twitter.com/intent/tweet?text=" + encodeURIComponent(combinedText);
+}
+
+function openIntentUrl(intent){
+  const w = window.open(intent, "_blank");
+  if (!w) location.href = intent;
+  return intent;
+}
+
+function openXIntent(){
+  return openIntentUrl(buildShareIntentUrl(getCombinedShareText()));
+}
+
+function downloadCardFile(file){
+  const dlUrl = cardBlobUrl || (file ? URL.createObjectURL(file) : null);
+  if (!dlUrl || !resultType) return false;
+  const a = document.createElement("a");
+  a.href = dlUrl;
+  a.download = CARD_FILE_PREFIX + resultType.id + ".png";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  if (!cardBlobUrl) {
+    setTimeout(() => { try { URL.revokeObjectURL(dlUrl); } catch(e) {} }, 1000);
+  }
+  return true;
+}
+
+$("btn-start").onclick = () => {
+  sendStat("diagnosis_start");
+  startQuiz(false);
+};
+$("btn-resume").onclick = () => startQuiz(true);
+document.querySelectorAll("[data-gender]").forEach(b => {
+  b.onclick = () => {
+    gender = b.getAttribute("data-gender");
+    idx = 0;
+    answers = [];
+    choiceOrders = createShuffledChoiceOrders();
+    lastChapterShown = 0;
+    saveProgress();
+    showQuestion();
+  };
+});
+$("btn-back").onclick = () => {
+  if (idx > 0) {
+    idx--;
+    saveProgress();
+    showQuestion();
+  }
+};
+$("btn-retry").onclick = () => {
+  resultType = null;
+  resultSubType = null;
+  resetCardPreview();
+  show("scr-top");
+  refreshResume();
+};
+
+$("btn-x-post").onclick = () => {
+  if (!resultType) return;
+  sendStat("share_click");
+  openXIntent();
+};
+
+let xImageBusy = false;
+$("btn-x-image").onclick = async () => {
+  if (!resultType || xImageBusy) return;
+  xImageBusy = true;
+  sendStat("share_click");
+  const hint = $("x-hint");
+  try {
+    const file = await getCardFile();
+    let copied = false;
+    if (file && navigator.clipboard && typeof navigator.clipboard.write === "function" && typeof ClipboardItem !== "undefined") {
+      try {
+        const pngBlob = new Blob([file], { type: "image/png" });
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": pngBlob })]);
+        copied = true;
+      } catch(e) {
+        copied = false;
+      }
+    }
+    if (copied) {
+      hint.className = "x-hint is-copied";
+      hint.innerHTML = "✅ <b>カード画像をコピーしました！</b>開いたXの投稿画面で <b>Ctrl+V</b>（Macは⌘+V）を押して貼り付けてね🌊";
+    } else {
+      const downloaded = downloadCardFile(file);
+      hint.className = "x-hint is-fallback";
+      if (downloaded) {
+        hint.innerHTML = "💾 <b>クリップボードにコピーできなかったため画像を保存したよ！</b>開いたXの投稿画面で、保存した画像（<code>" + CARD_FILE_PREFIX + resultType.id + ".png</code>）を添付してね🌊";
+      } else {
+        hint.innerHTML = "⚠ カード画像の準備が間に合いませんでした。下の「📸 結果カードを画像で保存」から保存してXに添付してね🌊";
+      }
+    }
+    openXIntent();
+  } finally {
+    xImageBusy = false;
+  }
+};
+
+let shareBusy = false;
+async function shareResult(){
+  if (!resultType || shareBusy) return;
+  shareBusy = true;
+  sendStat("share_click");
+  resetShareHint();
+  const combined = getCombinedShareText();
+  try {
+    let file = null;
+    try {
+      file = await getCardFile();
+    } catch(e) {
+      file = null;
+    }
+    let canShareFile = false;
+    if (file && typeof navigator.share === "function" && typeof navigator.canShare === "function") {
+      try {
+        canShareFile = Boolean(navigator.canShare({ files: [file] }));
+      } catch(e) {
+        canShareFile = false;
+      }
+    }
+    if (canShareFile) {
+      try {
+        await navigator.share({ files: [file], text: combined });
+        return;
+      } catch(e) {
+        if (e && e.name === "AbortError") return;
+      }
+    }
+    showShareImageHint();
+    openIntentUrl(buildShareIntentUrl(combined));
+  } finally {
+    shareBusy = false;
+  }
+}
+
+$("btn-share").onclick = shareResult;
+
+$("btn-card").onclick = async () => {
+  if (!resultType) return;
+  sendStat("card_save");
+  if (!cardBlobUrl) {
+    await prepareCardImage(resultType, resultSubType);
+  }
+  if (cardBlobUrl) {
+    $("card-preview").style.display = "block";
+    $("card-preview").scrollIntoView({ behavior: "smooth" });
+  }
+};
+
+function refreshResume(){
+  $("btn-resume").style.display = loadProgress() ? "block" : "none";
+}
+
+initMeta();
+renderHeroCollage();
+renderAllGrids();
+refreshResume();
+initShareLayout();
+resetXHint();
+resetShareHint();
+</script>
+</body>
+</html>
