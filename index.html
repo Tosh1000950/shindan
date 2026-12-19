@@ -1,218 +1,41 @@
-<!doctype html>
-<html lang="ja">
-<head>
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>診断一覧 | Tosh1</title>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZY9E6YLPBM"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){ dataLayer.push(arguments); }
-gtag('js', new Date());
-gtag('config', 'G-ZY9E6YLPBM');
-</script>
-
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<link rel="icon" href="data:,">
-<title>診断一覧 | Tosh1</title>
-<meta name="description" content="Tosh1の診断コンテンツ一覧。恋愛どうぶつ診断、本当の性格 宝石診断など、無料で遊べる診断を集めています。">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-ZY9E6YLPBM');</script>
+<meta name="description" content="Tosh1の診断コンテンツ一覧。恋愛どうぶつ診断、本当の性格×宝石診断など、無料で遊べる診断を集めています。">
 <meta property="og:title" content="診断一覧 | Tosh1">
 <meta property="og:description" content="無料で遊べる診断コンテンツの一覧です。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tosh1000950.github.io/shindan/">
 <meta property="og:image" content="https://tosh1000950.github.io/shindan/gem-personality/assets/ogp.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
-<style>
-  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
-  *{box-sizing:border-box}
-  :root{
-    color-scheme:dark;
-    --bg:#0b0c0e;
-    --bg-soft:#14161a;
-    --card:#202329;
-    --card-hover:#262a31;
-    --card-border:#3a3f47;
-    --card-border-soft:#2c3037;
-    --text:#f5f5f2;
-    --muted:#c2c7cf;
-    --muted2:#9299a3;
-    --accent:#2dd4bf;
-    --accent-bg:#0f2f2b;
-    --accent-text:#5eead4;
-    --radius:16px;
-    --diag-cols:3;
-  }
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  .wrap{max-width:1020px;margin:0 auto;padding:0 22px 72px}
-  .backlink{display:inline-block;margin-top:26px;font-size:13px;font-weight:700;color:var(--muted);text-decoration:none}
-  .backlink:hover{color:var(--accent-text)}
-  .hero{padding:28px 0 8px}
-  .hero h1{font-family:"Zen Kaku Gothic New",sans-serif;font-size:42px;line-height:1.15;font-weight:900;letter-spacing:-.01em;margin:0}
-  .hero p{color:var(--muted);font-size:15px;margin:12px 0 0;max-width:640px}
-  /* 診断カードのグリッド。列数は --diag-cols で変更（増やす時は .wrap の max-width も広げる） */
-  .grid{display:grid;grid-template-columns:repeat(var(--diag-cols),1fr);gap:16px;margin-top:30px}
-  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:560px){.grid{grid-template-columns:1fr}.hero h1{font-size:32px}}
-  .card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;text-decoration:none}
-  .card:hover{background:var(--card-hover)}
-  .card-media{aspect-ratio:16/9;background:#0e0f12;border-bottom:1px solid var(--card-border-soft);overflow:hidden}
-  .card-media img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-  .card-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
-  .card h2{margin:0;font-size:18px;font-weight:800;line-height:1.45}
-  .card-desc{color:var(--muted);font-size:13.5px;line-height:1.75;margin:10px 0 0;flex:1}
-  .card-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-  .meta{font-size:11.5px;color:var(--muted);background:var(--bg-soft);padding:4px 9px;border-radius:999px;border:1px solid var(--card-border-soft)}
-  .badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.04em;padding:5px 9px;border-radius:999px;line-height:1;white-space:nowrap}
-  .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-  .badge-live{background:var(--accent-bg);color:var(--accent-text);border:1px solid #1f4d46}
-  .badge-soon{background:#26292f;color:#aeb4be;border:1px solid var(--card-border-soft)}
-  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-  .btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:13.5px;padding:10px 16px;border-radius:999px;min-height:42px;border:1px solid var(--card-border);background:#f5f5f2;color:#0b0c0e;margin-top:16px;align-self:flex-start}
-  .btn:hover{opacity:.88}
-  .card.soon{opacity:.75;border-style:dashed}
-  .card.soon .card-media{display:grid;place-items:center;background:var(--bg-soft)}
-  .soon-mark{font-size:44px;line-height:1;opacity:.8}
-  .author-box{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:22px 24px;margin-top:28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-  .author-info{flex:1 1 260px;min-width:0}
-  .author-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .author-head h2{margin:0;font-size:18px;font-weight:800;line-height:1.4}
-  .author-handle{display:inline-flex;align-items:center;font-size:12px;font-weight:700;color:var(--accent-text);background:var(--accent-bg);border:1px solid #1f4d46;padding:4px 10px;border-radius:999px;line-height:1.2}
-  .author-desc{color:var(--muted);font-size:13.5px;line-height:1.75;margin:10px 0 0}
-  .author-btn{margin-top:0;align-self:center;white-space:nowrap}
-  @media(max-width:560px){.author-box{padding:18px 20px}.author-btn{width:100%;justify-content:center}}
-  footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--card-border-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--muted2);font-size:12.5px}
-  footer a{text-decoration:none}
-  footer a:hover{color:var(--accent-text)}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <a class="backlink" href="../">← Tosh1 トップへ</a>
-  <header class="hero">
-    <h1>診断</h1>
-    <p>無料で遊べる診断コンテンツの一覧です。結果は画像つきでそのままXにシェアできます。</p>
-  </header>
-
-  <main class="grid">
-    <a class="card" href="animal-love/">
-      <div class="card-media"><img src="animal-love/assets/top.jpg" alt="恋愛どうぶつ診断のイラスト"></div>
-      <div class="card-body">
-        <div class="card-top">
-          <h2>🐶 恋愛どうぶつ診断</h2>
-          <span class="badge badge-live">公開中</span>
-        </div>
-        <p class="card-desc">好きになったときのあなたは、どんな動物？ 12の質問で、恋愛での距離感・表現・ペースからタイプを判定します。</p>
-        <div class="card-meta">
-          <span class="meta">12問</span>
-          <span class="meta">8タイプ</span>
-          <span class="meta">恋愛</span>
-        </div>
-        <span class="btn">診断する →</span>
-      </div>
-    </a>
-
-    <a class="card" href="gem-personality/">
-      <div class="card-media"><img src="gem-personality/assets/top.jpg" alt="本当の性格 宝石診断のイラスト"></div>
-      <div class="card-body">
-        <div class="card-top">
-          <h2>💎 本当の性格 宝石診断</h2>
-          <span class="badge badge-live">公開中</span>
-        </div>
-        <p class="card-desc">あなたは何の宝石？ 20の質問で、人との関わり方・考え方・進め方・心の温度の4つの軸から本当の性格を判定します。</p>
-        <div class="card-meta">
-          <span class="meta">20問</span>
-          <span class="meta">16タイプ</span>
-          <span class="meta">性格</span>
-        </div>
-        <span class="btn">診断する →</span>
-      </div>
-    </a>
-
-    <a class="card" href="ossan/">
-      <div class="card-media"><img src="ossan/assets/ogp.jpg" alt="おっさん診断のイラスト"></div>
-      <div class="card-body">
-        <div class="card-top">
-          <h2>🍺 おっさん診断</h2>
-          <span class="badge badge-live">公開中</span>
-        </div>
-        <p class="card-desc">年齢も性別も関係なし。12の質問で、あなたが「どのタイプのおっさん」なのかを判定します。友達に送って「これお前じゃん」が始まる診断です。</p>
-        <div class="card-meta">
-          <span class="meta">12問</span>
-          <span class="meta">16タイプ</span>
-          <span class="meta">あるある</span>
-        </div>
-        <span class="btn">診断する →</span>
-      </div>
-    </a>
-
-    <a class="card" href="streamer/">
-      <div class="card-media"><img src="streamer/assets/ogp.jpg" alt="配信者タイプ診断のイラスト"></div>
-      <div class="card-body">
-        <div class="card-top">
-          <h2>🎙️ 配信者タイプ診断</h2>
-          <span class="badge badge-live">公開中</span>
-        </div>
-        <p class="card-desc">あなたの配信スタイルは？ 18の配信シチュエーションで、8系統・全24タイプに分類します。深夜限定の隠しタイプも。</p>
-        <div class="card-meta">
-          <span class="meta">18問</span>
-          <span class="meta">24タイプ</span>
-          <span class="meta">配信</span>
-        </div>
-        <span class="btn">診断する →</span>
-      </div>
-    </a>
-
-    <a class="card" href="sea-beast/">
-      <div class="card-media"><img src="sea-beast/assets/ogp.jpg" alt="職場学校海獣診断のイラスト"></div>
-      <div class="card-body">
-        <div class="card-top">
-          <h2>🌊 職場学校海獣診断</h2>
-          <span class="badge badge-live">公開中</span>
-        </div>
-        <p class="card-desc">職場や学校でのあなたは、どの海獣？ 12の日常シーンで全12タイプに分類します。幻のレア海獣も。</p>
-        <div class="card-meta">
-          <span class="meta">12問</span>
-          <span class="meta">12タイプ</span>
-          <span class="meta">職場・学校</span>
-        </div>
-        <span class="btn">診断する →</span>
-      </div>
-    </a>
-
-    <div class="card soon">
-      <div class="card-media"><span class="soon-mark">🔮</span></div>
-      <div class="card-body">
-        <div class="card-top">
-          <h2>次の診断</h2>
-          <span class="badge badge-soon">準備中</span>
-        </div>
-        <p class="card-desc">新しい診断を準備しています。公開したらここに追加されます。</p>
-        <div class="card-meta">
-          <span class="meta">近日公開</span>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <section class="author-box" aria-labelledby="author-title">
-    <div class="author-info">
-      <div class="author-head">
-        <h2 id="author-title">作った人</h2>
-        <span class="author-handle">@Tosh1000950</span>
-      </div>
-      <p class="author-desc">診断をいろいろ作って、少しずつ増やしています。新作をいち早く知りたい人は、フォローしてもらえると嬉しいです。</p>
-    </div>
-    <a class="btn author-btn" href="https://twitter.com/intent/follow?screen_name=Tosh1000950" target="_blank" rel="noopener noreferrer">Xでフォローする</a>
-  </section>
-
-  <footer>
-    <span>© Tosh1</span>
-    <a href="../">Tosh1 トップへ →</a>
-  </footer>
-</div>
-</body>
-</html>
+<style>*{box-sizing:border-box}body{margin:0;background:#e9e9e5;color:#141413;font-family:-apple-system,'Hiragino Sans',sans-serif;line-height:1.7;padding:14px}a{color:inherit;text-decoration:none}.unit{max-width:980px;margin:auto;background:#f5f5f2;border:2px solid #141413;box-shadow:6px 6px 0 #141413}.strip{display:flex;justify-content:space-between;padding:10px 16px;border-bottom:2px solid #141413;background:#e9e9e5;font-family:monospace;font-size:11px}.led{color:#ff4d00}.mani{padding:26px 20px;border-bottom:2px solid #141413}.tag{background:#141413;color:#f5f5f2;font-family:monospace;font-size:11px;padding:2px 8px}.tag.alt{background:#ff4d00;color:#fff}h1{font-size:clamp(24px,5.5vw,38px);font-weight:800}.spec{display:grid}@media(min-width:720px){.spec{grid-template-columns:1fr 1fr}}.cell{padding:18px 20px;border-bottom:1px solid #c7c7c0}.code{font-family:monospace;font-size:11px;border:1px solid #141413;padding:2px 6px;background:#e9e9e5}.cell h2{font-size:15px}.cell p{font-size:13.5px;color:#5b5b56}.notice{background:#1c1c1a;color:#d8d8d0;padding:20px;font-size:13.5px}.notice b{color:#ff4d00;font-family:monospace;font-size:11px}.deck{padding:16px 20px;border-bottom:2px solid #141413;background:#e9e9e5;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:monospace}.hw{font-family:monospace;font-weight:700;padding:8px 12px;border:2px solid #141413;background:#f5f5f2;box-shadow:2px 2px 0 #141413;cursor:pointer}.hw.random{background:#ff4d00;color:#fff}.carts{display:grid;gap:16px;padding:20px}@media(min-width:640px){.carts{grid-template-columns:1fr 1fr}}@media(min-width:900px){.carts{grid-template-columns:repeat(3,1fr)}}.cart{background:#fff;border:2px solid #141413;box-shadow:4px 4px 0 #141413;display:flex;flex-direction:column}.cart.picked{border-color:#ff4d00;box-shadow:6px 6px 0 #ff4d00}.ctop{display:flex;justify-content:space-between;padding:6px 10px;border-bottom:2px solid #141413;background:#e9e9e5;font-family:monospace;font-size:11px;font-weight:700}.cart img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:2px solid #141413}.cb{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1}.metrics{display:grid;grid-template-columns:1fr 1fr;border:1px solid #141413;font-family:monospace;font-size:11px;text-align:center}.metrics span{padding:5px}.launch{margin-top:auto;text-align:center;background:#141413;color:#fff;font-family:monospace;font-weight:700;padding:9px}.cart:hover .launch{background:#ff4d00}footer{padding:16px 20px;border-top:2px solid #141413;background:#e9e9e5;font-family:monospace;font-size:12px}</style></head><body><div class="unit"><header class="strip"><span><span class="led">●</span> TOSH1 // SHINDAN-LAB [5 UNITS]</span><span><a href="#deck">UNITS ↓</a> <a href="https://x.com/Tosh1000950">X</a></span></header><section class="mani"><span class="tag">SPEC SHEET</span> <span class="tag alt">TESTED 100K–200K+ PATTERNS</span><h1>エンタメ診断、でも作りは結構本気です</h1><p>ここの診断は「なんとなく結果が出る」作りにはしていません。遊んだ人が「当たってる」「これ友達にもやらせたい」と思えるよう、裏側で地味な検証を重ねています。</p></section><section id="deck"><div class="deck"><span>SELECT DIAGNOSTIC UNIT</span><button class="hw random" id="rnd">RANDOM PICK</button></div><div class="carts"><a class="cart" href="https://tosh1000950.github.io/shindan/animal-love/"><div class="ctop"><span>UNIT-01</span><span>12問</span></div><img src="https://tosh1000950.github.io/shindan/animal-love/assets/top.jpg" alt="恋愛どうぶつ診断" loading="lazy"><div class="cb"><h3>恋愛どうぶつ診断</h3><div class="metrics"><span>12問</span><span>8タイプ</span></div><div class="launch">START →</div></div></a><a class="cart" href="https://tosh1000950.github.io/shindan/gem-personality/"><div class="ctop"><span>UNIT-02</span><span>20問</span></div><img src="https://tosh1000950.github.io/shindan/gem-personality/assets/top.jpg" alt="本当の性格×宝石診断" loading="lazy"><div class="cb"><h3>本当の性格×宝石診断</h3><div class="metrics"><span>20問</span><span>16タイプ</span></div><div class="launch">START →</div></div></a><a class="cart" href="https://tosh1000950.github.io/shindan/ossan/"><div class="ctop"><span>UNIT-03</span><span>12問</span></div><img src="https://tosh1000950.github.io/shindan/ossan/assets/ogp.jpg" alt="おっさん診断" loading="lazy"><div class="cb"><h3>おっさん診断</h3><div class="metrics"><span>12問</span><span>16タイプ</span></div><div class="launch">START →</div></div></a><a class="cart" href="https://tosh1000950.github.io/shindan/streamer/"><div class="ctop"><span>UNIT-04</span><span>18問</span></div><img src="https://tosh1000950.github.io/shindan/streamer/assets/ogp.jpg" alt="配信者タイプ診断" loading="lazy"><div class="cb"><h3>配信者タイプ診断</h3><div class="metrics"><span>18問</span><span>24タイプ</span></div><div class="launch">START →</div></div></a><a class="cart" href="https://tosh1000950.github.io/shindan/sea-beast/"><div class="ctop"><span>UNIT-05</span><span>12問</span></div><img src="https://tosh1000950.github.io/shindan/sea-beast/assets/ogp.jpg" alt="職場学校海獣診断" loading="lazy"><div class="cb"><h3>職場学校海獣診断</h3><div class="metrics"><span>12問</span><span>12タイプ</span></div><div class="launch">START →</div></div></a></div></section><section style="padding:20px;border-bottom:2px solid #141413;background:#e9e9e5">
+<div style="font-family:monospace;font-size:11px;font-weight:700;margin-bottom:8px">■ VERIFICATION MOVIE　<span id="mlabel"></span> <button class="hw" id="pause" style="padding:4px 10px">一時停止</button></div>
+<canvas id="sim" width="760" height="220" style="width:100%;height:220px;display:block;background:#f5f5f2;border:2px solid #141413;box-shadow:4px 4px 0 #141413"></canvas>
+<div class="tabs" id="tabs" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px"></div></section><section class="spec"><article class="cell"><span class="code">P-01</span><h2>結果から逆算して作る</h2><p>先にタイプと判定の軸を設計してから質問を書きます。最近の診断では、過去の診断と質問が被って焼き増しにならないよう見比べています。</p></article><article class="cell"><span class="code">P-02</span><h2>仮想の回答者が、想定した結果にたどり着くか</h2><p>「このタイプの人ならこう答える」という仮想ペルソナを全タイプ分作って回答させ、想定したタイプにちゃんとたどり着くかを確かめます。たどり着かない時は文面と配点を直して再検証し、1〜2問答えが揺れても結果が崩れないか、何千通りもの回答パターンで試しています。検証は時に10万回や20万回を越えることもあります。</p></article><article class="cell"><span class="code">P-03</span><h2>調整用の答えと、検証用の答えを分ける</h2><p>配点を調整する側には見せない、別の解釈で作った回答パターンを用意して、最後にそれで検証します。調整に使った答えだけで合格にしないための仕組みです。</p></article><article class="cell"><span class="code">P-04</span><h2>画像も1タイプずつ描き分け</h2><p>髪型・服装・部屋が重ならないよう、タイプごとに姿を設計しています。診断によっては男女両方の画像を用意し、答えた性別で結果の絵が変わります。</p></article><article class="cell"><span class="code">P-05</span><h2>公開前に必ず通しで確認</h2><p>質問と結果文の全文確認、テスト用のURLで実際に最後までプレイしてから公開します。シェア文や画像がスマホで壊れないかも、公開前に確かめています。</p></article><article class="cell"><span class="code">P-06</span><h2>出して終わりにしない</h2><p>公開後も、遊ばれ方を見ながら次の診断や改善に活かしていきます。</p></article></section><aside class="notice"><b>■ NOTICE</b><p>もちろん科学的な心理テストではなく、エンタメとして楽しむための診断です。実際のガチの心理テストは、有名なものだとビッグファイブやウェクスラー成人知能検査（WAIS-IV）のように、膨大な人が参加し多大な年月をかけて統計的に作られた根拠のあるものです。それら以外は、すべてほぼエンタメ診断と言えます。ただ、エンタメだからといって、諦めて適当にそれっぽい結果が出るような診断では、あまり作る意味がありません。他の診断サイトと何も変わらないからです。検証方法やデータの蓄積によって説得力を持たせる方法を捨てるのは、エンタメだから結果が適当になってもいいことの免罪符にはなりません。検証方法の改善やこれまでの蓄積を経て、さらに良い診断になるように作ってこそなので、そこは少しずつでも改善していこうと考えています。</p></aside><footer>MANUFACTURED BY TOSH1　<a href="https://x.com/Tosh1000950">作者X</a>　<a href="https://tosh1000950.github.io/">トップ</a></footer></div><script>document.getElementById("rnd").onclick=()=>{const cs=[...document.querySelectorAll(".cart")];cs.forEach(c=>c.classList.remove("picked"));const c=cs[Math.floor(Math.random()*cs.length)];c.classList.add("picked");c.scrollIntoView({behavior:"smooth",block:"center"})}</script><script>
+const names=['STEP 1/5：仮想ペルソナが質問に回答','STEP 2/5：ズレ検知 → 配点修正して再検証','STEP 3/5：1〜2問の揺らぎを10〜20万回テスト','STEP 4/5：調整側に見せない隔離データで最終検証','STEP 5/5：全タイプ到達＆揺らぎ耐性で合格'];
+const tabs=document.getElementById('tabs');names.forEach((n,i)=>{const b=document.createElement('button');b.className='tab';b.innerHTML=['1.回答','2.修正','3.揺らぎ','4.隔離検証','5.全到達'][i]+'<div style="height:3px;background:rgba(20,20,19,.2);margin-top:5px"><div class="fill" style="height:100%;width:0%;background:#141413"></div></div>';b.onclick=()=>setStep(i);tabs.appendChild(b)});
+let step=0,t0=performance.now(),paused=false;const DUR=4200;
+function setStep(i){step=i;t0=performance.now();document.getElementById('mlabel').textContent=names[i];[...tabs.children].forEach((b,j)=>b.classList.toggle('on',j===i))}
+document.getElementById('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'再生':'一時停止';t0=performance.now()};
+const sim=document.getElementById('sim'),s=sim.getContext('2d');function fit(){const d=Math.min(devicePixelRatio||1,2),w=sim.clientWidth||760;sim.width=w*d;sim.height=220*d;s.setTransform(d*w/760,0,0,d,0,0)}fit();addEventListener('resize',fit);
+const INK='#141413',OR='#ff4d00',GR='#5b5b56',CH='#e9e9e5';
+function box(bx,by,bw,bh,fill){s.fillStyle=fill;s.strokeStyle=INK;s.lineWidth=2;s.beginPath();s.rect(bx,by,bw,bh);s.fill();s.stroke()}
+function persona(px,py,label){s.fillStyle='#fff';s.strokeStyle=INK;s.lineWidth=2.5;s.beginPath();s.arc(px,py,18,0,7);s.fill();s.stroke();s.fillStyle=INK;s.beginPath();s.arc(px-6,py-2,2.5,0,7);s.arc(px+6,py-2,2.5,0,7);s.fill();s.fillStyle=GR;s.font='bold 11px monospace';s.textAlign='center';s.fillText(label,px,py+34)}
+function draw(p){s.clearRect(0,0,760,220);s.textAlign='center';
+if(step===0){persona(114,114,'想定タイプA');for(let i=0;i<4;i++){const done=i<Math.floor(p*5);box(228,48+i*38,243,24,done?'#fff':CH);s.fillStyle=INK;s.font='bold 11px monospace';s.textAlign='left';s.fillText('Q'+(i+1),240,64+i*38);if(done){s.fillStyle=OR;s.textAlign='right';s.fillText('回答済 ✓',460,64+i*38)}}
+['A','B','C'].forEach((lb,i)=>{s.fillStyle=INK;s.textAlign='left';s.fillText(lb,532,75+i*38);box(562,62+i*38,152,16,'#fff');s.fillStyle=i===0?OR:GR;s.fillRect(562,62+i*38,152*Math.min(1,p*(i===0?1.25:.55)),16)})}
+else if(step===1){const fixed=p>.52;persona(122,114,'想定タイプB');
+[['タイプA',57],['タイプB',136]].forEach((b,i)=>{const hit=fixed&&i===1,miss=!fixed&&p>.25&&i===0;box(517,b[1]-16,182,38,hit?OR:miss?INK:'#fff');s.fillStyle=hit||miss?'#fff':INK;s.font='bold 12px monospace';s.textAlign='center';s.fillText(b[0],608,b[1]+7)});
+box(316,30,128,28,fixed?OR:INK);s.fillStyle='#fff';s.font='bold 11px monospace';s.fillText(fixed?'再検証：到達 ✓':p>.32?'文面・配点を修正中…':'ズレ検知 MISS ×',380,48)}
+else if(step===2){s.fillStyle=OR;s.font='bold 13px monospace';s.fillText('揺らぎ検証: '+Math.floor(p*204800).toLocaleString()+' パターン',380,26);
+for(let i=0;i<18;i++){const pr=(p*3+i/18)%1;s.fillStyle=i%7===0?OR:INK;s.beginPath();s.arc(243+(593-243)*pr,55+(i%6)*24+(114-55-(i%6)*24)*pr,3.2,0,7);s.fill()}
+s.strokeStyle=OR;s.lineWidth=3;s.beginPath();s.arc(593,114,34,0,7);s.stroke();s.fillStyle=INK;s.font='bold 12px monospace';s.fillText('想定タイプ',593,112);s.fillStyle=OR;s.fillText('崩れず到達',593,129)}
+else if(step===3){s.strokeStyle=INK;s.setLineDash([6,4]);s.beginPath();s.moveTo(380,30);s.lineTo(380,196);s.stroke();s.setLineDash([]);
+s.fillStyle=GR;s.font='bold 11px monospace';s.fillText('調整用データ',190,32);s.fillStyle=OR;s.fillText('検証専用データ（非公開・別解釈）',570,32);
+s.fillStyle=GR;s.fillText('調整に使った答えだけでは合格にしない',190,148);
+box(512,86,116,56,p>.55?OR:'#fff');s.fillStyle=p>.55?'#fff':INK;s.font='bold 12px monospace';s.fillText(p>.55?'HOLDOUT PASS ✓':'別解釈で最終判定…',570,119)}
+else{s.fillStyle=INK;s.font='bold 12px monospace';s.fillText('合格基準：全タイプ到達 ＋ 1〜2問揺らぎ耐性',380,26);
+for(let i=0;i<12;i++){const ok=i<Math.floor(p*15),bx=380-2*100+(i%4)*100,by=48+Math.floor(i/4)*46;box(bx,by,92,38,ok?OR:'#fff');s.fillStyle=ok?'#fff':GR;s.font='bold 11px monospace';s.fillText('TYPE '+(i+1)+(ok?' ✓':''),bx+46,by+23)}}}
+function loop(now){if(!paused){let p=(now-t0)/DUR;if(p>=1)setStep((step+1)%5);else{draw(p);document.querySelectorAll('.tab .fill').forEach((f,j)=>f.style.width=j<step?'100%':j===step?(p*100)+'%':'0%')}}requestAnimationFrame(loop)}
+setStep(0);requestAnimationFrame(loop);
+</script></body></html>
