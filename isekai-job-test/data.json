@@ -23,14 +23,9 @@
         "short": "女"
       },
       {
-        "id": "male1",
-        "label": "男性 I",
-        "short": "男I"
-      },
-      {
-        "id": "male2",
-        "label": "男性 II",
-        "short": "男II"
+        "id": "male",
+        "label": "男性",
+        "short": "男"
       }
     ],
     "scoring": {
