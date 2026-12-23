@@ -30,12 +30,12 @@
       }
     ],
     "chapterBackgrounds": {
-      "top": "assets/bg/top_cover.png",
-      "1": "assets/bg/ch1_morning.png",
-      "2": "assets/bg/ch2_town.png",
-      "3": "assets/bg/ch3_battle.png",
-      "4": "assets/bg/ch4_dawn.png",
-      "result": "assets/bg/result_backdrop.png"
+      "top": "assets/bg/top_cover.jpg",
+      "1": "assets/bg/ch1_morning.jpg",
+      "2": "assets/bg/ch2_town.jpg",
+      "3": "assets/bg/ch3_battle.jpg",
+      "4": "assets/bg/ch4_dawn.jpg",
+      "result": "assets/bg/result_backdrop.jpg"
     },
     "scoring": {
       "method": "hybrid_normalized_2stage",
