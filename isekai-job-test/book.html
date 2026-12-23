@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>異世界ジョブ診断｜StPageFlip絵本めくり試作（v4 trial）</title>
-<meta name="description" content="四隅をつまんで紙がしなる本物の絵本のページめくりで進む、異世界ジョブ診断（StPageFlip試作版）。">
+<title>異世界ジョブ診断｜重厚ハードカバー絵本版（v5 trial）</title>
+<meta name="description" content="分厚いハードカバーの絵本をひらき、24の見開きパノラマ風景をめくりながら進む異世界ジョブ診断。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="異世界ジョブ診断">
 <meta property="og:description" content="もし異世界に転生したら？ 絵本をめくりながら、あなたに似合う30ジョブが見つかります。">
@@ -30,47 +30,58 @@
 </script>
 <style>
   :root {
-    --desk: #dfd3be;
-    --desk-deep: #cec0a7;
-    --cover: #2b303a;
-    --cover-2: #20252e;
+    --desk-top: #3a2e25;
+    --desk-mid: #281f18;
+    --desk-deep: #18120e;
+    --cloth: #1f2a3d;
+    --cloth-dark: #151d2b;
+    --cloth-hi: #2d3d57;
+    --spine-dark: #101622;
+    --foil: #d8b56b;
+    --foil-bright: #f2d99a;
+    --foil-deep: #9c7632;
     --brass: #b89047;
-    --paper: #f7f2e7;
-    --paper-warm: #ede5d4;
-    --paper-light: #fcf9f2;
-    --ink: #1e1b18;
-    --ink-soft: #564e44;
-    --ink-mute: #827668;
-    --rule: rgba(30, 27, 24, 0.16);
-    --rule-strong: rgba(30, 27, 24, 0.34);
+    --paper: #f8f2e4;
+    --paper-panel: rgba(251, 246, 236, 0.93);
+    --paper-warm: #ede3cd;
+    --paper-light: #fffcf5;
+    --ink: #1b1611;
+    --ink-soft: #4e4438;
+    --ink-mute: #766959;
+    --rule: rgba(27, 22, 17, 0.16);
+    --rule-strong: rgba(27, 22, 17, 0.34);
     --indigo: #213448;
-    --vermilion: #b8432e;
-    --vermilion-dark: #943220;
+    --vermilion: #a63a24;
+    --vermilion-dark: #822a19;
     --group-color: #213448;
     --group-wash: #e4ecf4;
-    --group-accent: #b8432e;
-    --shadow-print: 0 18px 36px -16px rgba(30,24,18,0.32), 0 4px 10px -4px rgba(30,24,18,0.14);
-    --shadow-slip: 0 4px 10px -7px rgba(30,24,18,0.28);
+    --group-accent: #a63a24;
+    --shadow-print: 0 22px 42px -18px rgba(10, 7, 4, 0.58), 0 6px 14px -6px rgba(10, 7, 4, 0.35);
+    --shadow-slip: 0 2px 6px -2px rgba(27, 22, 17, 0.16);
     --serif: "Shippori Mincho", "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
     --sans: "Zen Kaku Gothic New", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    --stack-l: 3px;
+    --stack-r: 17px;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
   html, body {
     margin: 0; padding: 0; width: 100%; max-width: 100%;
     background:
-      radial-gradient(ellipse at 50% 0%, rgba(255,250,238,0.6), transparent 62%),
-      linear-gradient(180deg, var(--desk) 0%, var(--desk-deep) 100%);
+      radial-gradient(ellipse at 50% 18%, rgba(214, 174, 108, 0.16), transparent 58%),
+      radial-gradient(ellipse at 50% 50%, var(--desk-top) 0%, var(--desk-mid) 58%, var(--desk-deep) 100%);
     color: var(--ink);
     font-family: var(--sans);
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
     min-height: 100svh;
   }
+  /* Subtle warm table grain */
   body::before {
-    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.25;
-    background-image: radial-gradient(rgba(82,62,38,0.16) 0.6px, transparent 0.6px);
-    background-size: 22px 22px;
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.12;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(255, 228, 185, 0.08) 0 2px, transparent 2px 44px),
+      repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.14) 0 1px, transparent 1px 12px);
   }
 
   button, a { font-family: inherit; color: inherit; }
@@ -78,41 +89,44 @@
   img { display: block; max-width: 100%; }
   [hidden] { display: none !important; }
 
-  /* Running Header */
+  /* Running Header (dark wood translucent bar matching desk) */
   .running-head {
     position: sticky; top: 0; z-index: 400;
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 10px 16px;
-    background: rgba(242, 235, 222, 0.94);
-    border-bottom: 1px solid var(--rule);
+    padding: 8px 16px;
+    background: rgba(24, 18, 14, 0.90);
+    border-bottom: 1px solid rgba(216, 181, 107, 0.25);
+    color: #f4ead6;
   }
   .brand-mini {
     display: flex; align-items: baseline; gap: 8px;
-    font-family: var(--serif); font-weight: 700; font-size: 15px; letter-spacing: 0.06em;
-    background: none; border: 0; padding: 4px 2px; white-space: nowrap;
+    font-family: var(--serif); font-weight: 700; font-size: 15px; letter-spacing: 0.08em;
+    background: none; border: 0; padding: 3px 2px; white-space: nowrap; color: #f6ebd5;
   }
-  .brand-mini .edition { font-family: var(--sans); font-size: 10px; letter-spacing: 0.12em; color: var(--ink-mute); }
+  .brand-mini .edition { font-family: var(--sans); font-size: 10px; letter-spacing: 0.12em; color: rgba(216, 181, 107, 0.78); }
   @media (max-width: 520px) {
     .brand-mini .edition { display: none; }
-    .running-head { padding: 8px 12px; }
+    .running-head { padding: 7px 12px; }
     .icon-btn { padding: 5px 8px; font-size: 11.5px; }
     .test-ribbon { font-size: 9.5px; padding: 2px 5px; }
   }
   .head-tools { display: flex; align-items: center; gap: 7px; position: relative; }
   .icon-btn {
     display: inline-flex; align-items: center; gap: 5px;
-    padding: 6px 10px; font-size: 12px; background: var(--paper-light);
-    border: 1px solid var(--rule-strong); border-radius: 2px; white-space: nowrap;
+    padding: 5px 10px; font-size: 12px;
+    background: rgba(42, 34, 28, 0.95); color: #f4ead6;
+    border: 1px solid rgba(216, 181, 107, 0.42); border-radius: 2px; white-space: nowrap;
   }
-  .icon-btn.on { background: var(--indigo); color: #fbf8f1; border-color: var(--indigo); }
+  .icon-btn.on { background: var(--vermilion); color: #fbf8f1; border-color: var(--foil); }
   .test-ribbon {
-    font-size: 10px; letter-spacing: 0.06em; padding: 3px 7px;
-    border: 1px solid rgba(184,67,46,0.45); color: var(--vermilion); background: rgba(184,67,46,0.07);
+    font-size: 10px; letter-spacing: 0.08em; padding: 3px 7px;
+    border: 1px solid rgba(216, 181, 107, 0.48); color: var(--foil); background: rgba(216, 181, 107, 0.09);
   }
 
   .sound-popover {
-    position: absolute; right: 0; top: calc(100% + 8px); width: 278px;
-    padding: 16px; background: var(--paper-light); border: 1.5px solid var(--ink);
+    position: absolute; right: 0; top: calc(100% + 8px); width: 280px;
+    padding: 16px; background: var(--paper-light); color: var(--ink);
+    border: 1.5px solid var(--foil-deep);
     box-shadow: var(--shadow-print); z-index: 460;
     display: flex; flex-direction: column; gap: 11px;
   }
@@ -121,32 +135,32 @@
   .sound-popover input[type="range"] { width: 100%; accent-color: var(--vermilion); }
   .speed-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .pop-note { margin: 0; font-size: 11px; color: var(--ink-mute); line-height: 1.55; border-top: 1px dashed var(--rule); padding-top: 8px; }
-  .pop-tag { font-size: 10px; color: var(--vermilion); border: 1px solid rgba(184,67,46,0.4); padding: 1px 5px; margin-left: 4px; font-weight: 500; }
+  .pop-tag { font-size: 10px; color: var(--vermilion); border: 1px solid rgba(166,58,36,0.4); padding: 1px 5px; margin-left: 4px; font-weight: 500; }
 
-  .screen { position: relative; z-index: 10; min-height: calc(100svh - 52px); }
+  .screen { position: relative; z-index: 10; min-height: calc(100svh - 46px); }
 
   /* Common UI */
   .stamp {
     display: inline-flex; align-items: center; gap: 5px;
     font-family: var(--serif); font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em;
     padding: 3px 9px; border: 1.5px solid var(--vermilion); color: var(--vermilion);
-    background: rgba(252,249,242,0.92); line-height: 1.2;
+    background: rgba(255,252,245,0.94); line-height: 1.2;
   }
   .stamp.indigo { border-color: var(--indigo); color: var(--indigo); }
   .stamp.group { border-color: var(--group-color); color: var(--group-color); }
-  .stamp.gold { border-color: var(--brass); color: #7a5c1d; background: rgba(251,244,224,0.95); }
+  .stamp.gold { border-color: var(--foil); color: var(--foil-bright); background: rgba(16, 22, 34, 0.72); }
 
   .btn-primary {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    width: 100%; min-height: 50px; padding: 11px 16px;
-    background: var(--vermilion); color: #fbf8f1; border: 1.5px solid var(--vermilion-dark);
+    width: 100%; min-height: 48px; padding: 11px 16px;
+    background: var(--vermilion); color: #fbf8f1; border: 1.5px solid var(--foil);
     font-family: var(--serif); font-size: 16px; font-weight: 700; letter-spacing: 0.08em;
-    box-shadow: 4px 4px 0 rgba(30,27,24,0.24); text-decoration: none;
+    box-shadow: 0 6px 18px -6px rgba(0,0,0,0.45); text-decoration: none;
   }
   .btn-primary:hover { background: var(--vermilion-dark); }
   .btn-secondary {
     display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-    width: 100%; min-height: 44px; padding: 9px 14px;
+    width: 100%; min-height: 42px; padding: 8px 14px;
     background: var(--paper-light); color: var(--ink); border: 1px solid var(--rule-strong);
     font-size: 13px; font-weight: 700; text-decoration: none;
   }
@@ -180,242 +194,486 @@
   .hero-plate .art-fallback-top { opacity: 0; }
   .hero-plate .art-fallback { padding-bottom: 58px; }
 
-  /* ======================== TOP INTRO SCREEN ======================== */
-  .scene-bg-cover { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-  .scene-bg-cover svg, .scene-bg-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .scene-bg-cover img { opacity: 0; transition: opacity 0.4s; }
-  .scene-bg-cover.has-real img { opacity: 1; }
-  .scene-bg-cover.has-real svg { opacity: 0; }
-  .cover-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(244,239,228,0.42), rgba(232,222,202,0.84)); }
-
-  .top-wrap {
-    position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; padding: 20px 16px 44px;
-    display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-items: center;
+  /* ======================== CLOSED HARDCOVER LANDING (Harry Potter-style Tome) ======================== */
+  .cover-hall {
+    min-height: calc(100svh - 46px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 20px 16px 26px; gap: 18px;
   }
-  @media (min-width: 880px) {
-    .top-wrap { grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); gap: 44px; padding: 26px 32px 44px; min-height: calc(100svh - 52px); }
+  .tome-stage {
+    position: relative;
+    perspective: 1600px;
+    display: flex; align-items: center; justify-content: center;
+    padding: 6px 24px 18px 8px;
   }
-  .collage-stage { position: relative; width: 100%; max-width: 490px; margin: 0 auto; aspect-ratio: 1 / 0.96; }
-  .collage-back-paper { position: absolute; inset: 6% 9% 8% 6%; background: rgba(252,249,242,0.88); border: 1px solid var(--rule); transform: rotate(-2.2deg); z-index: 1; }
-  .print-card { position: absolute; background: var(--paper-light); padding: 6px; box-shadow: var(--shadow-print); border: 1px solid rgba(30,27,24,0.12); cursor: pointer; }
-  .print-card.main { left: 16%; top: 4%; width: 58%; aspect-ratio: 3 / 4; z-index: 4; transform: rotate(-1.4deg); }
-  .print-card.left { left: 3%; bottom: 8%; width: 31%; aspect-ratio: 3 / 4; z-index: 3; transform: rotate(-6.8deg); }
-  .print-card.right { right: 3%; top: 15%; width: 33%; aspect-ratio: 3 / 4; z-index: 2; transform: rotate(5.4deg); }
-  .print-caption { position: absolute; left: 14%; bottom: 1%; z-index: 6; display: flex; align-items: center; gap: 8px; padding: 5px 11px; background: var(--paper-light); border: 1px solid var(--rule-strong); font-size: 12px; transform: rotate(0.6deg); }
-  .cycle-hint { position: absolute; right: 4%; bottom: 2%; z-index: 6; background: rgba(252,249,242,0.9); border: 0; border-bottom: 1px solid var(--rule-strong); padding: 2px 6px; font-size: 11px; color: var(--ink-soft); }
-
-  .top-copy {
-    display: flex; flex-direction: column; gap: 13px;
-    background: rgba(252,249,242,0.9); border: 1.5px solid var(--cover);
-    box-shadow: 6px 6px 0 var(--cover), 14px 18px 34px -16px rgba(24,18,12,0.34);
-    padding: 22px 22px 20px;
+  /* Thick closed hardcover physical construction */
+  .tome-3d {
+    position: relative;
+    display: flex; align-items: stretch;
+    width: min(460px, calc(100vw - 54px));
+    min-height: min(600px, calc(100svh - 175px));
+    border-radius: 5px 7px 7px 5px;
+    transform: rotateY(-5deg) rotateX(1.2deg);
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(.2,.75,.25,1);
+    box-shadow:
+      0 34px 54px -18px rgba(0, 0, 0, 0.78),
+      0 14px 24px -10px rgba(0, 0, 0, 0.62),
+      -10px 22px 26px -14px rgba(0, 0, 0, 0.58);
   }
-  .hero-title { margin: 0; font-family: var(--serif); font-weight: 800; font-size: clamp(32px, 8vw, 48px); line-height: 1.1; letter-spacing: 0.04em; }
-  @media (min-width: 880px) { .hero-title { font-size: clamp(38px, 3.6vw, 48px); white-space: nowrap; } }
-  .hero-title .title-accent { color: var(--vermilion); }
-  .hero-subtitle { margin: 0; font-family: var(--serif); font-size: clamp(15px, 3.3vw, 18.5px); line-height: 1.6; color: var(--ink-soft); border-left: 3px solid var(--indigo); padding-left: 12px; }
-  .hero-lead { margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.8; }
-  .hero-meta-line { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 9px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: 12.5px; color: var(--ink-soft); }
-  .avatar-block { background: var(--paper); border: 1px solid var(--rule); padding: 11px 13px; }
-  .avatar-label { font-size: 12px; color: var(--ink-soft); margin: 0 0 7px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-  .avatar-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-  .avatar-tab { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 8px; font-size: 13px; font-weight: 700; background: var(--paper-light); border: 1px solid var(--rule-strong); color: var(--ink-soft); }
-  .avatar-tab .mini-dot { width: 9px; height: 9px; border-radius: 50%; border: 1px solid currentColor; }
-  .avatar-tab[aria-pressed="true"] { background: var(--indigo); border-color: var(--indigo); color: #fbf8f1; }
-  .avatar-tab[aria-pressed="true"] .mini-dot { background: var(--brass); border-color: var(--brass); }
-  .privacy-foot { margin: 0; font-size: 11px; color: var(--ink-mute); text-align: center; }
+  .tome-3d:hover { transform: rotateY(-2deg) rotateX(0.5deg) translateY(-2px); }
+  .tome-3d.is-opening { transform: rotateY(-22deg) scale(1.03); opacity: 0.92; }
 
-  /* ======================== StPageFlip BOOK STAGE ======================== */
+  /* Left Spine with raised leather bands */
+  .tome-spine {
+    width: 40px; flex-shrink: 0; position: relative; z-index: 4;
+    border-radius: 6px 0 0 6px;
+    background:
+      linear-gradient(90deg,
+        #0c111b 0%,
+        #223048 26%,
+        #1a2436 56%,
+        #0f1521 86%,
+        #070a10 100%);
+    box-shadow: inset -2px 0 5px rgba(0,0,0,0.65), inset 2px 0 4px rgba(255,235,190,0.08);
+    display: flex; flex-direction: column; justify-content: space-between; padding: 26px 0;
+  }
+  @media (max-width: 520px) {
+    .tome-spine { width: 28px; }
+    .tome-3d { min-height: 490px; width: calc(100vw - 52px); transform: none; }
+  }
+  .spine-band {
+    height: 10px; width: 100%;
+    background: linear-gradient(180deg, rgba(255,230,175,0.22) 0%, #1d283b 35%, #0c1018 85%, rgba(255,230,175,0.12) 100%);
+    border-top: 1px solid rgba(216,181,107,0.45);
+    border-bottom: 1px solid rgba(216,181,107,0.38);
+  }
+  .spine-title {
+    writing-mode: vertical-rl; text-orientation: upright;
+    margin: 0 auto; font-family: var(--serif); font-size: 12px; font-weight: 700;
+    letter-spacing: 0.25em; color: rgba(242, 217, 154, 0.78);
+    text-shadow: 0 1px 2px #000;
+  }
+
+  /* Thick clothbound Front Board (protruding past page block) */
+  .tome-front {
+    flex: 1; position: relative; z-index: 5;
+    border-radius: 0 6px 6px 0;
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.018) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,0.09) 0 2px, transparent 2px 5px),
+      linear-gradient(155deg, #27354d 0%, #1a2436 52%, #131a28 100%);
+    border: 2px solid #0e141f;
+    border-left: 3px solid rgba(0, 0, 0, 0.65);
+    box-shadow:
+      inset 4px 0 10px rgba(0,0,0,0.52),
+      inset -2px 2px 6px rgba(255, 232, 182, 0.08),
+      inset 0 -3px 8px rgba(0,0,0,0.45);
+    padding: 18px 18px 16px;
+    display: flex; flex-direction: column;
+  }
+  /* Embossed vertical hinge groove */
+  .tome-front::before {
+    content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 2px;
+    background: linear-gradient(90deg, rgba(0,0,0,0.6), rgba(255,235,190,0.12));
+    pointer-events: none;
+  }
+  /* Antique brass corner guards */
+  .brass-corner {
+    position: absolute; width: 22px; height: 22px; z-index: 7; pointer-events: none;
+    border-color: var(--foil); border-style: solid; opacity: 0.88;
+  }
+  .bc-tr { top: 6px; right: 6px; border-width: 3px 3px 0 0; }
+  .bc-br { bottom: 6px; right: 6px; border-width: 0 3px 3px 0; }
+  .bc-tl { top: 6px; left: 16px; border-width: 3px 0 0 3px; }
+  .bc-bl { bottom: 6px; left: 16px; border-width: 0 0 3px 3px; }
+
+  /* Visible thick fore-edge & tail-edge stacked cream page block */
+  .tome-fore-edge {
+    position: absolute; top: 7px; bottom: 7px; right: -19px; width: 20px; z-index: 2;
+    border-radius: 0 3px 3px 0;
+    background:
+      linear-gradient(180deg, rgba(72,56,36,0.28) 0%, transparent 10%, transparent 88%, rgba(56,42,26,0.34) 100%),
+      repeating-linear-gradient(90deg,
+        #efe6d3 0px, #efe6d3 1.4px,
+        #d8cab0 1.4px, #d8cab0 2.5px,
+        #f5efe0 2.5px, #f5efe0 3.6px);
+    box-shadow: inset 3px 0 6px rgba(32, 22, 10, 0.35), 2px 3px 8px rgba(0,0,0,0.42);
+    border-right: 1px solid #b5a382;
+    transform: skewY(-0.6deg);
+    transform-origin: left center;
+  }
+  /* Back cover board peeking past the page block */
+  .tome-back-edge {
+    position: absolute; top: 3px; bottom: -16px; left: 4px; right: -23px; z-index: 1;
+    border-radius: 5px 7px 7px 5px;
+    background: linear-gradient(160deg, #161f2e 0%, #0d131d 100%);
+    border: 1px solid #090d14;
+    box-shadow: 6px 12px 24px rgba(0,0,0,0.68);
+  }
+  /* Bottom tail-edge page block */
+  .tome-tail-edge {
+    position: absolute; left: 38px; right: -18px; bottom: -12px; height: 13px; z-index: 2;
+    background:
+      linear-gradient(90deg, rgba(40,28,16,0.45) 0%, transparent 12%, transparent 90%, rgba(40,28,16,0.35) 100%),
+      repeating-linear-gradient(180deg,
+        #ece2cd 0px, #ece2cd 1.5px,
+        #d2c2a4 1.5px, #d2c2a4 2.6px);
+    border-bottom: 1px solid #a99573;
+    transform: skewX(-16deg);
+    transform-origin: top left;
+  }
+  @media (max-width: 520px) {
+    .tome-fore-edge { right: -14px; width: 15px; }
+    .tome-back-edge { right: -18px; bottom: -13px; }
+    .tome-tail-edge { left: 26px; right: -13px; height: 10px; bottom: -10px; }
+  }
+
+  /* Gold-foil inner cover border & art plate */
+  .cover-foil-frame {
+    position: relative; flex: 1;
+    border: 1.5px solid rgba(216, 181, 107, 0.72);
+    outline: 1px solid rgba(216, 181, 107, 0.34);
+    outline-offset: -6px;
+    padding: 18px 16px 16px;
+    display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: space-between; gap: 12px;
+    margin-left: 8px;
+  }
+  .cover-eyebrow {
+    font-family: var(--serif); font-size: 11px; letter-spacing: 0.2em; color: var(--foil);
+    padding: 3px 12px; border-top: 1px solid rgba(216,181,107,0.45); border-bottom: 1px solid rgba(216,181,107,0.45);
+  }
+  .cover-title {
+    margin: 0; font-family: var(--serif); font-weight: 800;
+    font-size: clamp(29px, 7vw, 40px); letter-spacing: 0.12em; line-height: 1.18;
+    color: var(--foil-bright);
+    text-shadow: 0 2px 0 #0a0e16, 0 0 18px rgba(216, 181, 107, 0.26);
+  }
+  .cover-sub {
+    margin: 0; font-family: var(--serif); font-size: 13px; letter-spacing: 0.06em; line-height: 1.65;
+    color: rgba(242, 231, 207, 0.88);
+  }
+  .cover-art-window {
+    position: relative; width: 100%; aspect-ratio: 16 / 10;
+    background: #141a25;
+    border: 2px solid var(--foil-deep);
+    box-shadow: inset 0 0 0 1px rgba(242,217,154,0.35), 0 8px 18px -8px rgba(0,0,0,0.68);
+    overflow: hidden;
+  }
+  .cover-art-window svg, .cover-art-window img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  }
+  .cover-art-window img { opacity: 0; transition: opacity 0.35s; }
+  .cover-art-window.has-real img { opacity: 1; }
+  .cover-art-window.has-real svg { opacity: 0; }
+  .cover-open-btn {
+    width: 100%; min-height: 50px; padding: 12px 18px;
+    background: linear-gradient(180deg, #b8422b 0%, #8e2d1b 100%);
+    color: #fbf5e6; border: 1.5px solid var(--foil);
+    font-family: var(--serif); font-size: 16.5px; font-weight: 800; letter-spacing: 0.12em;
+    box-shadow: inset 0 1px 0 rgba(255,228,178,0.35), 0 8px 16px -6px rgba(0,0,0,0.58);
+  }
+  .cover-open-btn:hover { background: linear-gradient(180deg, #c64b33 0%, #9b331f 100%); }
+  .cover-folio-mark {
+    font-family: var(--serif); font-size: 10.5px; letter-spacing: 0.16em; color: rgba(216,181,107,0.72);
+  }
+
+  /* Companion bar sitting quietly on the desk below the closed book */
+  .desk-companion {
+    width: min(560px, 100%);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px;
+    padding: 10px 14px;
+    background: rgba(24, 18, 14, 0.72);
+    border: 1px solid rgba(216, 181, 107, 0.28);
+    color: #f0e4cd; font-size: 12px;
+  }
+  .desk-avatar-group { display: inline-flex; align-items: center; gap: 7px; }
+  .desk-pill {
+    padding: 4px 11px; font-size: 12px; font-weight: 700;
+    background: rgba(255,252,245,0.08); color: #efe3ca;
+    border: 1px solid rgba(216, 181, 107, 0.36);
+  }
+  .desk-pill[aria-pressed="true"] { background: var(--foil); color: #1a1610; border-color: var(--foil-bright); }
+  .desk-link-btn {
+    padding: 4px 10px; font-size: 12px; font-weight: 700;
+    background: transparent; color: var(--foil-bright);
+    border: 1px solid rgba(216, 181, 107, 0.42);
+  }
+  .desk-note { margin: 0; font-size: 11px; color: rgba(240, 228, 205, 0.65); text-align: center; }
+
+  /* ======================== OPEN HARDCOVER + StPageFlip STAGE ======================== */
   .book-room {
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 8px 10px 20px; min-height: calc(100svh - 52px);
+    padding: 8px 10px 18px; min-height: calc(100svh - 46px);
     position: relative; z-index: 5;
   }
-  @media (min-width: 860px) { .book-room { padding: 10px 24px 18px; } }
-
   .book-hud {
-    width: 100%; max-width: 940px;
-    display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px;
+    width: 100%; max-width: 1060px;
+    display: flex; flex-direction: column; gap: 5px; margin-bottom: 8px;
   }
   .chapter-ribbon { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .ch-pip {
-    display: flex; flex-direction: column; align-items: center; padding: 4px 4px;
-    font-size: 10px; color: var(--ink-mute); background: rgba(252,249,242,0.74); border: 1px solid var(--rule);
+    display: flex; flex-direction: column; align-items: center; padding: 3px 4px;
+    font-size: 10px; color: rgba(235, 223, 198, 0.62);
+    background: rgba(24, 18, 14, 0.62); border: 1px solid rgba(216, 181, 107, 0.22);
   }
   .ch-pip strong { font-family: var(--serif); font-size: 11px; }
-  .ch-pip.active { background: var(--cover); border-color: var(--cover); color: #fbf8f1; }
-  .ch-pip.done { border-color: var(--vermilion); color: var(--vermilion); background: rgba(252,249,242,0.92); }
+  .ch-pip.active { background: var(--cloth-hi); border-color: var(--foil); color: var(--foil-bright); }
+  .ch-pip.done { border-color: rgba(216, 181, 107, 0.52); color: rgba(242, 217, 154, 0.9); background: rgba(31,42,61,0.75); }
 
   .hud-bar {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-    font-size: 12.5px; color: var(--ink-soft);
-    background: rgba(252,249,242,0.82); border: 1px solid var(--rule); padding: 6px 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    font-size: 12px; color: #efe3ca;
+    background: rgba(24, 18, 14, 0.72); border: 1px solid rgba(216, 181, 107, 0.24); padding: 5px 12px;
   }
-  .hud-left, .hud-right { display: flex; align-items: center; gap: 10px; }
+  .hud-left, .hud-right { display: flex; align-items: center; gap: 8px; }
   .hud-btn {
     padding: 4px 10px; font-size: 12px; font-weight: 700;
     background: var(--paper-light); border: 1px solid var(--rule-strong); color: var(--ink);
   }
+  .hud-btn.dark {
+    background: rgba(255,252,245,0.1); color: #f4ead6; border-color: rgba(216,181,107,0.42);
+  }
   .hud-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-  .hud-btn.speaking { background: var(--vermilion); border-color: var(--vermilion); color: #fbf8f1; }
-  .hud-folio b { font-family: var(--serif); color: var(--vermilion); font-size: 15px; }
+  .hud-btn.speaking { background: var(--vermilion); border-color: var(--foil); color: #fbf8f1; }
+  .hud-folio b { font-family: var(--serif); color: var(--foil-bright); font-size: 15px; }
 
-  /* Container wrapping StPageFlip instance */
+  /* Hardcover outer cradle around open StPageFlip spread */
+  .open-boards {
+    position: relative;
+    padding: 10px 12px 12px;
+    border-radius: 6px;
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.016) 0 2px, transparent 2px 5px),
+      linear-gradient(180deg, #25334a 0%, #172030 100%);
+    border: 2px solid #0b1019;
+    box-shadow:
+      0 30px 56px -18px rgba(0, 0, 0, 0.78),
+      0 10px 22px -8px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 rgba(242,217,154,0.22);
+    max-width: 1060px; width: 100%;
+    display: flex; align-items: stretch; justify-content: center;
+  }
+  @media (max-width: 859px) {
+    .open-boards { padding: 7px 9px 9px; max-width: 470px; }
+  }
+  /* Dynamic left/right stacked paper thickness indicators */
+  .page-stack-l, .page-stack-r {
+    flex-shrink: 0; align-self: stretch;
+    transition: width 0.35s ease;
+    background: repeating-linear-gradient(90deg, #ede4d1 0px, #ede4d1 1.4px, #d0c0a3 1.4px, #d0c0a3 2.5px);
+    box-shadow: inset 0 0 6px rgba(30,22,12,0.28);
+  }
+  .page-stack-l { width: var(--stack-l); border-left: 1px solid #a89474; border-radius: 2px 0 0 2px; }
+  .page-stack-r { width: var(--stack-r); border-right: 1px solid #a89474; border-radius: 0 2px 2px 0; }
+  @media (max-width: 859px) { .page-stack-l { width: 0; border: 0; } .page-stack-r { width: 8px; } }
+
   .flipbook-stage {
-    width: 100%; max-width: 940px;
+    flex: 1; min-width: 0;
     display: flex; align-items: center; justify-content: center;
-    padding: 2px 0 6px;
-    filter: drop-shadow(0 22px 28px rgba(28, 22, 14, 0.30));
   }
   #flipbook-mount { width: 100%; display: flex; justify-content: center; }
 
-  /* Individual StPageFlip Page Styling */
+  /* Individual StPageFlip Page */
   .pf-page {
     background: var(--paper);
     color: var(--ink);
     overflow: hidden;
-    border: 1px solid rgba(30, 27, 24, 0.14);
+    position: relative;
   }
-  .pf-page.--left {
-    border-right: 0;
-    box-shadow: inset -18px 0 28px -18px rgba(30, 22, 14, 0.28);
-  }
-  .pf-page.--right {
-    border-left: 0;
-    box-shadow: inset 18px 0 28px -18px rgba(30, 22, 14, 0.24);
-  }
+  .pf-page.--left { box-shadow: inset -22px 0 30px -18px rgba(18, 12, 6, 0.38); }
+  .pf-page.--right { box-shadow: inset 22px 0 30px -18px rgba(18, 12, 6, 0.34); }
 
-  /* Hardcover Front & Back */
-  .pf-cover {
+  /* Hardcover inside StPageFlip (page 0 & last page) */
+  .pf-hard-cover {
     width: 100%; height: 100%;
-    background: linear-gradient(155deg, #323946 0%, #20252e 100%);
-    color: #f6efe0;
-    padding: 22px;
-    display: flex; flex-direction: column; justify-content: space-between;
-    position: relative; overflow: hidden;
-    border: 2px solid rgba(184,144,71,0.45);
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.018) 0 2px, transparent 2px 5px),
+      linear-gradient(155deg, #27354d 0%, #1a2436 55%, #111824 100%);
+    color: #f6efe0; padding: 20px; position: relative; overflow: hidden;
+    border: 2px solid #0b1019;
   }
-  .pf-cover-bg { position: absolute; inset: 0; opacity: 0.28; pointer-events: none; }
-  .pf-cover-bg svg, .pf-cover-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .pf-cover-frame {
-    position: relative; z-index: 2; height: 100%;
-    border: 1px solid rgba(212, 178, 108, 0.65);
-    padding: 24px 20px;
+  .pf-hard-frame {
+    height: 100%; border: 1.5px solid rgba(216,181,107,0.72);
+    outline: 1px solid rgba(216,181,107,0.3); outline-offset: -6px;
+    padding: 20px 18px;
     display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px;
   }
-  .pf-cover-frame h2 {
-    margin: 0; font-family: var(--serif); font-size: clamp(28px, 5vw, 40px); font-weight: 800; letter-spacing: 0.12em; color: #fbf5e4;
+  .pf-hard-frame h2 { margin: 0; font-family: var(--serif); font-size: clamp(26px, 4vw, 36px); font-weight: 800; letter-spacing: 0.12em; color: var(--foil-bright); }
+  .pf-hard-frame p { margin: 0; font-family: var(--serif); font-size: 13.5px; color: rgba(242,231,207,0.88); line-height: 1.75; }
+  .pf-hard-btn {
+    padding: 11px 24px; background: linear-gradient(180deg, #b8422b 0%, #8e2d1b 100%);
+    color: #fbf5e6; border: 1.5px solid var(--foil);
+    font-family: var(--serif); font-size: 15px; font-weight: 700; letter-spacing: 0.1em;
   }
-  .pf-cover-frame p { margin: 0; font-family: var(--serif); font-size: 14px; color: #e2d5b7; line-height: 1.7; }
-  .pf-cover-btn {
-    margin-top: 8px; padding: 12px 24px;
-    background: var(--vermilion); color: #fbf8f1;
-    border: 1px solid #d9b675; font-family: var(--serif); font-size: 15.5px; font-weight: 700; letter-spacing: 0.1em;
-  }
-  .pf-corner-hint {
-    position: absolute; bottom: 10px; right: 14px; z-index: 3;
-    font-size: 11px; color: rgba(246, 239, 224, 0.72); letter-spacing: 0.06em;
-  }
+  .pf-corner-hint { position: absolute; bottom: 10px; right: 14px; font-size: 11px; color: rgba(242,217,154,0.75); }
 
-  /* Left Illustration Page (desktop spread) */
-  .pf-illus-page {
-    height: 100%; padding: 18px 20px 16px 18px;
-    display: flex; flex-direction: column; background: var(--paper);
-  }
-  .illus-mat {
-    flex: 1; background: var(--paper-light); padding: 8px;
-    border: 1px solid rgba(30,27,24,0.16);
-    box-shadow: inset 0 0 0 1px rgba(184,144,71,0.22);
-    display: flex; flex-direction: column; min-height: 0;
-  }
-  .illus-img-box {
-    position: relative; flex: 1; width: 100%; overflow: hidden; background: var(--paper-warm);
-  }
-  .illus-img-box svg, .illus-img-box img.real-bg {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  }
-  .illus-img-box img.real-bg { opacity: 0; transition: opacity 0.3s; }
-  .illus-img-box.has-real img.real-bg { opacity: 1; }
-  .illus-img-box.has-real svg { opacity: 0; }
-  .illus-cap {
-    padding: 9px 4px 2px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
-    font-family: var(--serif);
-  }
-  .illus-cap strong { font-size: 13px; letter-spacing: 0.05em; }
-  .illus-cap span { font-size: 10.5px; color: var(--ink-mute); }
-  .illus-sub { margin: 4px 4px 2px; font-size: 11.5px; color: var(--ink-soft); line-height: 1.5; border-left: 2px solid var(--brass); padding-left: 8px; }
-
-  /* Right Story Question Page (desktop) & Unified Single Page (mobile) */
-  .pf-story-page {
-    height: 100%; padding: 16px 20px 12px 22px;
-    display: flex; flex-direction: column; justify-content: flex-start; gap: 10px;
+  /* Opening Spread (pages 1-2 desktop / page 1 mobile) */
+  .pf-prologue {
+    height: 100%; padding: 24px 26px;
+    display: flex; flex-direction: column; justify-content: space-between;
     background: var(--paper); position: relative;
   }
-  .pf-story-page.mobile-unit { padding: 12px 14px 12px 18px; gap: 8px; }
-  .mob-illus-strip {
-    position: relative; width: 100%; height: 108px; flex-shrink: 0;
-    margin-bottom: 2px; padding: 3px; background: var(--paper-light);
-    border: 1px solid rgba(30,27,24,0.16);
+  .pf-exlibris {
+    border: 1.5px solid rgba(156,118,50,0.65); outline: 1px solid rgba(156,118,50,0.28); outline-offset: -6px;
+    padding: 18px; text-align: center; background: var(--paper-light);
+    display: flex; flex-direction: column; gap: 10px; margin: auto 0;
   }
-  .mob-illus-strip .illus-img-box { width: 100%; height: 100%; }
+  .pf-exlibris h2 { margin: 0; font-family: var(--serif); font-size: 24px; letter-spacing: 0.12em; color: var(--indigo); }
+  .pf-exlibris p { margin: 0; font-family: var(--serif); font-size: 13.5px; line-height: 1.85; color: var(--ink-soft); }
+  .pf-toc-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .pf-toc-list li {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+    padding: 7px 10px; border-bottom: 1px dashed var(--rule-strong);
+    font-family: var(--serif); font-size: 13.5px; color: var(--ink);
+  }
+  .pf-toc-list li span { font-size: 11px; color: var(--ink-mute); white-space: nowrap; }
 
-  .pf-ch-note {
-    margin: 0 0 8px; padding: 5px 10px; font-size: 11.5px;
-    background: var(--paper-warm); border-left: 3px solid var(--indigo); color: var(--indigo);
-    font-family: var(--serif); font-weight: 700;
+  /* ======================== FULL-BLEED PANORAMIC QUESTION SPREAD ======================== */
+  .pf-pano-half {
+    position: relative; width: 100%; height: 100%; overflow: hidden; background: #262018;
+  }
+  /* Seamless 200%-wide landscape image split cleanly across Left & Right pages! */
+  .pano-img-wrap {
+    position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
+  }
+  .pano-img-wrap svg.pano-svg {
+    position: absolute; top: 0; width: 200%; height: 100%; max-width: none;
+  }
+  .pano-img-wrap img.pano-img {
+    position: absolute; top: 0; width: 200%; height: 100%; max-width: none;
+    object-fit: cover; opacity: 0; transition: opacity 0.32s ease;
+  }
+  .pano-img-wrap.is-left svg.pano-svg, .pano-img-wrap.is-left img.pano-img { left: 0; }
+  .pano-img-wrap.is-right svg.pano-svg, .pano-img-wrap.is-right img.pano-img { left: -100%; }
+  .pano-img-wrap.has-real img.pano-img { opacity: 1; }
+  .pano-img-wrap.has-real svg.pano-svg { opacity: 0; }
+
+  /* Left full-bleed scenic page subtle chrome */
+  .left-scene-ui {
+    position: relative; z-index: 2; height: 100%;
+    display: flex; flex-direction: column; justify-content: space-between; padding: 14px 16px;
+    pointer-events: none;
+  }
+  .left-ch-ribbon {
+    align-self: flex-start;
+    padding: 5px 12px;
+    background: rgba(251, 246, 236, 0.90);
+    border-left: 3px solid var(--vermilion);
+    border-top: 1px solid rgba(156,118,50,0.4); border-right: 1px solid rgba(156,118,50,0.4); border-bottom: 1px solid rgba(156,118,50,0.4);
+    font-family: var(--serif); font-size: 12px; font-weight: 700; color: var(--ink);
+    box-shadow: 0 4px 12px -4px rgba(0,0,0,0.28);
+  }
+  .left-bottom-bar {
+    display: flex; align-items: flex-end; justify-content: flex-start; gap: 10px;
+  }
+  .left-intro-plate {
+    max-width: 88%; padding: 8px 12px;
+    background: rgba(251, 246, 236, 0.92);
+    border: 1px solid rgba(156,118,50,0.45);
+    font-family: var(--serif); font-size: 12px; line-height: 1.55; color: var(--ink);
+    box-shadow: 0 6px 16px -6px rgba(0,0,0,0.34);
+  }
+  .left-folio-pill {
+    padding: 3px 9px; font-family: var(--serif); font-size: 10.5px; letter-spacing: 0.1em;
+    color: var(--ink); background: rgba(251,246,236,0.88); border: 1px solid rgba(156,118,50,0.4);
+    white-space: nowrap;
+  }
+
+  /* Right panoramic page: crisp high-contrast parchment overlay panel (>16:1 contrast!) */
+  .right-overlay-ui {
+    position: relative; z-index: 2; height: 100%;
+    display: flex; flex-direction: column; justify-content: center; padding: 16px 14px 14px 16px;
+  }
+  .parchment-panel {
+    background: var(--paper-panel);
+    border: 1px solid rgba(156, 118, 50, 0.56);
+    outline: 1px solid rgba(156, 118, 50, 0.24);
+    outline-offset: -5px;
+    padding: 15px 15px 12px;
+    box-shadow: 0 14px 28px -12px rgba(15, 10, 5, 0.48);
+    display: flex; flex-direction: column; gap: 9px;
+    max-height: 100%;
   }
   .pf-q-head {
     display: flex; justify-content: space-between; align-items: baseline;
-    border-bottom: 1px solid var(--rule); padding-bottom: 4px; margin-bottom: 8px;
+    border-bottom: 1px solid rgba(27,22,17,0.18); padding-bottom: 4px;
   }
-  .pf-q-num { font-family: var(--serif); font-weight: 800; font-size: 21px; color: var(--vermilion); line-height: 1; }
-  .pf-q-ch { font-size: 11px; color: var(--ink-mute); letter-spacing: 0.08em; }
+  .pf-q-num { font-family: var(--serif); font-weight: 800; font-size: 20px; color: var(--vermilion); line-height: 1; }
+  .pf-q-ch { font-family: var(--serif); font-size: 11px; color: var(--ink-soft); letter-spacing: 0.08em; }
   .pf-q-text {
-    margin: 2px 0 6px; font-family: var(--serif); font-weight: 700;
-    font-size: clamp(16px, 1.9vw, 19px); line-height: 1.5; color: var(--ink);
-    padding: 2px 4px; line-break: strict;
+    margin: 1px 0 4px; font-family: var(--serif); font-weight: 700;
+    font-size: clamp(15.5px, 1.62vw, 17.8px); line-height: 1.5; color: var(--ink);
+    line-break: strict;
   }
-  .pf-q-text.reading { background: rgba(184,144,71,0.2); border-left: 3px solid var(--brass); padding-left: 8px; }
-
-  .pf-choices { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
+  .pf-q-text.reading { background: rgba(216,181,107,0.28); border-left: 3px solid var(--foil-deep); padding-left: 8px; }
+  .pf-choices { display: flex; flex-direction: column; gap: 7px; }
   .choice-slip {
-    display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 10px;
-    width: 100%; text-align: left; padding: 9px 11px;
-    background: rgba(255,253,248,0.96); border: 1px solid var(--rule-strong);
-    box-shadow: var(--shadow-slip); font-size: clamp(12.8px, 1.45vw, 13.8px); line-height: 1.42;
+    display: grid; grid-template-columns: 27px 1fr auto; align-items: center; gap: 9px;
+    width: 100%; text-align: left; padding: 9px 10px;
+    background: #fffdf8; border: 1px solid rgba(27,22,17,0.34);
+    box-shadow: var(--shadow-slip); font-size: clamp(12.8px, 1.38vw, 13.7px); line-height: 1.42;
     color: var(--ink); touch-action: manipulation;
   }
-  .choice-slip:hover { border-color: var(--indigo); background: #fffefb; }
-  .choice-slip.reading { border-color: var(--brass); background: #fff8e4; box-shadow: 0 0 0 2px rgba(184,144,71,0.35); }
-  .choice-slip.selected { border: 1.5px solid var(--vermilion); background: #fff2ec; }
+  .choice-slip:hover { border-color: var(--indigo); background: #ffffff; }
+  .choice-slip.reading { border-color: var(--foil-deep); background: #fff7df; box-shadow: 0 0 0 2px rgba(216,181,107,0.42); }
+  .choice-slip.selected { border: 1.5px solid var(--vermilion); background: #fff0e8; }
   .choice-key {
-    display: grid; place-items: center; width: 26px; height: 26px;
-    font-family: var(--serif); font-size: 12.5px; font-weight: 700;
-    color: var(--indigo); border: 1px solid var(--rule-strong); background: var(--paper);
+    display: grid; place-items: center; width: 25px; height: 25px;
+    font-family: var(--serif); font-size: 12px; font-weight: 700;
+    color: var(--indigo); border: 1px solid rgba(27,22,17,0.3); background: var(--paper);
   }
   .choice-slip.selected .choice-key { background: var(--vermilion); border-color: var(--vermilion); color: #fbf8f1; }
   .choice-check { font-size: 12px; font-weight: 700; color: var(--vermilion); opacity: 0; }
   .choice-slip.selected .choice-check { opacity: 1; }
-
   .pf-foot {
-    margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--rule);
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 10.5px; color: var(--ink-mute); font-family: var(--serif); letter-spacing: 0.1em;
+    margin-top: 2px; padding-top: 5px; border-top: 1px dashed rgba(27,22,17,0.2);
+    display: flex; justify-content: space-between; font-size: 10.5px; color: var(--ink-mute); font-family: var(--serif); letter-spacing: 0.1em;
   }
+
+  /* Mobile single-page unified layout: HUGE 16:9 top scene + crisp parchment panel below */
+  .pf-mob-unit {
+    height: 100%; display: flex; flex-direction: column; background: var(--paper); overflow: hidden;
+  }
+  .mob-pano-top {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; flex-shrink: 0;
+    background: #262018; overflow: hidden;
+  }
+  .mob-pano-top svg, .mob-pano-top img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  }
+  .mob-pano-top img { opacity: 0; transition: opacity 0.3s; }
+  .mob-pano-top.has-real img { opacity: 1; }
+  .mob-pano-top.has-real svg { opacity: 0; }
+  .mob-pano-fade {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 28px; z-index: 2;
+    background: linear-gradient(180deg, transparent, var(--paper)); pointer-events: none;
+  }
+  .mob-ch-tag {
+    position: absolute; top: 8px; left: 8px; z-index: 3;
+    padding: 3px 9px; font-family: var(--serif); font-size: 10.5px; font-weight: 700;
+    background: rgba(251,246,236,0.92); color: var(--ink); border-left: 3px solid var(--vermilion);
+  }
+  .mob-body {
+    flex: 1; padding: 6px 14px 10px;
+    display: flex; flex-direction: column; gap: 7px; overflow: hidden;
+  }
+  .mob-body .pf-foot { margin-top: auto; }
+
   .book-drag-hint {
-    margin-top: 6px; font-size: 11.5px; color: var(--ink-soft); text-align: center;
+    margin-top: 7px; font-size: 11.5px; color: rgba(240, 228, 205, 0.85); text-align: center;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;
   }
   .hint-inline-btn {
-    padding: 3px 9px; font-size: 11px; font-weight: 700;
-    background: var(--paper-light); border: 1px solid var(--indigo); color: var(--indigo);
+    padding: 3px 10px; font-size: 11px; font-weight: 700;
+    background: var(--foil); color: #1a1610; border: 1px solid var(--foil-bright);
   }
 
-  /* Reduced motion accessible reader fallback */
+  /* Reduced motion fallback reader */
   .reduced-reader {
-    width: 100%; max-width: 720px; background: var(--paper);
-    border: 1.5px solid var(--cover); box-shadow: var(--shadow-print);
-    padding: 20px; animation: fadeReveal 0.2s ease both;
+    width: 100%; max-width: 680px; background: var(--paper);
+    border: 2px solid var(--cloth); box-shadow: var(--shadow-print);
+    overflow: hidden;
   }
 
   /* ======================== RESULT SCREEN ======================== */
@@ -424,16 +682,16 @@
   .scene-bg-result img { opacity: 0; transition: opacity 0.4s; }
   .scene-bg-result.has-real img { opacity: 1; }
   .scene-bg-result.has-real svg { opacity: 0; }
-  .result-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: rgba(244,239,228,0.72); }
+  .result-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: rgba(244,239,228,0.82); }
 
   .result-shell {
-    position: relative; z-index: 2; max-width: 1160px; margin: 0 auto; padding: 20px 16px 72px;
+    position: relative; z-index: 2; max-width: 1160px; margin: 0 auto; padding: 20px 16px 64px;
     display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px;
   }
   .result-shell > * { min-width: 0; }
   @media (min-width: 900px) {
-    .result-shell { grid-template-columns: minmax(340px, 0.94fr) minmax(0, 1.06fr); gap: 44px; padding: 34px 36px 84px; align-items: start; }
-    .result-visual-col { position: sticky; top: 72px; }
+    .result-shell { grid-template-columns: minmax(340px, 0.94fr) minmax(0, 1.06fr); gap: 44px; padding: 34px 36px 76px; align-items: start; }
+    .result-visual-col { position: sticky; top: 68px; }
   }
   .hero-plate-wrap { position: relative; padding: 8px 6px 24px; }
   .hero-plate-back { position: absolute; inset: 14px 12px 34px 0; background: var(--group-wash); border: 1px solid rgba(30,27,24,0.12); transform: rotate(-2.2deg); z-index: 1; }
@@ -447,7 +705,7 @@
   .result-avatar-bar { margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--ink-mute); }
 
   .result-body-col { display: flex; flex-direction: column; gap: 18px; }
-  .story-section { padding: 19px 20px; background: rgba(252,249,242,0.94); border: 1px solid var(--rule); box-shadow: var(--shadow-slip); }
+  .story-section { padding: 19px 20px; background: rgba(252,249,242,0.95); border: 1px solid var(--rule); box-shadow: var(--shadow-slip); }
   .story-section.wash { background: var(--group-wash); }
   .story-section.insight { background: transparent; border: 0; border-left: 3px dashed var(--group-color); box-shadow: none; padding: 6px 6px 6px 16px; }
   .sec-head { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-family: var(--serif); font-size: 16px; font-weight: 700; letter-spacing: 0.08em; color: var(--group-color); }
@@ -482,9 +740,40 @@
   .stats-gender-box { border: 1px dashed var(--rule-strong); padding: 10px 14px; font-size: 12px; color: var(--ink-soft); background: rgba(252,249,242,0.75); }
   .gender-opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 
+  /* ======================== BACK COVER (COLOPHON) ======================== */
+  .back-hall {
+    min-height: calc(100svh - 46px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px 16px 34px; gap: 18px;
+  }
+  .tome-back-face {
+    width: min(460px, calc(100vw - 44px)); min-height: 550px;
+    border-radius: 7px 5px 5px 7px;
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.018) 0 2px, transparent 2px 5px),
+      linear-gradient(205deg, #27354d 0%, #1a2436 55%, #111824 100%);
+    border: 2px solid #0b1019;
+    box-shadow: 0 34px 54px -18px rgba(0,0,0,0.78), 10px 18px 26px -14px rgba(0,0,0,0.58);
+    padding: 0; display: flex; align-items: stretch; position: relative;
+  }
+  .tome-back-inner { flex: 1; padding: 20px 18px 20px 22px; display: flex; position: relative; }
+  .tome-back-spine {
+    width: 34px; flex-shrink: 0; border-radius: 0 6px 6px 0;
+    background: linear-gradient(270deg, #0c111b 0%, #223048 26%, #1a2436 58%, #0f1521 88%, #070a10 100%);
+    box-shadow: inset 2px 0 5px rgba(0,0,0,0.65);
+    display: flex; flex-direction: column; justify-content: space-between; padding: 26px 0;
+  }
+  .colophon-box {
+    flex: 1; border: 1.5px solid rgba(216,181,107,0.68); outline: 1px solid rgba(216,181,107,0.3); outline-offset: -6px;
+    padding: 28px 22px; color: #f2e7cf; text-align: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .colophon-box h2 { margin: 0; font-family: var(--serif); font-size: 28px; letter-spacing: 0.16em; color: var(--foil-bright); }
+  .colophon-meta { font-family: var(--serif); font-size: 13px; line-height: 1.9; color: rgba(242,231,207,0.84); }
+
   /* Modals & Toast */
-  .modal-backdrop { position: fixed; inset: 0; z-index: 500; background: rgba(24,20,16,0.62); display: flex; align-items: center; justify-content: center; padding: 16px; }
-  .modal-sheet { width: 100%; max-width: 900px; max-height: 88svh; overflow-y: auto; background: var(--paper); border: 1.5px solid var(--ink); padding: 20px; }
+  .modal-backdrop { position: fixed; inset: 0; z-index: 500; background: rgba(14,10,6,0.72); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .modal-sheet { width: 100%; max-width: 900px; max-height: 88svh; overflow-y: auto; background: var(--paper); border: 1.5px solid var(--foil-deep); padding: 20px; }
   .modal-sheet.narrow { max-width: 460px; }
   .modal-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--rule-strong); padding-bottom: 8px; margin-bottom: 14px; }
   .modal-head h2 { margin: 0; font-family: var(--serif); font-size: 20px; }
@@ -500,7 +789,7 @@
   .follow-toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); width: min(440px, calc(100% - 28px)); background: var(--paper-light); border: 2px solid var(--indigo); box-shadow: 0 18px 42px rgba(20,16,12,0.34); padding: 16px; z-index: 600; }
   .follow-toast h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 16px; color: var(--indigo); }
   .follow-toast p { margin: 0 0 10px; font-size: 13px; color: var(--ink-soft); }
-  .site-footer { text-align: center; padding: 16px 16px 28px; font-size: 11px; color: var(--ink-mute); border-top: 1px solid var(--rule); position: relative; z-index: 5; background: rgba(244,239,228,0.85); }
+  .site-footer { text-align: center; padding: 14px 16px 24px; font-size: 11px; color: rgba(240,228,205,0.62); border-top: 1px solid rgba(216,181,107,0.18); position: relative; z-index: 5; background: rgba(20,15,11,0.88); }
 </style>
 </head>
 <body>
@@ -508,10 +797,10 @@
 <header class="running-head">
   <button class="brand-mini" id="btn-home" type="button">
     <span>異世界ジョブ診断</span>
-    <span class="edition">StPageFlip</span>
+    <span class="edition">Hardcover Edition</span>
   </button>
   <div class="head-tools">
-    <span class="test-ribbon">V4 TRIAL</span>
+    <span class="test-ribbon">V5 TRIAL</span>
     <button class="icon-btn" id="btn-sound-menu" type="button" aria-expanded="false" aria-controls="sound-popover">
       <span id="sound-icon">🔇</span><span id="sound-label">音 オフ</span>
     </button>
@@ -542,51 +831,54 @@
 </header>
 
 <main>
-  <!-- ==================== TOP SCREEN ==================== -->
-  <section id="scr-top" class="screen" aria-label="表紙">
-    <div class="scene-bg-cover" id="bg-top"></div>
-    <div class="cover-scrim"></div>
-    <div class="top-wrap">
-      <div class="collage-stage">
-        <div class="collage-back-paper"></div>
-        <div class="print-card right torn-b" id="hero-slot-right"><div class="tape" style="top:-9px;right:16px;transform:rotate(8deg);"></div><div class="art-plate" id="hero-plate-right"></div></div>
-        <div class="print-card left torn-a" id="hero-slot-left"><div class="tape" style="top:-9px;left:14px;transform:rotate(-10deg);"></div><div class="art-plate" id="hero-plate-left"></div></div>
-        <div class="print-card main torn-a" id="hero-slot-main"><div class="tape" style="top:-10px;left:50%;transform:translateX(-50%) rotate(-3deg);"></div><div class="art-plate" id="hero-plate-main"></div></div>
-        <div class="print-caption"><span class="stamp" id="hero-caption-folio">No.18</span><strong id="hero-caption-name">宿屋の主人</strong></div>
-        <button class="cycle-hint" id="btn-cycle-hero" type="button">絵をめくる ↻</button>
+  <!-- ==================== 1. CLOSED HARDCOVER (START HERE) ==================== -->
+  <section id="scr-top" class="screen" aria-label="絵本の表紙">
+    <div class="cover-hall">
+      <div class="tome-stage">
+        <div class="tome-3d" id="closed-tome">
+          <div class="tome-back-edge" aria-hidden="true"></div>
+          <div class="tome-tail-edge" aria-hidden="true"></div>
+          <div class="tome-fore-edge" aria-hidden="true"></div>
+
+          <div class="tome-spine" aria-hidden="true">
+            <div class="spine-band"></div>
+            <div class="spine-band"></div>
+            <div class="spine-title">異世界ジョブ診断</div>
+            <div class="spine-band"></div>
+            <div class="spine-band"></div>
+          </div>
+
+          <div class="tome-front">
+            <span class="brass-corner bc-tl" aria-hidden="true"></span>
+            <span class="brass-corner bc-tr" aria-hidden="true"></span>
+            <span class="brass-corner bc-bl" aria-hidden="true"></span>
+            <span class="brass-corner bc-br" aria-hidden="true"></span>
+            <div class="cover-foil-frame">
+              <div class="cover-eyebrow">全30ジョブ・24の見開き物語</div>
+              <h1 class="cover-title">異世界<br>ジョブ診断</h1>
+              <div class="cover-art-window" id="cover-art-win"></div>
+              <p class="cover-sub">もし転生したら、生きたい暮らしから<br>あなたに似合う役目が見つかります。</p>
+              <button class="cover-open-btn" id="btn-start" type="button">表紙をひらいてはじめる →</button>
+              <button class="desk-link-btn" id="btn-resume" type="button" hidden style="width:100%;padding:8px;">つづきから開く</button>
+              <div class="cover-folio-mark">✦ ISEKAI STORYBOOK EDITION ✦</div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="top-copy">
-        <div class="eyebrow-row">
-          <span class="stamp">全30ジョブ収録</span>
-          <span class="stamp indigo">StPageFlip 絵本版</span>
+
+      <div class="desk-companion">
+        <div class="desk-avatar-group">
+          <span>絵の見た目（判定には影響なし）：</span>
+          <div id="top-avatar-tabs" style="display:flex;gap:6px;"></div>
         </div>
-        <h1 class="hero-title">異世界<span class="title-accent">ジョブ</span>診断</h1>
-        <p class="hero-subtitle">もし転生したら、生きたい暮らしから<br>見つかるあなたの役目。</p>
-        <p class="hero-lead">
-          四隅をつまんでめくると、<strong>紙がしなって影が落ちる</strong>本物の絵本のような操作感。<br>
-          1問ごとに1ページをめくりながら、異世界の旅を進めます。
-        </p>
-        <div class="hero-meta-line">
-          <span>全<b>24頁</b>（4章×6問）</span>
-          <span>角ドラッグ：<b>対応</b></span>
-          <span>音声：<b>MP3設計</b></span>
-        </div>
-        <div class="avatar-block">
-          <p class="avatar-label"><strong>絵の見た目をえらぶ</strong><small>判定・結果には影響しません</small></p>
-          <div class="avatar-tabs" id="top-avatar-tabs"></div>
-        </div>
-        <div class="cta-stack">
-          <button class="btn-primary" id="btn-resume" type="button" hidden>つづきから開く</button>
-          <button class="btn-primary" id="btn-start" type="button">絵本をひらいてはじめる（全24頁）</button>
-          <button class="btn-secondary" id="btn-open-zukan" type="button">30ジョブ図鑑を見る</button>
-        </div>
-        <p class="privacy-foot">フィクションの診断です。匿名の統計を取っています（個人情報は送信しません）。</p>
+        <button class="desk-link-btn" id="btn-open-zukan" type="button">30ジョブ図鑑</button>
       </div>
+      <p class="desk-note">フィクションの診断です。匿名の統計を取っています（個人情報は送信しません）。</p>
     </div>
   </section>
 
-  <!-- ==================== StPageFlip BOOK SCREEN ==================== -->
-  <section id="scr-quiz" class="screen" hidden aria-label="絵本ページ">
+  <!-- ==================== 2. OPEN HARDCOVER BOOK (OPENING SPREAD + 24 QUESTIONS) ==================== -->
+  <section id="scr-quiz" class="screen" hidden aria-label="絵本見開き">
     <div class="book-room">
       <div class="book-hud">
         <div class="chapter-ribbon" id="chapter-ribbon">
@@ -597,27 +889,31 @@
         </div>
         <div class="hud-bar">
           <div class="hud-left">
-            <button class="hud-btn" id="btn-prev" type="button">← まえの頁へ</button>
-            <button class="hud-btn" id="btn-pause-home" type="button">表紙へ</button>
+            <button class="hud-btn dark" id="btn-prev" type="button">← まえの頁へ</button>
+            <button class="hud-btn dark" id="btn-pause-home" type="button">本をとじる</button>
           </div>
-          <div class="hud-folio">頁 <b id="hud-q-now">00</b> / 24</div>
+          <div class="hud-folio" id="hud-folio-label">序章・見開き</div>
           <div class="hud-right">
-            <button class="hud-btn" id="btn-read-q" type="button">▶ この頁を読む</button>
+            <button class="hud-btn dark" id="btn-read-q" type="button">▶ この頁を読む</button>
           </div>
         </div>
       </div>
 
-      <div class="flipbook-stage">
-        <div id="flipbook-mount"></div>
+      <div class="open-boards" id="open-boards">
+        <div class="page-stack-l" aria-hidden="true"></div>
+        <div class="flipbook-stage">
+          <div id="flipbook-mount"></div>
+        </div>
+        <div class="page-stack-r" aria-hidden="true"></div>
       </div>
 
       <div id="reduced-mount" hidden></div>
 
-      <p class="book-drag-hint" id="drag-hint">ページの角をドラッグしてもめくれます。選択肢をタップすると自動で次の頁へすすみます（自動保存あり）。</p>
+      <p class="book-drag-hint" id="drag-hint">ページの角をドラッグしてめくれます。選択肢をタップすると次の見開きへ進みます（自動保存あり）。</p>
     </div>
   </section>
 
-  <!-- ==================== RESULT SCREEN ==================== -->
+  <!-- ==================== 3. RESULT SCREEN ==================== -->
   <section id="scr-result" class="screen" hidden aria-label="結果ページ">
     <div class="scene-bg-result" id="bg-result"></div>
     <div class="result-scrim"></div>
@@ -695,6 +991,7 @@
         </section>
         <div class="cta-stack">
           <button class="btn-secondary" id="btn-result-zukan" type="button">30ジョブ図鑑を見る（<span id="zukan-count-inline">1</span> / 30 発見）</button>
+          <button class="btn-secondary btn-indigo" id="btn-to-backcover" type="button">裏表紙（奥付）をとじる →</button>
           <button class="btn-secondary" id="btn-restart" type="button">表紙からもう一度あそぶ</button>
         </div>
         <section class="author-block">
@@ -719,10 +1016,43 @@
       </div>
     </div>
   </section>
+
+  <!-- ==================== 4. BACK COVER (COLOPHON) ==================== -->
+  <section id="scr-back" class="screen" hidden aria-label="裏表紙">
+    <div class="back-hall">
+      <div class="tome-back-face">
+        <div class="tome-back-inner">
+          <span class="brass-corner bc-tl" style="left:6px;" aria-hidden="true"></span>
+          <span class="brass-corner bc-bl" style="left:6px;" aria-hidden="true"></span>
+          <div class="colophon-box">
+            <div class="cover-eyebrow">奥付 ／ おしまい</div>
+            <h2>おわり</h2>
+            <p class="colophon-meta">
+              異世界ジョブ診断<br>
+              全30ジョブ・24の見開き物語<br><br>
+              また別の朝にめくりなおせば、<br>
+              きっと違う暮らしが待っています。
+            </p>
+            <div class="cta-stack" style="width:100%;">
+              <button class="cover-open-btn" id="btn-back-replay" type="button">表紙からもう一度あそぶ</button>
+              <button class="desk-link-btn" id="btn-back-to-result" type="button" style="width:100%;padding:9px;">← 結果の頁にもどる</button>
+            </div>
+            <div class="cover-folio-mark">✦ FINIS ✦</div>
+          </div>
+        </div>
+        <div class="tome-back-spine" aria-hidden="true">
+          <div class="spine-band"></div>
+          <div class="spine-band"></div>
+          <div class="spine-band"></div>
+          <div class="spine-band"></div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
-  異世界ジョブ診断 v4試作（StPageFlip 2.0.7 / MIT・未公開）／ 匿名の統計を取っています
+  異世界ジョブ診断 v5試作（Hardcover + StPageFlip 2.0.7 / MIT・未公開）／ 匿名の統計を取っています
 </footer>
 
 <div class="modal-backdrop" id="modal-zukan" hidden role="dialog" aria-modal="true" aria-labelledby="zukan-title">
@@ -746,7 +1076,7 @@
   <div class="btn-row-2"><a class="btn-secondary btn-indigo" id="btn-toast-follow" href="https://twitter.com/intent/follow?screen_name=Tosh1000950" target="_blank" rel="noopener noreferrer">フォローする</a><button class="btn-secondary" id="btn-toast-close" type="button">閉じる</button></div>
 </aside>
 
-<script type="application/json" id="isekai-data">{"meta": {"id": "isekai-job", "version": "v2.0", "title": "異世界ジョブ診断", "subtitle": "もし転生したら、生きたい暮らしから見つかるあなたの役目", "hashtag": "#異世界ジョブ診断", "estimatedMinutes": 2.5, "typeCount": 30, "questionCount": 24, "shareBaseUrl": "https://tosh1000950.github.io/shindan/isekai-job/share/", "siteUrl": "https://tosh1000950.github.io/shindan/isekai-job/", "portalUrl": "https://tosh1000950.github.io/shindan/", "authorHandle": "@Tosh1000950", "authorFollowUrl": "https://twitter.com/intent/follow?screen_name=Tosh1000950", "statsEndpoint": "https://script.google.com/macros/s/AKfycbzywRRO-oaAFc4HR1jTKqv-6asGxOiKlzzYMn0hQ8-5eLjy89kFb0w4KzxlhnwjWeoqGg/exec", "ga4MeasurementId": "G-ZY9E6YLPBM", "assetBase": "assets/jobs/", "bgBase": "assets/bg/", "avatars": [{"id": "female", "label": "女性", "short": "女"}, {"id": "male", "label": "男性", "short": "男"}], "chapterBackgrounds": {"top": "assets/bg/top_cover.jpg", "1": "assets/bg/ch1_morning.jpg", "2": "assets/bg/ch2_town.jpg", "3": "assets/bg/ch3_battle.jpg", "4": "assets/bg/ch4_dawn.jpg", "result": "assets/bg/result_backdrop.jpg"}, "scoring": {"method": "hybrid_normalized_2stage", "mainPts": 3.0, "subPts": 0.6, "groupMainPts": 2.0, "groupSubPts": 1.0, "typeWeight": 0.94, "groupWeight": 0.06, "note": "全タイプ通常到達可能（魔王含む・レアゲートなし）。重みと定数はdata.jsonで外出し管理。v2.0で男性アバター1本化・全24問の戦闘/酒場トラブル追加と特定ワード軟化を実施。"}, "audio": {"mode": "tts_placeholder", "basePath": "assets/audio/", "enableTtsFallback": true, "pattern": {"chapter": "ch{c}_intro.mp3", "question": "q{nn}.mp3", "choice": "q{nn}_{key}.mp3", "result": "res_{job_id}.mp3"}, "note": "本番では確定原稿をもとに AI音声 または 実演者のMP3を assets/audio/ に配置し mode を 'mp3'（または 'auto'）へ切り替える。"}}, "groups": [{"id": "frontline", "name": "前線・冒険", "short": "前線", "chapterLabel": "冒険の章", "color": "#26466D", "wash": "#E4ECF4", "accent": "#B8432E", "desc": "自分の足で道をひらき、風を切って進む暮らし"}, {"id": "support", "name": "回復・響き", "short": "回復・響き", "chapterLabel": "響きの章", "color": "#2E6A5E", "wash": "#E3EFEA", "accent": "#C7943E", "desc": "場や心をやわらかく整え、彩りを添える暮らし"}, {"id": "craft", "name": "ものづくり・技", "short": "生産・技", "chapterLabel": "技の章", "color": "#A34D2E", "wash": "#F4E8E0", "accent": "#3C566E", "desc": "手を動かして、目に見えるうれしい形をつくる暮らし"}, {"id": "society", "name": "町・人の営み", "short": "社会・運営", "chapterLabel": "町の章", "color": "#8C6A22", "wash": "#F3EDE0", "accent": "#223A52", "desc": "人と人が気持ちよくめぐる場所や流れを支える暮らし"}, {"id": "nature", "name": "大地・海・開拓", "short": "自然・開拓", "chapterLabel": "自然の章", "color": "#3C5E3A", "wash": "#E7EFE4", "accent": "#B56A36", "desc": "空や土や波のリズムにまかせて、のびのび生きる暮らし"}, {"id": "shadow", "name": "影・ふしぎ・特別", "short": "影・特殊", "chapterLabel": "影と星の章", "color": "#453052", "wash": "#ECE6F1", "accent": "#B89047", "desc": "ふつうの枠のそと側で、自分だけの美学をつらぬく暮らし"}], "jobs": [{"id": "hero", "folio": "01", "group": "frontline", "name": "勇者", "catch": "「よし、行ってみよう」で空気が動きだす主人公。", "daily": "転生したなら、おもしろそうな方へまず一歩。マップのはしっこが気になって、つい旅に出たくなる毎日です。みんなが少し迷っているときに、まっすぐ旗をあげられる役目がよく似合います。失敗さえ冒険の思い出になる、明るくて頼もしい暮らしです。", "value": "この選択からは、だれかと一緒に「はじまりのわくわく」を感じたい気持ちがふわっと見えます。正解がなくても動けるところが、異世界でのいい持ち味です。", "scenes": ["知らない町の門を、いちばん先にワクワクしてくぐる朝", "迷子になったついでに、かくし温泉を見つけちゃう展開", "「なんとかなるよ！」で仲間の顔がパッとゆるむ瞬間"], "quirk": "元気いっぱいすぎて、宿屋に着く直前に「あ、HP残り1だった！」と気づくタイプ。でもぐっすり寝て、翌朝もう走り出しています。", "landing": "完璧な作戦がなくても大丈夫。あなたの「行ってみよう」があるだけで、物語はもうちゃんと面白くなっています。", "companions": [{"id": "innkeeper", "reason": "帰ってこられる灯りを守ってくれる心強い相手"}, {"id": "priest", "reason": "突っ走りすぎる前に、やさしく止めてくれる相棒"}], "shareLine": "もし異世界に転生したら「勇者」が似合うらしい！ HP1で宿屋にたどり着くタイプ。", "palette": ["#26466D", "#C44732"]}, {"id": "knight", "folio": "02", "group": "frontline", "name": "騎士", "catch": "約束した場所と人を、最後までかっこよく守りぬく人。", "daily": "異世界では、ピカピカの名声より「この人や町を守りたい」という気持ちが原動力になる暮らしです。朝に装備をみがいて、ちゃんとあいさつして、いざという時は一歩前に出る。そんな筋の通った毎日が、背筋を気持ちよく伸ばしてくれます。", "value": "あなたはたぶん、派手な近道より「信じたことを大事にできる安心感」を望んでいるのかも。まっすぐな誇りが光る生き方です。", "scenes": ["大切な仲間のまえに、サッと盾をかまえて立つ場面", "雨の日でも、門の前でいつもの時間に交代できる安定感", "小さな約束をちゃんと覚えていて、あとで喜ばれる瞬間"], "quirk": "まじめすぎて、ちょっと休む日でも「休む予定表」をきっちり作ってしまいがち。剣より先にティーカップをみがいて、やっとひと息つけます。", "landing": "ずっと構えていなくても大丈夫。盾を下ろしてお茶を飲む時間までふくめて、かっこいい騎士の暮らしです。", "companions": [{"id": "lord", "reason": "守るべき約束をいっしょに背負える頼もしい主君役"}, {"id": "blacksmith", "reason": "大事な装備を本気で整えてくれる一生の相棒"}], "shareLine": "もし異世界に転生したら「騎士」が似合うらしい！ 休日まで予定表づくりがちなタイプ。", "palette": ["#2C3E57", "#B89047"]}, {"id": "mage", "folio": "03", "group": "frontline", "name": "魔法使い", "catch": "世界の「なんで？」をめくるたび、景色がひっくり返る人。", "daily": "異世界のいちばんのぜいたくは、この世界のふしぎをまるごと解き明かせること。古い本や魔法陣をながめながら、「ここをこう変えたらどうなる？」と試す毎日がよく似合います。力押しじゃなく、ひらめき一発で流れを変える爽快な暮らしです。", "value": "きっと、ただ言われた通りに進むより「仕組みがわかった！」というスッキリ感を大切にしたいのかも。知って楽しむ自由さが魅力です。", "scenes": ["だれも解けなかった古い地図のなぞを、しれっと解く夜", "ひとつの呪文を工夫して、暮らしまでラクにしちゃう瞬間", "高い塔の窓から、星と魔法の光をのんびり眺める時間"], "quirk": "研究に夢中になると、気づけば湯気の消えたカップが3つ並びます。呪文はおぼえているのに、ごはんの時間を忘れがちです。", "landing": "ひらめきは追いつめなくてもやってきます。たまには本を閉じて、外の風にふかれるのもいい研究ですよ。", "companions": [{"id": "alchemist", "reason": "おもしろい実験の話で夜まで盛り上がれる好敵手"}, {"id": "magic_engineer", "reason": "理論をすぐ便利な道具に変えてくれる最高の相棒"}], "shareLine": "もし異世界に転生したら「魔法使い」が似合うらしい！ 研究に夢中でごはん忘れがち。", "palette": ["#23395B", "#6A5A9E"]}, {"id": "hunter", "folio": "04", "group": "frontline", "name": "狩人", "catch": "静かに見きわめて、「ここぞ」の一発を決めるスナイパー。", "daily": "にぎやかな大通りより、風の音まで聞こえる森のふちがしっくりくる暮らしです。あわてて動かず、気配や足あとをじっくり見てから動く。ムダのないかっこよさと、自分のペースを守れる自由さの両方がそろった毎日が似合います。", "value": "にぎやかな競争からすこし距離を置いて、「自分の目で納得してから選びたい」気持ちがあるのかも。静かな集中力が光る生き方です。", "scenes": ["木の上で風を読みながら、いちばんいい瞬間を待つ時間", "みんなが見落とした小さな手がかりを、サラッと拾う場面", "夕方、自分の分の焚き火だけでゆっくり休む静けさ"], "quirk": "集中モードに入ると、話しかけられても「ん？」が2秒おくれます。あとで気づいて、そっと木の実をおすそ分けしてフォローします。", "landing": "ずっとだれかと同じ速さで歩かなくていいんです。自分のタイミングで引く一発がいちばん美しく決まりますよ。", "companions": [{"id": "ranger", "reason": "森や山の歩き方がしっくり合う、無言でも楽な相手"}, {"id": "beast_vet", "reason": "森の生きものへの眼差しが通じ合うやさしい相棒"}], "shareLine": "もし異世界に転生したら「狩人」が似合うらしい！ 集中すると返事が2秒おくれがち。", "palette": ["#2E4D41", "#A65A38"]}, {"id": "martial_artist", "folio": "05", "group": "frontline", "name": "格闘家", "catch": "道具よりも自分のカラダと勢いで、今日も壁をこえる人。", "daily": "むずかしい理屈はいらない、まず動いてみたほうが楽しい！ そんな気持ちいい毎日がよく似合います。転生したら、風を感じて走って、昨日できなかった技が今日できたら大よろこび。すっきり汗をかいて、よく食べて笑う、からっとした暮らしです。", "value": "ごまかしのない手ごたえや、「昨日の自分よりちょっと進めた」という実感を味わいたいのかも。シンプルな強さが魅力です。", "scenes": ["朝の光をあびながら、広場で気持ちよく体をほぐす時間", "むずかしい話を「まず試そうぜ！」で一気に前へ進める瞬間", "戦いのあと、敵だった相手と笑ってごはんを食べる展開"], "quirk": "道に迷っても「これもトレーニング！」と全力ダッシュしがち。着いた先で「ここどこだ？」とさわやかに首をかしげます。", "landing": "まっすぐぶつかるエネルギーは、異世界いち気持ちいい才能。たまにブレーキだけポケットに入れておけば無敵です。", "companions": [{"id": "cook", "reason": "思いっきり動いた後に最高のごはんを出してくれる味方"}, {"id": "dancer", "reason": "リズムとカラダの軽快さがばっちり合う明るい相棒"}], "shareLine": "もし異世界に転生したら「格闘家」が似合うらしい！ 迷子すらトレーニングにしかねない。", "palette": ["#9C3A2B", "#D18D3C"]}, {"id": "priest", "folio": "06", "group": "support", "name": "僧侶", "catch": "しんどい気持ちにそっと毛布をかける、あたたかい祈りの人。", "daily": "派手に敵を倒すより、傷ついた心を「もう大丈夫だよ」と包む暮らしがよく似合います。静かな礼拝堂に光がさして、訪れる人が少し軽くなった顔で帰っていく。そんな穏やかな手ごたえに満ちた、あたたかい異世界ライフです。", "value": "勝ち負けを競うより、「そばにいると安心できる空気」や、痛みに気づけるやさしさを大切にしたい気持ちが出ているのかもしれません。", "scenes": ["言葉にならないため息を、急かさず静かに聞いてあげる時間", "旅でクタクタな仲間に、あたたかい光とひと休みを届ける場面", "夕暮れ、ろうそくの火がゆれる静かな空間を整えるひととき"], "quirk": "人の心配はすぐ気づくのに、自分のくたびれ具合は「まあ大丈夫でしょ」とスルーしがち。回復魔法を自分にかける順番がいつも最後です。", "landing": "みんなを助けたぶん、あなた自身にも同じだけやさしい光を向けていいんです。今日はまず自分がひと休み。", "companions": [{"id": "hero", "reason": "無茶する背中を笑って止められる、放っておけない相手"}, {"id": "herbalist", "reason": "祈りと知恵の両面で町を支え合えるおだやかな相棒"}], "shareLine": "もし異世界に転生したら「僧侶」が似合うらしい！ 自分への回復魔法がいつも最後。", "palette": ["#3D7A6E", "#D6B76A"]}, {"id": "spirit_user", "folio": "07", "group": "support", "name": "精霊使い", "catch": "風や水や木のささやきと呼吸をあわせる、調和のセンス。", "daily": "異世界に行ったら、言葉だけのやりとりより、空気や季節のゆらぎを感じて暮らす毎日がしっくりきます。風のきげん、水辺のきらめき、小さな精霊たちのいたずら。力ずくで動かさず、自然な流れにスルッと乗って世界を整える暮らしです。", "value": "ぎゅうぎゅうに決められたスケジュールより、心地よいリズムや「言葉にしなくても通じ合う安心感」を大切にしたいのかも。", "scenes": ["朝の窓をあけて、その日の風のうわさを精霊と交わす時間", "ギスギスした場所の空気を、さりげなくふわりとほどく瞬間", "お気に入りの水辺や木かげで、ふしぎな仲間と昼寝する休日"], "quirk": "「今日はなんとなく西の道がいい気がする」とカンで歩き出して、なぜか本当にいいカフェに着きがち。説明を求められると困って笑います。", "landing": "全部に理屈をつけなくても、あなたの「なんとなく」はいい風をちゃんと拾っています。そのやわらかい感性で楽しんで。", "companions": [{"id": "summoner", "reason": "人ならざる相棒との付き合い方を語り合える仲間"}, {"id": "fortune_teller", "reason": "ことばになる前の気配を一緒に面白がれる相手"}], "shareLine": "もし異世界に転生したら「精霊使い」が似合うらしい！ 説明できないカンで当たりを引きがち。", "palette": ["#357376", "#83B0A1"]}, {"id": "bard", "folio": "08", "group": "support", "name": "吟遊詩人", "catch": "できごとを物語とメロディに変えて、世界を少し楽しくする人。", "daily": "異世界を旅しながら、出会ったおもしろい人や失敗談を、歌や物語に変えていく暮らしです。剣や魔法がなくても、あなたのひとことで酒場の空気がパッと色づく。だれかの毎日を少しだけドラマみたいにしてあげる、自由で粋な日々が似合います。", "value": "できごとをただ消費せず、「おもしろい話にして分かち合いたい」という遊び心や表現の喜びを大事にしたいのかもしれません。", "scenes": ["夜の酒場で、その日の大失敗を笑い話の歌に変えちゃう瞬間", "旅先のメモ帳に、小さな名言や変な看板をかきとめる時間", "しんと静まった帰り道に、やさしい鼻歌で空気をあたためる場面"], "quirk": "うっかり大げさに盛って話したら、翌朝には町じゅうのうわさになっていて本人もびっくり。まあ、おもしろいから結果オーライです。", "landing": "どんな地味な1日も、あなたの目を通せばいい物語になります。肩の力をぬいて、今日もいいネタを集めていこう。", "companions": [{"id": "innkeeper", "reason": "新しい歌をいちばんいい席で聞いてくれる常連の場"}, {"id": "pirate", "reason": "歌にしたくなる無茶な事件をどんどん運んでくれる相手"}], "shareLine": "もし異世界に転生したら「吟遊詩人」が似合うらしい！ 失敗談まで歌にして盛り上げがち。", "palette": ["#3E6B62", "#C97D45"]}, {"id": "herbalist", "folio": "09", "group": "support", "name": "薬草師", "catch": "暮らしに根づいた小さな知恵で、みんなの調子を整える人。", "daily": "ド派手な奇跡よりも、よく効くハーブティーと手づくりの軟膏がある安心な暮らし。朝に庭の葉っぱを摘んで、乾燥させて、その日の気候にあわせてブレンドする。ていねいな毎日が、町の人の「今日もなんとか元気」を静かに支えます。", "value": "一気に全部を変える派手さより、「少しずつ確かに良くなる」という手ざわりの安心感を大切にしたい気持ちがあるのかも。", "scenes": ["お日さまのにおいがする小屋で、小さなビンをきれいに並べる時間", "「ちょっと喉がイガイガで」に、ぴったりの一杯をサッと出す場面", "森の道ばたで、みんなが気づかない珍しい草をみつける喜び"], "quirk": "お散歩に行っても、景色より地面の草ばかり見ています。「あ、それ昨日さがしてた葉っぱ！」と急にしゃがみこんで同行者を驚かせがち。", "landing": "地味に見えて、いちばん町を救っている名プレイヤー。あなたのペースで混ぜた一杯が、だれかの救いになります。", "companions": [{"id": "farmer", "reason": "季節や土の話でいくらでも時間が溶ける心地よい仲間"}, {"id": "priest", "reason": "こころと体のケアを自然に分担し合える安心の相棒"}], "shareLine": "もし異世界に転生したら「薬草師」が似合うらしい！ 散歩中ずっと地面の草を見ているタイプ。", "palette": ["#4B7447", "#B89A54"]}, {"id": "dancer", "folio": "10", "group": "support", "name": "踊り子", "catch": "むずかしい言葉なしで、場の温度をパッと上げる太陽みたいな人。", "daily": "会議や説明より、音楽とリズムと笑顔がいちばん早い！ 転生したら、お祭りでも街道でも、あなたのステップひとつでみんなの表情がゆるむ暮らしがよく似合います。華やかにきらめく瞬間を、出し惜しみせず思いっきり楽しむ毎日です。", "value": "頭でずっと考えこむより、「いまこの瞬間をカラダごと楽しみたい」という解放感と明るさを求めているのかもしれません。", "scenes": ["広場の音楽が鳴った瞬間、みんなの手拍子を自然と集める場面", "落ちこんだ仲間のまえで、変な踊りをして笑わせちゃう時間", "お気に入りの色のストールを風になびかせて歩く帰り道"], "quirk": "ちょっと待っているだけでも、気づいたら足が勝手にリズムをとっています。静かな図書館の予定でも、鼻歌がもれそうになるのが弱点。", "landing": "そのエネルギーは、まわりに光をともす素敵な魔法。上手に整えるより、まずあなたが楽しんでいれば100点です。", "companions": [{"id": "martial_artist", "reason": "ノリと体のキレがぴったり合って笑顔になれる相手"}, {"id": "tailor", "reason": "気分の上がる最高の一着を一緒に作ってくれる相棒"}], "shareLine": "もし異世界に転生したら「踊り子」が似合うらしい！ 待ち時間に足が勝手にリズム刻みがち。", "palette": ["#B8503E", "#D9A441"]}, {"id": "blacksmith", "folio": "11", "group": "craft", "name": "鍛冶屋", "catch": "ごまかしのない手仕事で、何年たっても折れない土台を打つ人。", "daily": "異世界では、ウワサや口だけのうまさより「ちゃんと使える本物」を作る暮らしが似合います。火花がとぶ工房で、コンコンとリズムよく鉄を打ち、最後にずっしり納得のいく一振りを仕上げる。静かな誇りが満ちる職人ライフです。", "value": "ふわっとした流行より、「自分が手をかけて作った確かなもの」を手もとに残したい気持ちがあるのかも。ぶれない芯の強さです。", "scenes": ["朝の静かな工房で、火をおこしてお気に入りのハンマーを握る瞬間", "ボロボロになった大切な道具を、前より丈夫に直して渡す場面", "「これ、使いやすいよ！」のひとことに、照れながらニヤッと笑う夜"], "quirk": "「もうちょっとだけ整えてから」とこだわり始めたら、気づけば外が明るい。仕上がったあとの冷たい水が、この世でいちばんうまいです。", "landing": "あなたのていねいな一撃は、だれかの旅を何年も支えます。ときどきは火を落として、自分の手も休ませてね。", "companions": [{"id": "knight", "reason": "道具を本当に大切に扱ってくれる、打ちがいのある相手"}, {"id": "fisher", "reason": "口数は少なくても、こだわり同士で通じ合える仲間"}], "shareLine": "もし異世界に転生したら「鍛冶屋」が似合うらしい！ こだわりの仕上げで朝になりがち。", "palette": ["#8C3B2B", "#4B4E54"]}, {"id": "alchemist", "folio": "12", "group": "craft", "name": "錬金術師", "catch": "「これとこれ混ぜたらどうなる？」で新しい宝を生み出す人。", "daily": "決まったレシピ通りだけじゃ、なんだか物足りない！ 転生したら、色とりどりのフラスコが並ぶ部屋で、思いつきを試して回る毎日がよく似合います。たまにヘンな色の煙も出るけれど、その先に誰も見たことがない名品がうまれるワクワクの暮らしです。", "value": "ひとつの正解をなぞるより、「自分の手で試して、まだない面白さを作りたい」という好奇心を広げたいのかもしれません。", "scenes": ["ありふれた石や木の実から、びっくりする便利アイテムを生む瞬間", "失敗作が思いがけず「最高の入浴剤」になって大爆笑する日", "実験メモがいっぱいの机で、次のアイデアがひらめく夜ふかし"], "quirk": "「たぶん大丈夫！」で混ぜて、部屋が3分間だけミントの香りのモクモクに包まれがち。でもおかげで風通しのいい掃除が得意です。", "landing": "ちょっとの失敗は、ぜんぶ次の大発見の材料。あなたが面白がって混ぜる限り、毎日が宝さがしになります。", "companions": [{"id": "mage", "reason": "不思議なしくみの話が止まらなくなる最高の話し相手"}, {"id": "necromancer", "reason": "ふつうなら見過ごす素材の価値に気づき合える相棒"}], "shareLine": "もし異世界に転生したら「錬金術師」が似合うらしい！ たぶん大丈夫で部屋を煙だらけにしがち。", "palette": ["#9C5B2E", "#4A7C6F"]}, {"id": "cook", "folio": "13", "group": "craft", "name": "料理人", "catch": "「うまっ！」の笑顔ひとくちで、心もおなかも満タンにする人。", "daily": "異世界の冒険も、おなかがへっては始まらない！ 転生したら、その土地のふしぎな食材をワクワクしながらさばいて、いい香りで町じゅうの足を止める暮らしが似合います。目の前の人が幸せそうに食べる顔が、いちばんのごほうびです。", "value": "遠い理想を語るより、「今ここで、あったかいものを分け合える幸せ」を大切にしたいのかも。身近なよろこびの名人です。", "scenes": ["旅の焚き火で、ありあわせの食材から絶品スープを作っちゃう場面", "市場でその日いちばん元気な野菜をえらんでウキウキする朝", "おかわりを求められて、心の中でガッツポーズする夕食どき"], "quirk": "「ちょっと味見」をくり返して、みんなの分を出したころには自分が少しおなかいっぱい。でも「おいしい！」の一言でまた元気が出ます。", "landing": "おいしいごはんを作る人は、どこへ行っても愛される最強の存在。たまには人の作った一皿で、ゆっくり甘えてね。", "companions": [{"id": "martial_artist", "reason": "作った分だけ気持ちよく平らげてくれる最高の常連"}, {"id": "innkeeper", "reason": "あたたかい食卓と場所をいっしょに守れる黄金コンビ"}], "shareLine": "もし異世界に転生したら「料理人」が似合うらしい！ 味見だけでおなかいっぱいになりがち。", "palette": ["#B85B32", "#D9A84E"]}, {"id": "tailor", "folio": "14", "group": "craft", "name": "仕立て屋", "catch": "その人らしさにぴったりの一着で、ちょっと自信を届ける人。", "daily": "異世界では、鎧だってマントだって「着ていて気分が上がる」って大事です。きれいな布やリボン、ボタンを眺めながら、相手の雰囲気に合う形をあれこれ考える毎日がよく似合います。鏡を見た瞬間の「いいじゃん！」を作る、センス豊かな暮らしです。", "value": "量産された同じ形より、「その人にちゃんと似合う小さなこだわり」を大事にしたいのかも。美しさとやさしさが両立しています。", "scenes": ["色とりどりの布とボタンを広げて、組み合わせにニヤニヤする時間", "自信なさげな人が、新しいコートを着て背筋をのばす瞬間", "ちょっとしたほつれを、かえって可愛いワンポイントに直す技"], "quirk": "人の服を見ると、つい「あ、そこの袖をあと1センチ…」と脳内でお直しを始めてしまいます。自分のボタンはたまに色ちがいです。", "landing": "見た目や気分をちょっと整えるだけで、一日はぐっと明るくなるもの。あなたの審美眼は、町のおしゃれ魔法です。", "companions": [{"id": "dancer", "reason": "華やかなアイデアを思いっきり形にしてくれる相手"}, {"id": "merchant", "reason": "珍しい布や美しい糸をすぐ見つけてきてくれる相棒"}], "shareLine": "もし異世界に転生したら「仕立て屋」が似合うらしい！ 人の服を脳内で1センチお直ししがち。", "palette": ["#9B4F66", "#C8A46B"]}, {"id": "magic_engineer", "folio": "15", "group": "craft", "name": "魔導具技師", "catch": "「めんどくさいな」を見つけた瞬間、目がキラッと光る発明家。", "daily": "異世界にだって「ここ不便じゃない？」はいっぱいあります。自動で湯がわくポットや、道に迷わないランタンを設計して、町のみんなを「うわ、ラク！」と驚かせる暮らしがよく似合います。工夫ひとつで日常をアップデートする痛快な毎日です。", "value": "根性やがまんで乗り切るより、「仕組みをうまく作って、みんながラクできるようにしたい」という賢い優しさが光っています。", "scenes": ["「ちょっと待って、これ自動化できるよ」と図面をひらく瞬間", "小さなパーツがカチッと噛み合って、思い通りに動いた時の快感", "自分の作った道具が、町のあちこちで当たり前になっていく光景"], "quirk": "家事をラクにする道具を作るのに、気づけば丸3日ぶっ通しで集中しています。効率化のための徹夜だけは、永遠のなぞです。", "landing": "不便を笑い飛ばして変えていけるのは、未来をつくる天才の資質。完成したら、まず自分がその道具でサボってね。", "companions": [{"id": "mage", "reason": "魔力のルールを共有して新発明を生み出せる相棒"}, {"id": "guild_receptionist", "reason": "現場の「ここ困る！」を的確に教えてくれるパートナー"}], "shareLine": "もし異世界に転生したら「魔導具技師」が似合うらしい！ ラクするための発明で徹夜しがち。", "palette": ["#445C73", "#C28A3C"]}, {"id": "merchant", "folio": "16", "group": "society", "name": "商人", "catch": "「ほしい人」と「余ってるもの」をつないで、笑顔の輪を回す人。", "daily": "異世界の市場を歩きながら、「あ、隣の町ではこれが喜ばれるぞ」と閃く毎日。お金を動かすだけじゃなく、おたがいが得をして気持ちよく手を振れるやり取りを作る暮らしです。フットワーク軽く、どこへ行っても友達が増えるにぎやかな日々が似合います。", "value": "ひとりじめするより、「いいものを必要な場所へめぐらせる」軽やかなやり取りを面白がれるセンスがあるのかもしれません。", "scenes": ["屋台の活気を楽しみながら、とっておきの品を見つけ出す朝", "「いい買い物した！」と「助かった！」が同時に起こる交渉の瞬間", "旅の荷馬車で、次の町の流行をワクワク想像する夕暮れ"], "quirk": "お得なものを見つけると目が光って、「念のため」とつい自分用まで買いすぎます。帳簿を付けながら「あれ、これおやつ代か…」と笑う夜。", "landing": "価値を見つけて橋をかける才能は、世界を豊かにする大切な魔法。今日もいい出会いと、気持ちいい取引を。", "companions": [{"id": "info_broker", "reason": "次の町の空気や流行をいち早く教えてくれる頼れる相手"}, {"id": "tailor", "reason": "思わずすすめたくなる素敵な品を仕上げてくれる相棒"}], "shareLine": "もし異世界に転生したら「商人」が似合うらしい！ お得に弱くて自分用まで買いすぎがち。", "palette": ["#8C6A22", "#3A5A70"]}, {"id": "guild_receptionist", "folio": "17", "group": "society", "name": "ギルド受付", "catch": "町じゅうの「困った」と「得意」をサクッとつなぐ、頼れる案内人。", "daily": "戦う主役もいいけれど、冒険の出発点であるカウンターがいちばん熱い！ 依頼票をきれいに整理して、その人に合う仕事をニコッと差し出す暮らしが似合います。あなたがいるから町がスムーズにまわり、みんなが迷わず旅立てる、かっこいい司令塔です。", "value": "バタバタした状況でも「気持ちよく回る順番」を整えて、みんなが安心して動ける場を作りたいのかも。頼もしい段取りの達人です。", "scenes": ["ごちゃついた掲示板を、見てすぐわかる美しい配置に整える朝", "「あなたならこれ！」とぴったりの依頼をマッチングさせる瞬間", "帰ってきた冒険者から、いちばん早くみやげ話を聞ける特等席"], "quirk": "人が困っていると、つい「こうすれば早いですよ！」と資料や地図が3枚ふえます。休日の自分の買い出しまでルート最適化しがち。", "landing": "舞台裏でみんなをつなぐ人は、いちばん替えがきかない存在。今日は窓口を閉めて、自分もゆっくり寄り道してね。", "companions": [{"id": "magic_engineer", "reason": "町のしくみをもっと快適にしてくれる気の合う相手"}, {"id": "lord", "reason": "町全体のバランスを見ながら相談し合える頼もしい相棒"}], "shareLine": "もし異世界に転生したら「ギルド受付」が似合うらしい！ 休日の買い出しまで最適化しがち。", "palette": ["#2E4760", "#B88A38"]}, {"id": "innkeeper", "folio": "18", "group": "society", "name": "宿屋の主人", "catch": "いるだけで「ただいま」って言いたくなる、あたたかい灯り。", "daily": "にぎやかな冒険のあとに、ふかふかの布団とあったかい灯りで迎える暮らし。勝ち負けや成果はいったん玄関に置いて、だれもが肩の力をぬける場所を守る毎日がよく似合います。派手じゃなくても、異世界でいちばん愛される「帰る場所」の主役です。", "value": "ずっとがんばり続ける世界より、「ほっと呼吸できる居場所」があることそのものを、何より大切にしたいのかもしれません。", "scenes": ["夕暮れにランプを灯して、「おかえりなさい」と戸をあける時間", "ふしぎな旅人たちが、同じテーブルでなんとなく仲良くなる夜", "お日さまに干したシーツのにおいに、自分まで満足する昼下がり"], "quirk": "みんなの相談を聞いていたら、気づけばお茶のおかわりが3杯目。自分の用事だけ、メモのすみっこでずっとニコニコ待っています。", "landing": "あなたの灯りがあるから、みんな明日も外へ出ていけます。たまには自分にも、いちばんふかふかの枕をあげてね。", "companions": [{"id": "cook", "reason": "香りとぬくもりで宿を最高の場所にしてくれる相棒"}, {"id": "bard", "reason": "静かな夜に楽しい物語を運んでくれる大切な常連"}], "shareLine": "もし異世界に転生したら「宿屋の主人」が似合うらしい！ 相談に乗って自分の用事が残りがち。", "palette": ["#8C5B32", "#476054"]}, {"id": "info_broker", "folio": "19", "group": "society", "name": "情報屋", "catch": "点と点のうわさをサラッとつなぎ、「本当に効く話」を握る人。", "daily": "表のニュースだけじゃ、異世界はおもしろくない！ カフェの片すみで街の空気を読みながら、みんなが見落とした小さなヒントを集める暮らしが似合います。悪ぶることも飾ることもなく、必要な時にスッと核心をわたす、スマートで粋な立ち位置です。", "value": "表面のきれいごとだけでなく、「本当のところはどうなってる？」を面白がって見抜きたい知的な好奇心があるのかも。", "scenes": ["路地裏のカフェで、コーヒーを飲みながら耳寄りな話を拾う午後", "バラバラだった3つのうわさが、頭の中でカチッとつながる瞬間", "困っている人に、たったひと言のヒントだけ残して去るかっこよさ"], "quirk": "大事な秘密をぜんぶ覚えていられるのに、自分のカギを置いた場所だけ忘れがち。でも「まあ、すぐ見つかるさ」と平然としています。", "landing": "裏側が見える目は、おもしろい物語の案内人。気どらず軽やかに、異世界の知恵袋として楽しんでいこう。", "companions": [{"id": "thief", "reason": "話が早くて息もぴったりな、頼りになる相棒"}, {"id": "demon_king", "reason": "建前ぬきで本音のスケール話ができるおもしろい相手"}], "shareLine": "もし異世界に転生したら「情報屋」が似合うらしい！ 秘密は覚えるのにカギの場所は忘れがち。", "palette": ["#2E3440", "#A68244"]}, {"id": "lord", "folio": "20", "group": "society", "name": "領主", "catch": "大きな地図をひろげて、みんなが暮らせる町を育てていく人。", "daily": "自分の好き嫌いだけで動くより、「この町ぜんぶが10年先も笑顔でいられるには？」と考えるのが案外おもしろい暮らし。橋をかけて、祭りをひらいて、少し変な名物まで作る。スケールの大きな街づくりを、自分のセンスで楽しめる贅沢な日々です。", "value": "目先のひとつより、「みんなで長く楽しめる土台やルール」を育てていく手ごたえにワクワクする気持ちがあるのかも。", "scenes": ["バルコニーから、明かりがともり始めた自分の町を見わたす夕方", "みんながケンカしそうな問題を、まるっと得する案に変える場面", "お祭りの日、屋台をこっそり食べ歩きしながら「よしよし」と笑う夜"], "quirk": "気くばりの範囲が広すぎて、お城の庭の植木鉢の配置まで気になってしまいます。執事に「それはまかせてください！」と笑われがち。", "landing": "大きな夢をえがけるのは素晴らしい才能。全部自分で抱えず、上手にまかせながら素敵な町を育ててね。", "companions": [{"id": "knight", "reason": "大事な理念と町をまっすぐ守りぬいてくれる右腕"}, {"id": "guild_receptionist", "reason": "現場の声をすぐ形につなげてくれる頼れる相談役"}], "shareLine": "もし異世界に転生したら「領主」が似合うらしい！ 町どころか庭の植木鉢まで気にしがち。", "palette": ["#223A52", "#C49A45"]}, {"id": "ranger", "folio": "21", "group": "nature", "name": "レンジャー", "catch": "まだ地図にない抜け道を見つけて、軽やかに切りひらく人。", "daily": "舗装された大通りをずっと歩くだけなんて、ちょっと退屈！ 異世界では、自分の足と勘で新しいルートを見つけ、雨が降ったら岩かげで一休みする自由な暮らしが似合います。どんな地形でも楽しめちゃう、しなやかな開拓ライフです。", "value": "決められたレールの上より、「自分の目で確かめながら進める余白」と身軽さを大切にしたいのかも。", "scenes": ["地図がとぎれた先に、まだ誰も知らない絶景を見つける朝", "急な天気の変化にも、すぐ安全なルートを思いつく頼もしさ", "小さなロープとナイフだけで、快適な野営スポットを作る時間"], "quirk": "「近道があるよ！」と案内して、景色は最高だけどちょっとだけ坂がきつい道に連れていきがち。着いた先の空気のうまさで許されます。", "landing": "道がなければ、歩いたところが道になる。その軽やかなフットワークが、異世界をもっと広くしてくれますよ。", "companions": [{"id": "hunter", "reason": "自然の気配の読み方がしっくり合う、信頼できる相棒"}, {"id": "pirate", "reason": "未知の世界へ飛び出すワクワクを分かち合える仲間"}], "shareLine": "もし異世界に転生したら「レンジャー」が似合うらしい！ 景色最高なちょいキツ近道を選びがち。", "palette": ["#3C5E3A", "#8A6D3B"]}, {"id": "beast_vet", "folio": "22", "group": "nature", "name": "魔獣獣医", "catch": "こわがられがちな相手の小さなサインに気づいて、味方に変える人。", "daily": "巨大なドラゴンだって、小さなスライムだって、おなかが痛けりゃ機嫌はわるいもの。異世界では、みんなが見た目で逃げがちな生きものにもフラットに近づき、すっかり懐かれちゃう暮らしが似合います。おだやかでちょっと不思議な人気者です。", "value": "うわさや見た目で決めつけず、「まだ言葉にならない気持ちやサイン」をすくい上げたいやさしさがあるのかもしれません。", "scenes": ["みんながビビる大魔獣のとげを、ひょいと抜いてなつかせる場面", "小さな魔獣たちが、なぜかあなたの足もとに集まって昼寝する午後", "「こいつ、ただ眠かっただけですよ」と笑顔で解決する瞬間"], "quirk": "道端でしっぽを振られると、急ぎの用事でもついしゃがみ込んでしまいます。ポケットにはいつでも秘密のおやつが入っています。", "landing": "偏見なく向き合えるあなたは、異世界でいちばん頼もしい通訳者。きっと見たこともない最高の仲間が集まります。", "companions": [{"id": "hunter", "reason": "野生の生きものへの敬意が自然と通じ合う相棒"}, {"id": "summoner", "reason": "不思議な生きものとの暮らしを楽しめる気の合う仲間"}], "shareLine": "もし異世界に転生したら「魔獣獣医」が似合うらしい！ ポケットにいつも秘密のおやつ入り。", "palette": ["#4A6B4A", "#C47D44"]}, {"id": "farmer", "folio": "23", "group": "nature", "name": "農夫", "catch": "あせらず季節を味方につけて、たしかな実りを育てていく人。", "daily": "転生したら、毎日だれかと競うより、お日さまと土のリズムで暮らすのがいちばん気持ちいい。朝に種をまいて、育つ変化をのんびり見守り、収穫の日にはみんなで大喜びする。手ごたえと安心がじっくり積み上がる、贅沢な暮らしです。", "value": "すぐ出る結果ばかり追いかけるより、「コツコツ育てたものがちゃんと返ってくる安心感」を大切にしたいのかもしれません。", "scenes": ["夜明け前のひんやりした畑で、芽が出たのを見つけるうれしい朝", "収穫したての作物で、ご近所さんと笑いながら分け合う昼下がり", "縁側にすわって、夕立が土をうるおす音を聞くしあわせな時間"], "quirk": "「今年はこれくらいでいいか」と思いつつ、楽しくなって気づけば畑がひと回り広くなっています。おすそ分けの量もいつも大盛り。", "landing": "育てる時間は、ちゃんと自分の心まで育ててくれるもの。焦らずあなたの季節で、いい実りを迎えてくださいね。", "companions": [{"id": "herbalist", "reason": "土や天気、植物の話を心地よく分かち合える仲間"}, {"id": "fisher", "reason": "自然と付き合うおおらかなリズムが合う安心の相手"}], "shareLine": "もし異世界に転生したら「農夫」が似合うらしい！ 気づいたら畑がひと回り広くなりがち。", "palette": ["#546E36", "#C29243"]}, {"id": "fisher", "folio": "24", "group": "nature", "name": "漁師", "catch": "波まかせの日も笑って待って、ここぞで大物を引き当てる人。", "daily": "毎日ぴっちり計画通りにいかなくても、それが海のおもしろいところ。いい天気の日は風を楽しみ、しぶきの日は気合を入れて竿を握る。粘り強さとおおらかさの両方を抱えて、どーんと大きな成果を釣り上げる爽快な暮らしです。", "value": "すべてをコントロールしようと力むより、「流れや運もふくめて、その日の波を楽しむ」余裕を望んでいるのかもしれません。", "scenes": ["朝もやの海の上で、静かにウキが沈む瞬間を待つ贅沢な時間", "思いがけない大物がかかって、港のみんなを驚かせる夕暮れ", "釣れない日も「ま、いい風だったな」と笑って帰るカッコよさ"], "quirk": "いざという時の集中力はすごいのに、何もしない待ち時間はうっかり船の上でウトウト。そのころ限っていい波が来たりします。", "landing": "待つ時間を楽しめる人は、人生の大物に出会う名人。力まずいい風を待ちながら、自分らしい一匹を狙っていこう。", "companions": [{"id": "farmer", "reason": "天気や自然相手の会話でほっと笑い合える相棒"}, {"id": "blacksmith", "reason": "道具を大切にする頑固さと優しさが通じ合う相手"}], "shareLine": "もし異世界に転生したら「漁師」が似合うらしい！ 待ち時間にウトウトした頃に限って波が来る。", "palette": ["#2E5E73", "#B88446"]}, {"id": "pirate", "folio": "25", "group": "nature", "name": "海賊", "catch": "退屈なルールを脱ぎすてて、気の合う仲間と水平線へ飛び出す人。", "daily": "決められた陸のレールを歩くくらいなら、帆をあげて笑って出かけたい！ 異世界では、ちょっぴり無茶で自由な空気をまとって、誰も見たことがないお宝や景色を追う毎日が似合います。悪名まで武勇伝に変えちゃう、痛快でロマンあふれる暮らしです。", "value": "かしこまった常識にしばられるより、「自分で舵をにぎれる自由さ」とワクワクする冒険を思いっきり味わいたいのかも。", "scenes": ["朝焼けの海へ、仲間の掛け声と笑い声の中で帆をはる瞬間", "古い宝の地図を広げて、「こっちの方が面白そう！」で舵を切る場面", "甲板の上で、星を見ながらでっかい夢を語り明かす夜"], "quirk": "宝の地図はばっちり持っているのに、「あ、あっちの島うまいもんありそう！」とすぐ寄り道。でもそのおかげで伝説が増えます。", "landing": "自分の船で自由に走る姿は、異世界いちかっこいいロマン。たまには地図どおりじゃなく、笑う方へ舵を切ってOK。", "companions": [{"id": "bard", "reason": "とびきりの冒険話を最高の歌にしてくれる陽気な相棒"}, {"id": "ranger", "reason": "見たことのない景色を一緒に面白がれる頼れる仲間"}], "shareLine": "もし異世界に転生したら「海賊」が似合うらしい！ 宝さがしの途中でうまい島に寄り道しがち。", "palette": ["#1E4059", "#B8472F"]}, {"id": "thief", "folio": "26", "group": "shadow", "name": "盗賊", "catch": "正面からぶつからず、すき間とひらめきで鮮やかにさらう人。", "daily": "ガチガチの正面突破だけが正解じゃない！ 異世界では、屋根の上を軽く駆けて、だれも気づかない近道から「おもしろい獲物」をつかみとる身軽な暮らしがよく似合います。ルールをちょっとだけ笑い飛ばす、スリルと機転にあふれた粋な毎日です。", "value": "不自由なしがらみに縛られず、「自分の機転と身軽さでスマートに切りぬけたい」というクールな遊び心があるのかも。", "scenes": ["カギのかかった扉の横で、サラッと別の抜け道を見つけ出す瞬間", "ギリギリの場面でも、ウィンクひとつで軽やかにかわす身のこなし", "夜風を浴びながら、屋根の上でこっそり町を見下ろす自由な時間"], "quirk": "むずかしい罠は鮮やかにかわせるのに、通りがかりの焼き立てパンの香りには一発でつかまります。ポケットからクロワッサンが出てくるタイプ。", "landing": "近道や裏ワザを知っているのは、かしこくてしなやかな強さ。異世界の夜を、自分だけのテンポで軽やかに楽しんで。", "companions": [{"id": "info_broker", "reason": "話が早くてカッコいい仕事が成立する最高の相棒"}, {"id": "demon_king", "reason": "ルールを疑う面白さが通じ合う、痛快な組み合わせ"}], "shareLine": "もし異世界に転生したら「盗賊」が似合うらしい！ 罠はかわせるのにパンの香りに負けるタイプ。", "palette": ["#3D2F4F", "#B58E49"]}, {"id": "summoner", "folio": "27", "group": "shadow", "name": "召喚士", "catch": "ひとりじめせず、ふしぎな仲間を呼び出して世界を広げる人。", "daily": "全部を自分だけでこなそうとしなくていい！ 異世界では、火の使い手や巨大な相棒など、個性バラバラな存在と契約して、力をかけあわせる華やかな暮らしが似合います。ちょっと変わっていても面白い相手と組むほど、毎日がスケールアップします。", "value": "自分ひとりで完結するより、「違う得意を持ち寄って、想定以上のものを見たい」という掛け算の楽しさが好きのかも。", "scenes": ["魔法陣が光った瞬間、頼もしい相棒がドーンと現れる最高の見せ場", "ひとクセある仲間同士を、うまいこと組み合わせて大成功する場面", "にぎやかな召喚獣たちに囲まれて、お茶会みたいになる午後"], "quirk": "つい「あ、この子も呼んだら楽しそう！」で契約がふえすぎて、お部屋がいつも少しぎゅうぎゅう。点呼だけで朝の運動になります。", "landing": "頼ることも、呼ぶことも、立派な才能。ちがう個性を掛け合わせるあなたの周りには、きっと素敵な奇跡が集まります。", "companions": [{"id": "spirit_user", "reason": "人ならざる仲間への感覚がぴったり合う心強い相手"}, {"id": "beast_vet", "reason": "個性ゆたかな相棒たちの頼れるかかりつけ役"}], "shareLine": "もし異世界に転生したら「召喚士」が似合うらしい！ 呼んだ相棒が増えすぎて部屋がぎゅうぎゅう。", "palette": ["#4C3566", "#3E8C84"]}, {"id": "fortune_teller", "folio": "28", "group": "shadow", "name": "占い師", "catch": "かすかなサインを拾い上げて、迷う夜に小さな星をともす人。", "daily": "はっきり見えない未来だからこそ、おもしろい。異世界では、星やカードのひらめきを手がかりに、自分の流れや人の迷いをふっと軽くする暮らしが似合います。暗い部屋にろうそくがひとつ、少し不思議で心地よい距離感の毎日です。", "value": "白か黒か急いで決めつけず、「まだ見えない可能性やヒントを味わう余白」を大切にしたい気持ちがあるのかもしれません。", "scenes": ["カードを一枚めくって、「なるほど、こっちの風ね」とほほえむ夜", "ぐるぐる迷っている人に、思いがけない別の角度をそっと渡す場面", "雨の音と香りのなかで、ひとり静かに星の配置をたしかめる時間"], "quirk": "人の運気や流れはバッチリ読めるのに、自分がお出かけする日の傘だけ忘れがち。「あ、雨の星出てたのに！」と笑いながら歩きます。", "landing": "未来を決めるのはいつでも自分自身。あなたの言葉は、だれかが楽しくえらび直すための、やさしい灯りになります。", "companions": [{"id": "spirit_user", "reason": "目に見えない流れの楽しさを共有できるおだやかな相手"}, {"id": "necromancer", "reason": "静かな夜に深い話ができる、落ち着いた不思議な相棒"}], "shareLine": "もし異世界に転生したら「占い師」が似合うらしい！ 人の運気は読めるのに傘だけ忘れがち。", "palette": ["#3F2C54", "#C8A652"]}, {"id": "necromancer", "folio": "29", "group": "shadow", "name": "ネクロマンサー", "catch": "終わったものや影の美学に、もういちど生命と意味を宿す人。", "daily": "明るいお日さまの下だけが、異世界の魅力じゃない！ 静かな夜の図書館や古い遺跡で、みんなが忘れた過去や影の力をていねいに扱い、新しい役割を与えてよみがえらせる暮らしが似合います。ミステリアスでちょっぴり皮肉屋、だけど実は義理がたい毎日です。", "value": "みんなが避けるものや終わった話の中にも、「まだ捨てきれない価値や美しさ」を見つけ出したい深い眼差しがあるのかも。", "scenes": ["古びた遺跡の眠りをほどき、思いがけない味方を目覚めさせる夜", "影のある雰囲気で登場して、実は几帳面でみんなを驚かせるギャップ", "静かな部屋で、古い手紙や遺物の物語をじっくりひもとく時間"], "quirk": "せっかくカッコよく登場したのに、呼び出したガイコツが妙にフレンドリーで手を振りがち。雰囲気作りを毎回ちょっとがんばり直します。", "landing": "影を怖がらずに扱えるセンスは、とってもクールな個性。古いものも新しいものも、あなたの手ならまた輝きだします。", "companions": [{"id": "alchemist", "reason": "常識外の素材やテーマでワクワクし合える好相棒"}, {"id": "fortune_teller", "reason": "静かな美意識と夜の空気感を心地よく共有できる相手"}], "shareLine": "もし異世界に転生したら「ネクロマンサー」が似合うらしい！ 呼び出した骨がフレンドリーがち。", "palette": ["#2E263D", "#6C8E82"]}, {"id": "demon_king", "folio": "30", "group": "shadow", "name": "魔王", "catch": "ルールが合わないなら、自分で城を建てて笑って生きる人。", "daily": "「ふつうはこう」に従って小さくまとまるくらいなら、自分で旗をあげて王座に座るほうがずっと痛快！ 異世界では、圧倒的な存在感と自分だけの美学で、ちょっと危なくて最高の城を築く暮らしがよく似合います。敵に回すと強敵、味方にするとめちゃくちゃ頼もしい大物です。", "value": "だれかに用意された正解に合わせるより、「自分のものさしで世界を面白く作り直す」自由と誇りを味わいたいのかもしれません。", "scenes": ["高い玉座の窓から、自分の美学で整えた城下町を見おろす夜", "「それ、おもしろくないな」の一言で、つまらない常識をひっくり返す場面", "クセ強めな配下たちが、なんだかんだ楽しそうに集まってくる宴"], "quirk": "威厳たっぷりにマントをひるがえした直後、角を柱にちょっとぶつけがち。部下が気づかないふりをしてくれるおかげで威厳は保たれます。", "landing": "悪役っぽくたって、枠をこえる主役のかっこよさは最高の魅力。あなたの城で、思いっきり痛快な異世界を楽しんで。", "companions": [{"id": "info_broker", "reason": "建前なしの本音でスケール大きな話ができる相棒"}, {"id": "thief", "reason": "ルールを笑い飛ばすスマートなセンスが合う相手"}], "shareLine": "もし異世界に転生したら「魔王」が似合うらしい！ マント決めた直後に角をぶつけがち。", "palette": ["#291D30", "#C49B45"]}], "questions": [{"id": "Q1", "chapter": 1, "chapterTitle": "第一章｜異世界へ、最初の朝", "chapterIntro": "目を開けると、知らない空と風のにおい。あなたの物語が、静かにはじまります。", "text": "転生の朝、目覚めたらまず目に入った景色はどれ？", "choices": [{"text": "遠くまで続く道と、旅立ちを待つ大きな門", "main": "hero", "sub": "summoner"}, {"text": "お日さまの光が差し込む、あたたかな木の部屋", "main": "innkeeper", "sub": "cook"}, {"text": "見おろせば町が一望できる、高い塔のバルコニー", "main": "demon_king", "sub": "blacksmith"}, {"text": "波と風がかすかに聞こえる、潮風の港のそば", "main": "pirate", "sub": "martial_artist"}]}, {"id": "Q2", "chapter": 1, "text": "最初の荷物として、つい手に取りたくなるものは？", "choices": [{"text": "送り主の名前だけ消された、古い手紙", "main": "info_broker", "sub": "demon_king"}, {"text": "ずっしり重くて、何年でも使えそうな小さな手道具", "main": "blacksmith", "sub": "knight"}, {"text": "いろんな匂いの葉や実をつめた、小さな布袋", "main": "herbalist", "sub": "cook"}, {"text": "まだ白紙のページがたくさんある、分厚いノート", "main": "mage", "sub": "alchemist"}]}, {"id": "Q3", "chapter": 1, "text": "異世界の最初の1日。どんなペースで動いてみたい？", "choices": [{"text": "まずは体を動かして、この世界の空気を体でおぼえる", "main": "martial_artist", "sub": "dancer"}, {"text": "その日の風や気分にまかせて、気になる方へふらりと歩く", "main": "spirit_user", "sub": "ranger"}, {"text": "人の流れやお店の配置を見て、町の全体図をつかむ", "main": "guild_receptionist", "sub": "hero"}, {"text": "お気に入りの一角を見つけて、じっくり手を動かしてみる", "main": "farmer", "sub": "innkeeper"}]}, {"id": "Q4", "chapter": 1, "text": "町で「最初の相棒」に出会うなら、どんな相手がいい？", "choices": [{"text": "みんなが遠巻きにするけれど、じつは人なつっこい生きもの", "main": "beast_vet", "sub": "priest"}, {"text": "ちょっと危ない橋でも、ニヤリと笑って付き合う相手", "main": "thief", "sub": "hunter"}, {"text": "礼儀正しくて、背筋がすっと伸びる信頼できそうな相手", "main": "knight", "sub": "lord"}, {"text": "ちょっとした仕草や動きで、空気を明るくできる相手", "main": "dancer", "sub": "martial_artist"}]}, {"id": "Q5", "chapter": 1, "text": "転生先の住まいを選ぶなら、譲れないポイントは？", "choices": [{"text": "まだ誰も試していないことを、止められずに突きつめられること", "main": "alchemist", "sub": "herbalist"}, {"text": "しんと静かで、夜おそくまでだれにも邪魔されないこと", "main": "necromancer", "sub": "mage"}, {"text": "にぎやかな広場や市場まで、すぐ歩いて出られること", "main": "merchant", "sub": "cook"}, {"text": "小さな灯りをともすだけで、気持ちがふっとほどけること", "main": "priest", "sub": "beast_vet"}]}, {"id": "Q6", "chapter": 1, "text": "最初の旅費を少しだけ貯めるなら、どの動き方がしっくりくる？", "choices": [{"text": "色の組み合わせや見た目で、気分が上がる一品をつくる", "main": "tailor", "sub": "merchant"}, {"text": "相手の表情や空気を見て、ふしぎなヒントをわたす", "main": "fortune_teller", "sub": "info_broker"}, {"text": "タイミングと運を読みながら、待った末に大きなものを引く", "main": "fisher", "sub": "blacksmith"}, {"text": "町全体の困りごとを見直して、大きな仕組みを動かす", "main": "lord", "sub": "knight"}]}, {"id": "Q7", "chapter": 2, "chapterTitle": "第二章｜にぎやかな町と、酒場のざわめき", "chapterIntro": "町に一歩入ると、活気と少しのざわめき。最初の事件が近づいています。", "text": "町の広場でお祭りが中止になりそう。真っ先に気になるのは？", "choices": [{"text": "集まった人のおなかと気持ちが、ちゃんと温かく満たされるか", "main": "cook", "sub": "martial_artist"}, {"text": "予定や人の割り振りを組み直して、別の日でもうまく回るか", "main": "guild_receptionist", "sub": "knight"}, {"text": "いっそ場所を変えて、もっと自由な遊びにしちゃえるか", "main": "pirate", "sub": "bard"}, {"text": "落ちこんでいる人のそばで、空気がやわらぐひと言を置けるか", "main": "priest", "sub": "hero"}]}, {"id": "Q8", "chapter": 2, "text": "屋台通りを歩いていて、つい足が止まるのはどんなお店？", "choices": [{"text": "「見た目より、質と長持ち」を売りにしている道具屋", "main": "blacksmith", "sub": "fisher"}, {"text": "道端で拾った珍話を、声と笑いで語る人だかり", "main": "bard", "sub": "pirate"}, {"text": "ふしぎな生きものが何匹も手伝っている、ちょっと騒がしい店", "main": "summoner", "sub": "magic_engineer"}, {"text": "めずらしい毛皮や牙を、無口な主人が並べている渋い露店", "main": "hunter", "sub": "necromancer"}]}, {"id": "Q9", "chapter": 2, "text": "夜の酒場で、見知らぬ冒険者どうしがケンカを始めた！ どうする？", "choices": [{"text": "すぐ止めず、二人が何で揉めているか静かに聞き分ける", "main": "info_broker", "sub": "thief"}, {"text": "出入口と逃げ道をパッと確かめて、いつでも動けるようにする", "main": "ranger", "sub": "spirit_user"}, {"text": "あえて明るいひと言や手拍子を飛ばして、重たい空気を吹きとばす", "main": "dancer", "sub": "pirate"}, {"text": "ざわめく声のうしろにある、古い因縁や昔の傷に気がつく", "main": "necromancer", "sub": "blacksmith"}]}, {"id": "Q10", "chapter": 2, "text": "街の門が長い行列でぜんぜん進まない！ あなたならどう動く？", "choices": [{"text": "壁のスキマや裏の通用口をさがして、先に抜けてみる", "main": "thief", "sub": "merchant"}, {"text": "待たせる原因を見て、すぐ流れが早くなる手順を思いつく", "main": "magic_engineer", "sub": "lord"}, {"text": "列の横から様子をじっと見て、今いちばん早い窓口に並ぶ", "main": "hunter", "sub": "fisher"}, {"text": "後ろの旅人と話を合わせて、先に通してもらう交渉をする", "main": "merchant", "sub": "alchemist"}]}, {"id": "Q11", "chapter": 2, "text": "戦いの合間に、1日だけ自由時間ができた。何をして過ごしたい？", "choices": [{"text": "手をかけた場所が少しずつ変わっていくのを、のんびり見守る", "main": "farmer", "sub": "herbalist"}, {"text": "町じゅうを歩いて、10年先にも残る名物をこっそり考える", "main": "lord", "sub": "magic_engineer"}, {"text": "しずかな水辺や森で、言葉のない気配とのんびり過ごす", "main": "spirit_user", "sub": "beast_vet"}, {"text": "気持ちよく体を動かして、帰りにぐっすり眠れるくらい遊ぶ", "main": "martial_artist", "sub": "fisher"}]}, {"id": "Q12", "chapter": 2, "text": "初対面の冒険仲間として誘われた！ あなたがワクワクする役割は？", "choices": [{"text": "思わぬ組み合わせをその場で試して、ピンチをひっくり返す役", "main": "alchemist", "sub": "mage"}, {"text": "先頭を歩いて、「あっちへ行こう！」と方向を決める役", "main": "hero", "sub": "ranger"}, {"text": "ちょっぴり強気に前に出て、場全体の主導権をにぎる役", "main": "demon_king", "sub": "info_broker"}, {"text": "まわりのみんなが警戒する相手と、先に距離を縮める役", "main": "beast_vet", "sub": "summoner"}]}, {"id": "Q13", "chapter": 3, "chapterTitle": "第三章｜森の魔物と、戦いの場面", "chapterIntro": "空が暗くなり、森の向こうから低い鳴き声。いよいよ冒険が動きだします。", "text": "突然の雨で、目的地へ行く橋が通行止め。どう動きたい？", "choices": [{"text": "雨にぬれながらでも、まだ地図にない脇道をさがしてみる", "main": "ranger", "sub": "hero"}, {"text": "近くのあたたかい軒先で、みんなでお茶しながらやり過ごす", "main": "innkeeper", "sub": "herbalist"}, {"text": "「なぜ急にこの雨なんだ？」と空や地形のなぞを推理する", "main": "mage", "sub": "necromancer"}, {"text": "ちょうどいい、雨の日だからこそ試せることを始める", "main": "alchemist", "sub": "demon_king"}]}, {"id": "Q14", "chapter": 3, "text": "森の奥から、見たこともない巨大な影がうなりながら迫ってきた！", "choices": [{"text": "武器をむける前に、本当に怒っているのか怯えているのかを見る", "main": "beast_vet", "sub": "hunter"}, {"text": "影がまとっている古い気配から、その正体を静かに読みとく", "main": "necromancer", "sub": "alchemist"}, {"text": "まわりの人のけがや息切れに備えて、すぐ使える手当てをひらく", "main": "herbalist", "sub": "farmer"}, {"text": "「まずは腹をすかせているんじゃ…？」と匂いの強いものを投げてみる", "main": "cook", "sub": "innkeeper"}]}, {"id": "Q15", "chapter": 3, "text": "手ごわい相手との戦いで、こっちが少し押されている。どう立て直す？", "choices": [{"text": "動きにくい装備や乱れた身なりをサッと整えて、気持ちを上げる", "main": "tailor", "sub": "bard"}, {"text": "「あとでいいネタになるぞ！」と笑い飛ばして、仲間の肩の力をぬく", "main": "bard", "sub": "merchant"}, {"text": "焦って攻めず、相手の息がみだれる瞬間までじっと待つ", "main": "fisher", "sub": "fortune_teller"}, {"text": "自分の後ろに仲間を下げて、「ここは任せて」と正面で受けとめる", "main": "knight", "sub": "priest"}]}, {"id": "Q16", "chapter": 3, "text": "危ない依頼に「素人はやめろ！」と偉い人から止められた。どうする？", "choices": [{"text": "おたがい得する条件を並べて、うまく許可をもらう", "main": "merchant", "sub": "bard"}, {"text": "気づかれないうちに先回りして、さっさと結果だけ見せる", "main": "thief", "sub": "dancer"}, {"text": "口ゲンカはせず、自分の実力が伝わる一手だけ静かに見せる", "main": "hunter", "sub": "ranger"}, {"text": "「おっ、それ面白いですね」と冗談まじりに受け流して笑わせる", "main": "bard", "sub": "hero"}]}, {"id": "Q17", "chapter": 3, "text": "戦いのあと、仲間が「自分のせいかな…」と落ちこんでいる。どう声をかける？", "choices": [{"text": "「大丈夫だよ」と急かさずそばにいて、安心できる静けさを作る", "main": "priest", "sub": "innkeeper"}, {"text": "「別の角度から見るとおもしろいかも」とひと言そえる", "main": "fortune_teller", "sub": "tailor"}, {"text": "あとでちょっとラクになる仕掛けを、こっそり用意して渡す", "main": "magic_engineer", "sub": "mage"}, {"text": "いま起きている状況をサラッと整理して、いちばん効く話を渡す", "main": "info_broker", "sub": "fortune_teller"}]}, {"id": "Q18", "chapter": 3, "text": "いよいよ大ボスが立ちふさがった！ いちばん試したい勝ち方は？", "choices": [{"text": "個性バラバラな頼もしい味方を呼び合わせて、一気にしかける", "main": "summoner", "sub": "beast_vet"}, {"text": "理屈ぬきで飛びこんで、自分の拳ひとつで流れをこじあける", "main": "martial_artist", "sub": "demon_king"}, {"text": "全員の得意と動き順をサッと決めて、ムダなく追いこむ", "main": "guild_receptionist", "sub": "magic_engineer"}, {"text": "あわてず足もとを固めて、ぜったいに崩れない構えから切り返す", "main": "blacksmith", "sub": "farmer"}]}, {"id": "Q19", "chapter": 4, "chapterTitle": "第四章｜決着のあと、あなたの望む暮らし", "chapterIntro": "長い戦いにひと区切り。夜明けの光の中で、本当に望む毎日が浮かびます。", "text": "戦いの褒美として、ひとつだけ「ぜいたく」が許されるなら？", "choices": [{"text": "まだ誰も見たことがない知識がつまった、高い塔の部屋", "main": "mage", "sub": "fortune_teller"}, {"text": "どこへでも好きな時に飛び出せる、自分たちだけの乗り物", "main": "pirate", "sub": "thief"}, {"text": "見たこともない香りや味を試せる、広くてにぎやかな場所", "main": "cook", "sub": "farmer"}, {"text": "いつでも笑い声とあたたかい光が絶えない、お気に入りの宿", "main": "innkeeper", "sub": "priest"}]}, {"id": "Q20", "chapter": 4, "text": "ずっと先、だれかがあなたのことを語るなら、どんな一言がいちばん嬉しい？", "choices": [{"text": "「あの人がいたから、みんな安心して前に進めたよね」", "main": "hero", "sub": "pirate"}, {"text": "「あの人の煎じた一杯、なぜかいつも効くんだよな」", "main": "herbalist", "sub": "beast_vet"}, {"text": "「あの人、ちょっと怖そうに見えたけど最高におもしろかった」", "main": "demon_king", "sub": "lord"}, {"text": "「あの人のおかげで、この町は10年先も笑顔なんだよね」", "main": "lord", "sub": "summoner"}]}, {"id": "Q21", "chapter": 4, "text": "異世界の風景で、ふとした瞬間に「ここが好きだな」と思えそうなのは？", "choices": [{"text": "バラバラな場所から、頼もしい相棒たちが一気に集まる夜明け", "main": "summoner", "sub": "guild_receptionist"}, {"text": "昨日まで小さかったものが、朝もやの中で少しだけ育っている風景", "main": "farmer", "sub": "priest"}, {"text": "市場の活気の中で、気持ちよく「またね！」と言い合う朝", "main": "merchant", "sub": "tailor"}, {"text": "風がそよぐ木かげで、言葉のない季節の気配に身をゆだねる午後", "main": "spirit_user", "sub": "fortune_teller"}]}, {"id": "Q22", "chapter": 4, "text": "誰かの「ちょっとした気分や不便」を変えられるなら、どこから手をつけたい？", "choices": [{"text": "毎日の手間がすっと消えるような、新しいやり方をつくる", "main": "magic_engineer", "sub": "guild_receptionist"}, {"text": "勢いのあるひと言や動きで、重たい空気をパッと明るくする", "main": "dancer", "sub": "tailor"}, {"text": "思いがけない大物や風を待って、どーんと流れを変えること", "main": "fisher", "sub": "cook"}, {"text": "わずかな変化や兆しに気づいて、迷う夜に小さな灯りをともす", "main": "fortune_teller", "sub": "spirit_user"}]}, {"id": "Q23", "chapter": 4, "text": "旅の最後に、ひとつだけ思い出の品をもち帰るなら？", "choices": [{"text": "身につけるだけで気分が上がる、世界にひとつだけの品", "main": "tailor", "sub": "dancer"}, {"text": "まだ行ったことのない場所へ続く、少しボロボロの古地図", "main": "ranger", "sub": "thief"}, {"text": "大切な人と交わした誓いが刻まれた、ピカピカのバッジ", "main": "knight", "sub": "guild_receptionist"}, {"text": "これまで力を貸してくれた仲間たちの、にぎやかなしるし", "main": "summoner", "sub": "spirit_user"}]}, {"id": "Q24", "chapter": 4, "text": "もし次の朝、もう一度この異世界へ飛べるなら、何にいちばん胸が鳴る？", "choices": [{"text": "まだ誰もやったことがない組み合わせを、思い切って試す朝", "main": "alchemist", "sub": "necromancer"}, {"text": "今日あった熱い出来事を、あとでみんなが笑う話に変える", "main": "bard", "sub": "innkeeper"}, {"text": "静かな森の奥で気配をよみ、ここぞの一発を決める朝", "main": "hunter", "sub": "info_broker"}, {"text": "地図にも載っていない見知らぬ道へ、自分の足で飛び込む朝", "main": "ranger", "sub": "hunter"}]}], "computedDenominators": {"typeMax": {"hero": 11.4, "knight": 10.8, "mage": 10.8, "hunter": 13.8, "martial_artist": 10.8, "priest": 11.4, "spirit_user": 10.8, "bard": 13.8, "herbalist": 10.8, "dancer": 10.8, "blacksmith": 10.8, "alchemist": 13.8, "cook": 11.4, "tailor": 10.8, "magic_engineer": 10.8, "merchant": 13.8, "guild_receptionist": 10.8, "innkeeper": 11.4, "info_broker": 10.8, "lord": 10.8, "ranger": 13.8, "beast_vet": 11.4, "farmer": 10.8, "fisher": 10.8, "pirate": 10.8, "thief": 10.8, "summoner": 13.8, "fortune_teller": 11.4, "necromancer": 10.8, "demon_king": 10.8}, "groupMax": {"frontline": 48.0, "support": 48.0, "craft": 48.0, "society": 48.0, "nature": 48.0, "shadow": 48.0}, "mainCounts": {"hero": 3, "innkeeper": 3, "demon_king": 3, "pirate": 3, "info_broker": 3, "blacksmith": 3, "herbalist": 3, "mage": 3, "martial_artist": 3, "spirit_user": 3, "guild_receptionist": 3, "farmer": 3, "beast_vet": 3, "thief": 3, "knight": 3, "dancer": 3, "alchemist": 4, "necromancer": 3, "merchant": 4, "priest": 3, "tailor": 3, "fortune_teller": 3, "fisher": 3, "lord": 3, "cook": 3, "bard": 4, "summoner": 4, "hunter": 4, "ranger": 4, "magic_engineer": 3}, "subCounts": {"summoner": 3, "cook": 4, "blacksmith": 3, "martial_artist": 3, "demon_king": 3, "knight": 3, "alchemist": 3, "dancer": 3, "ranger": 3, "hero": 4, "innkeeper": 4, "priest": 4, "hunter": 3, "lord": 3, "herbalist": 3, "mage": 3, "beast_vet": 4, "merchant": 3, "info_broker": 3, "bard": 3, "fisher": 3, "pirate": 3, "magic_engineer": 3, "necromancer": 3, "thief": 3, "spirit_user": 3, "farmer": 3, "fortune_teller": 4, "tailor": 3, "guild_receptionist": 3}}}</script>
+<script type="application/json" id="isekai-data">{"meta": {"id": "isekai-job", "version": "v2.0", "title": "異世界ジョブ診断", "subtitle": "もし転生したら、生きたい暮らしから見つかるあなたの役目", "hashtag": "#異世界ジョブ診断", "estimatedMinutes": 2.5, "typeCount": 30, "questionCount": 24, "shareBaseUrl": "https://tosh1000950.github.io/shindan/isekai-job/share/", "siteUrl": "https://tosh1000950.github.io/shindan/isekai-job/", "portalUrl": "https://tosh1000950.github.io/shindan/", "authorHandle": "@Tosh1000950", "authorFollowUrl": "https://twitter.com/intent/follow?screen_name=Tosh1000950", "statsEndpoint": "https://script.google.com/macros/s/AKfycbzywRRO-oaAFc4HR1jTKqv-6asGxOiKlzzYMn0hQ8-5eLjy89kFb0w4KzxlhnwjWeoqGg/exec", "ga4MeasurementId": "G-ZY9E6YLPBM", "assetBase": "assets/jobs/", "bgBase": "assets/bg/", "avatars": [{"id": "female", "label": "女性", "short": "女"}, {"id": "male", "label": "男性", "short": "男"}], "chapterBackgrounds": {"top": "assets/bg/top_cover.jpg", "cover": "assets/bg/cover.jpg", "1": "assets/bg/ch1_morning.jpg", "2": "assets/bg/ch2_town.jpg", "3": "assets/bg/ch3_battle.jpg", "4": "assets/bg/ch4_dawn.jpg", "result": "assets/bg/result_backdrop.jpg"}, "scoring": {"method": "hybrid_normalized_2stage", "mainPts": 3.0, "subPts": 0.6, "groupMainPts": 2.0, "groupSubPts": 1.0, "typeWeight": 0.94, "groupWeight": 0.06, "note": "全タイプ通常到達可能（魔王含む・レアゲートなし）。重みと定数はdata.jsonで外出し管理。v2.0で男性アバター1本化・全24問の戦闘/酒場トラブル追加と特定ワード軟化を実施。"}, "sceneSlots": {"01": "assets/bg/q01.jpg", "02": "assets/bg/q02.jpg", "03": "assets/bg/q03.jpg", "04": "assets/bg/q04.jpg", "05": "assets/bg/q05.jpg", "06": "assets/bg/q06.jpg", "07": "assets/bg/q07.jpg", "08": "assets/bg/q08.jpg", "09": "assets/bg/q09.jpg", "10": "assets/bg/q10.jpg", "11": "assets/bg/q11.jpg", "12": "assets/bg/q12.jpg", "13": "assets/bg/q13.jpg", "14": "assets/bg/q14.jpg", "15": "assets/bg/q15.jpg", "16": "assets/bg/q16.jpg", "17": "assets/bg/q17.jpg", "18": "assets/bg/q18.jpg", "19": "assets/bg/q19.jpg", "20": "assets/bg/q20.jpg", "21": "assets/bg/q21.jpg", "22": "assets/bg/q22.jpg", "23": "assets/bg/q23.jpg", "24": "assets/bg/q24.jpg"}, "audio": {"mode": "tts_placeholder", "basePath": "assets/audio/", "enableTtsFallback": true, "pattern": {"chapter": "ch{c}_intro.mp3", "question": "q{nn}.mp3", "choice": "q{nn}_{key}.mp3", "result": "res_{job_id}.mp3"}, "note": "本番では確定原稿をもとに AI音声 または 実演者のMP3を assets/audio/ に配置し mode を 'mp3'（または 'auto'）へ切り替える。"}}, "groups": [{"id": "frontline", "name": "前線・冒険", "short": "前線", "chapterLabel": "冒険の章", "color": "#26466D", "wash": "#E4ECF4", "accent": "#B8432E", "desc": "自分の足で道をひらき、風を切って進む暮らし"}, {"id": "support", "name": "回復・響き", "short": "回復・響き", "chapterLabel": "響きの章", "color": "#2E6A5E", "wash": "#E3EFEA", "accent": "#C7943E", "desc": "場や心をやわらかく整え、彩りを添える暮らし"}, {"id": "craft", "name": "ものづくり・技", "short": "生産・技", "chapterLabel": "技の章", "color": "#A34D2E", "wash": "#F4E8E0", "accent": "#3C566E", "desc": "手を動かして、目に見えるうれしい形をつくる暮らし"}, {"id": "society", "name": "町・人の営み", "short": "社会・運営", "chapterLabel": "町の章", "color": "#8C6A22", "wash": "#F3EDE0", "accent": "#223A52", "desc": "人と人が気持ちよくめぐる場所や流れを支える暮らし"}, {"id": "nature", "name": "大地・海・開拓", "short": "自然・開拓", "chapterLabel": "自然の章", "color": "#3C5E3A", "wash": "#E7EFE4", "accent": "#B56A36", "desc": "空や土や波のリズムにまかせて、のびのび生きる暮らし"}, {"id": "shadow", "name": "影・ふしぎ・特別", "short": "影・特殊", "chapterLabel": "影と星の章", "color": "#453052", "wash": "#ECE6F1", "accent": "#B89047", "desc": "ふつうの枠のそと側で、自分だけの美学をつらぬく暮らし"}], "jobs": [{"id": "hero", "folio": "01", "group": "frontline", "name": "勇者", "catch": "「よし、行ってみよう」で空気が動きだす主人公。", "daily": "転生したなら、おもしろそうな方へまず一歩。マップのはしっこが気になって、つい旅に出たくなる毎日です。みんなが少し迷っているときに、まっすぐ旗をあげられる役目がよく似合います。失敗さえ冒険の思い出になる、明るくて頼もしい暮らしです。", "value": "この選択からは、だれかと一緒に「はじまりのわくわく」を感じたい気持ちがふわっと見えます。正解がなくても動けるところが、異世界でのいい持ち味です。", "scenes": ["知らない町の門を、いちばん先にワクワクしてくぐる朝", "迷子になったついでに、かくし温泉を見つけちゃう展開", "「なんとかなるよ！」で仲間の顔がパッとゆるむ瞬間"], "quirk": "元気いっぱいすぎて、宿屋に着く直前に「あ、HP残り1だった！」と気づくタイプ。でもぐっすり寝て、翌朝もう走り出しています。", "landing": "完璧な作戦がなくても大丈夫。あなたの「行ってみよう」があるだけで、物語はもうちゃんと面白くなっています。", "companions": [{"id": "innkeeper", "reason": "帰ってこられる灯りを守ってくれる心強い相手"}, {"id": "priest", "reason": "突っ走りすぎる前に、やさしく止めてくれる相棒"}], "shareLine": "もし異世界に転生したら「勇者」が似合うらしい！ HP1で宿屋にたどり着くタイプ。", "palette": ["#26466D", "#C44732"]}, {"id": "knight", "folio": "02", "group": "frontline", "name": "騎士", "catch": "約束した場所と人を、最後までかっこよく守りぬく人。", "daily": "異世界では、ピカピカの名声より「この人や町を守りたい」という気持ちが原動力になる暮らしです。朝に装備をみがいて、ちゃんとあいさつして、いざという時は一歩前に出る。そんな筋の通った毎日が、背筋を気持ちよく伸ばしてくれます。", "value": "あなたはたぶん、派手な近道より「信じたことを大事にできる安心感」を望んでいるのかも。まっすぐな誇りが光る生き方です。", "scenes": ["大切な仲間のまえに、サッと盾をかまえて立つ場面", "雨の日でも、門の前でいつもの時間に交代できる安定感", "小さな約束をちゃんと覚えていて、あとで喜ばれる瞬間"], "quirk": "まじめすぎて、ちょっと休む日でも「休む予定表」をきっちり作ってしまいがち。剣より先にティーカップをみがいて、やっとひと息つけます。", "landing": "ずっと構えていなくても大丈夫。盾を下ろしてお茶を飲む時間までふくめて、かっこいい騎士の暮らしです。", "companions": [{"id": "lord", "reason": "守るべき約束をいっしょに背負える頼もしい主君役"}, {"id": "blacksmith", "reason": "大事な装備を本気で整えてくれる一生の相棒"}], "shareLine": "もし異世界に転生したら「騎士」が似合うらしい！ 休日まで予定表づくりがちなタイプ。", "palette": ["#2C3E57", "#B89047"]}, {"id": "mage", "folio": "03", "group": "frontline", "name": "魔法使い", "catch": "世界の「なんで？」をめくるたび、景色がひっくり返る人。", "daily": "異世界のいちばんのぜいたくは、この世界のふしぎをまるごと解き明かせること。古い本や魔法陣をながめながら、「ここをこう変えたらどうなる？」と試す毎日がよく似合います。力押しじゃなく、ひらめき一発で流れを変える爽快な暮らしです。", "value": "きっと、ただ言われた通りに進むより「仕組みがわかった！」というスッキリ感を大切にしたいのかも。知って楽しむ自由さが魅力です。", "scenes": ["だれも解けなかった古い地図のなぞを、しれっと解く夜", "ひとつの呪文を工夫して、暮らしまでラクにしちゃう瞬間", "高い塔の窓から、星と魔法の光をのんびり眺める時間"], "quirk": "研究に夢中になると、気づけば湯気の消えたカップが3つ並びます。呪文はおぼえているのに、ごはんの時間を忘れがちです。", "landing": "ひらめきは追いつめなくてもやってきます。たまには本を閉じて、外の風にふかれるのもいい研究ですよ。", "companions": [{"id": "alchemist", "reason": "おもしろい実験の話で夜まで盛り上がれる好敵手"}, {"id": "magic_engineer", "reason": "理論をすぐ便利な道具に変えてくれる最高の相棒"}], "shareLine": "もし異世界に転生したら「魔法使い」が似合うらしい！ 研究に夢中でごはん忘れがち。", "palette": ["#23395B", "#6A5A9E"]}, {"id": "hunter", "folio": "04", "group": "frontline", "name": "狩人", "catch": "静かに見きわめて、「ここぞ」の一発を決めるスナイパー。", "daily": "にぎやかな大通りより、風の音まで聞こえる森のふちがしっくりくる暮らしです。あわてて動かず、気配や足あとをじっくり見てから動く。ムダのないかっこよさと、自分のペースを守れる自由さの両方がそろった毎日が似合います。", "value": "にぎやかな競争からすこし距離を置いて、「自分の目で納得してから選びたい」気持ちがあるのかも。静かな集中力が光る生き方です。", "scenes": ["木の上で風を読みながら、いちばんいい瞬間を待つ時間", "みんなが見落とした小さな手がかりを、サラッと拾う場面", "夕方、自分の分の焚き火だけでゆっくり休む静けさ"], "quirk": "集中モードに入ると、話しかけられても「ん？」が2秒おくれます。あとで気づいて、そっと木の実をおすそ分けしてフォローします。", "landing": "ずっとだれかと同じ速さで歩かなくていいんです。自分のタイミングで引く一発がいちばん美しく決まりますよ。", "companions": [{"id": "ranger", "reason": "森や山の歩き方がしっくり合う、無言でも楽な相手"}, {"id": "beast_vet", "reason": "森の生きものへの眼差しが通じ合うやさしい相棒"}], "shareLine": "もし異世界に転生したら「狩人」が似合うらしい！ 集中すると返事が2秒おくれがち。", "palette": ["#2E4D41", "#A65A38"]}, {"id": "martial_artist", "folio": "05", "group": "frontline", "name": "格闘家", "catch": "道具よりも自分のカラダと勢いで、今日も壁をこえる人。", "daily": "むずかしい理屈はいらない、まず動いてみたほうが楽しい！ そんな気持ちいい毎日がよく似合います。転生したら、風を感じて走って、昨日できなかった技が今日できたら大よろこび。すっきり汗をかいて、よく食べて笑う、からっとした暮らしです。", "value": "ごまかしのない手ごたえや、「昨日の自分よりちょっと進めた」という実感を味わいたいのかも。シンプルな強さが魅力です。", "scenes": ["朝の光をあびながら、広場で気持ちよく体をほぐす時間", "むずかしい話を「まず試そうぜ！」で一気に前へ進める瞬間", "戦いのあと、敵だった相手と笑ってごはんを食べる展開"], "quirk": "道に迷っても「これもトレーニング！」と全力ダッシュしがち。着いた先で「ここどこだ？」とさわやかに首をかしげます。", "landing": "まっすぐぶつかるエネルギーは、異世界いち気持ちいい才能。たまにブレーキだけポケットに入れておけば無敵です。", "companions": [{"id": "cook", "reason": "思いっきり動いた後に最高のごはんを出してくれる味方"}, {"id": "dancer", "reason": "リズムとカラダの軽快さがばっちり合う明るい相棒"}], "shareLine": "もし異世界に転生したら「格闘家」が似合うらしい！ 迷子すらトレーニングにしかねない。", "palette": ["#9C3A2B", "#D18D3C"]}, {"id": "priest", "folio": "06", "group": "support", "name": "僧侶", "catch": "しんどい気持ちにそっと毛布をかける、あたたかい祈りの人。", "daily": "派手に敵を倒すより、傷ついた心を「もう大丈夫だよ」と包む暮らしがよく似合います。静かな礼拝堂に光がさして、訪れる人が少し軽くなった顔で帰っていく。そんな穏やかな手ごたえに満ちた、あたたかい異世界ライフです。", "value": "勝ち負けを競うより、「そばにいると安心できる空気」や、痛みに気づけるやさしさを大切にしたい気持ちが出ているのかもしれません。", "scenes": ["言葉にならないため息を、急かさず静かに聞いてあげる時間", "旅でクタクタな仲間に、あたたかい光とひと休みを届ける場面", "夕暮れ、ろうそくの火がゆれる静かな空間を整えるひととき"], "quirk": "人の心配はすぐ気づくのに、自分のくたびれ具合は「まあ大丈夫でしょ」とスルーしがち。回復魔法を自分にかける順番がいつも最後です。", "landing": "みんなを助けたぶん、あなた自身にも同じだけやさしい光を向けていいんです。今日はまず自分がひと休み。", "companions": [{"id": "hero", "reason": "無茶する背中を笑って止められる、放っておけない相手"}, {"id": "herbalist", "reason": "祈りと知恵の両面で町を支え合えるおだやかな相棒"}], "shareLine": "もし異世界に転生したら「僧侶」が似合うらしい！ 自分への回復魔法がいつも最後。", "palette": ["#3D7A6E", "#D6B76A"]}, {"id": "spirit_user", "folio": "07", "group": "support", "name": "精霊使い", "catch": "風や水や木のささやきと呼吸をあわせる、調和のセンス。", "daily": "異世界に行ったら、言葉だけのやりとりより、空気や季節のゆらぎを感じて暮らす毎日がしっくりきます。風のきげん、水辺のきらめき、小さな精霊たちのいたずら。力ずくで動かさず、自然な流れにスルッと乗って世界を整える暮らしです。", "value": "ぎゅうぎゅうに決められたスケジュールより、心地よいリズムや「言葉にしなくても通じ合う安心感」を大切にしたいのかも。", "scenes": ["朝の窓をあけて、その日の風のうわさを精霊と交わす時間", "ギスギスした場所の空気を、さりげなくふわりとほどく瞬間", "お気に入りの水辺や木かげで、ふしぎな仲間と昼寝する休日"], "quirk": "「今日はなんとなく西の道がいい気がする」とカンで歩き出して、なぜか本当にいいカフェに着きがち。説明を求められると困って笑います。", "landing": "全部に理屈をつけなくても、あなたの「なんとなく」はいい風をちゃんと拾っています。そのやわらかい感性で楽しんで。", "companions": [{"id": "summoner", "reason": "人ならざる相棒との付き合い方を語り合える仲間"}, {"id": "fortune_teller", "reason": "ことばになる前の気配を一緒に面白がれる相手"}], "shareLine": "もし異世界に転生したら「精霊使い」が似合うらしい！ 説明できないカンで当たりを引きがち。", "palette": ["#357376", "#83B0A1"]}, {"id": "bard", "folio": "08", "group": "support", "name": "吟遊詩人", "catch": "できごとを物語とメロディに変えて、世界を少し楽しくする人。", "daily": "異世界を旅しながら、出会ったおもしろい人や失敗談を、歌や物語に変えていく暮らしです。剣や魔法がなくても、あなたのひとことで酒場の空気がパッと色づく。だれかの毎日を少しだけドラマみたいにしてあげる、自由で粋な日々が似合います。", "value": "できごとをただ消費せず、「おもしろい話にして分かち合いたい」という遊び心や表現の喜びを大事にしたいのかもしれません。", "scenes": ["夜の酒場で、その日の大失敗を笑い話の歌に変えちゃう瞬間", "旅先のメモ帳に、小さな名言や変な看板をかきとめる時間", "しんと静まった帰り道に、やさしい鼻歌で空気をあたためる場面"], "quirk": "うっかり大げさに盛って話したら、翌朝には町じゅうのうわさになっていて本人もびっくり。まあ、おもしろいから結果オーライです。", "landing": "どんな地味な1日も、あなたの目を通せばいい物語になります。肩の力をぬいて、今日もいいネタを集めていこう。", "companions": [{"id": "innkeeper", "reason": "新しい歌をいちばんいい席で聞いてくれる常連の場"}, {"id": "pirate", "reason": "歌にしたくなる無茶な事件をどんどん運んでくれる相手"}], "shareLine": "もし異世界に転生したら「吟遊詩人」が似合うらしい！ 失敗談まで歌にして盛り上げがち。", "palette": ["#3E6B62", "#C97D45"]}, {"id": "herbalist", "folio": "09", "group": "support", "name": "薬草師", "catch": "暮らしに根づいた小さな知恵で、みんなの調子を整える人。", "daily": "ド派手な奇跡よりも、よく効くハーブティーと手づくりの軟膏がある安心な暮らし。朝に庭の葉っぱを摘んで、乾燥させて、その日の気候にあわせてブレンドする。ていねいな毎日が、町の人の「今日もなんとか元気」を静かに支えます。", "value": "一気に全部を変える派手さより、「少しずつ確かに良くなる」という手ざわりの安心感を大切にしたい気持ちがあるのかも。", "scenes": ["お日さまのにおいがする小屋で、小さなビンをきれいに並べる時間", "「ちょっと喉がイガイガで」に、ぴったりの一杯をサッと出す場面", "森の道ばたで、みんなが気づかない珍しい草をみつける喜び"], "quirk": "お散歩に行っても、景色より地面の草ばかり見ています。「あ、それ昨日さがしてた葉っぱ！」と急にしゃがみこんで同行者を驚かせがち。", "landing": "地味に見えて、いちばん町を救っている名プレイヤー。あなたのペースで混ぜた一杯が、だれかの救いになります。", "companions": [{"id": "farmer", "reason": "季節や土の話でいくらでも時間が溶ける心地よい仲間"}, {"id": "priest", "reason": "こころと体のケアを自然に分担し合える安心の相棒"}], "shareLine": "もし異世界に転生したら「薬草師」が似合うらしい！ 散歩中ずっと地面の草を見ているタイプ。", "palette": ["#4B7447", "#B89A54"]}, {"id": "dancer", "folio": "10", "group": "support", "name": "踊り子", "catch": "むずかしい言葉なしで、場の温度をパッと上げる太陽みたいな人。", "daily": "会議や説明より、音楽とリズムと笑顔がいちばん早い！ 転生したら、お祭りでも街道でも、あなたのステップひとつでみんなの表情がゆるむ暮らしがよく似合います。華やかにきらめく瞬間を、出し惜しみせず思いっきり楽しむ毎日です。", "value": "頭でずっと考えこむより、「いまこの瞬間をカラダごと楽しみたい」という解放感と明るさを求めているのかもしれません。", "scenes": ["広場の音楽が鳴った瞬間、みんなの手拍子を自然と集める場面", "落ちこんだ仲間のまえで、変な踊りをして笑わせちゃう時間", "お気に入りの色のストールを風になびかせて歩く帰り道"], "quirk": "ちょっと待っているだけでも、気づいたら足が勝手にリズムをとっています。静かな図書館の予定でも、鼻歌がもれそうになるのが弱点。", "landing": "そのエネルギーは、まわりに光をともす素敵な魔法。上手に整えるより、まずあなたが楽しんでいれば100点です。", "companions": [{"id": "martial_artist", "reason": "ノリと体のキレがぴったり合って笑顔になれる相手"}, {"id": "tailor", "reason": "気分の上がる最高の一着を一緒に作ってくれる相棒"}], "shareLine": "もし異世界に転生したら「踊り子」が似合うらしい！ 待ち時間に足が勝手にリズム刻みがち。", "palette": ["#B8503E", "#D9A441"]}, {"id": "blacksmith", "folio": "11", "group": "craft", "name": "鍛冶屋", "catch": "ごまかしのない手仕事で、何年たっても折れない土台を打つ人。", "daily": "異世界では、ウワサや口だけのうまさより「ちゃんと使える本物」を作る暮らしが似合います。火花がとぶ工房で、コンコンとリズムよく鉄を打ち、最後にずっしり納得のいく一振りを仕上げる。静かな誇りが満ちる職人ライフです。", "value": "ふわっとした流行より、「自分が手をかけて作った確かなもの」を手もとに残したい気持ちがあるのかも。ぶれない芯の強さです。", "scenes": ["朝の静かな工房で、火をおこしてお気に入りのハンマーを握る瞬間", "ボロボロになった大切な道具を、前より丈夫に直して渡す場面", "「これ、使いやすいよ！」のひとことに、照れながらニヤッと笑う夜"], "quirk": "「もうちょっとだけ整えてから」とこだわり始めたら、気づけば外が明るい。仕上がったあとの冷たい水が、この世でいちばんうまいです。", "landing": "あなたのていねいな一撃は、だれかの旅を何年も支えます。ときどきは火を落として、自分の手も休ませてね。", "companions": [{"id": "knight", "reason": "道具を本当に大切に扱ってくれる、打ちがいのある相手"}, {"id": "fisher", "reason": "口数は少なくても、こだわり同士で通じ合える仲間"}], "shareLine": "もし異世界に転生したら「鍛冶屋」が似合うらしい！ こだわりの仕上げで朝になりがち。", "palette": ["#8C3B2B", "#4B4E54"]}, {"id": "alchemist", "folio": "12", "group": "craft", "name": "錬金術師", "catch": "「これとこれ混ぜたらどうなる？」で新しい宝を生み出す人。", "daily": "決まったレシピ通りだけじゃ、なんだか物足りない！ 転生したら、色とりどりのフラスコが並ぶ部屋で、思いつきを試して回る毎日がよく似合います。たまにヘンな色の煙も出るけれど、その先に誰も見たことがない名品がうまれるワクワクの暮らしです。", "value": "ひとつの正解をなぞるより、「自分の手で試して、まだない面白さを作りたい」という好奇心を広げたいのかもしれません。", "scenes": ["ありふれた石や木の実から、びっくりする便利アイテムを生む瞬間", "失敗作が思いがけず「最高の入浴剤」になって大爆笑する日", "実験メモがいっぱいの机で、次のアイデアがひらめく夜ふかし"], "quirk": "「たぶん大丈夫！」で混ぜて、部屋が3分間だけミントの香りのモクモクに包まれがち。でもおかげで風通しのいい掃除が得意です。", "landing": "ちょっとの失敗は、ぜんぶ次の大発見の材料。あなたが面白がって混ぜる限り、毎日が宝さがしになります。", "companions": [{"id": "mage", "reason": "不思議なしくみの話が止まらなくなる最高の話し相手"}, {"id": "necromancer", "reason": "ふつうなら見過ごす素材の価値に気づき合える相棒"}], "shareLine": "もし異世界に転生したら「錬金術師」が似合うらしい！ たぶん大丈夫で部屋を煙だらけにしがち。", "palette": ["#9C5B2E", "#4A7C6F"]}, {"id": "cook", "folio": "13", "group": "craft", "name": "料理人", "catch": "「うまっ！」の笑顔ひとくちで、心もおなかも満タンにする人。", "daily": "異世界の冒険も、おなかがへっては始まらない！ 転生したら、その土地のふしぎな食材をワクワクしながらさばいて、いい香りで町じゅうの足を止める暮らしが似合います。目の前の人が幸せそうに食べる顔が、いちばんのごほうびです。", "value": "遠い理想を語るより、「今ここで、あったかいものを分け合える幸せ」を大切にしたいのかも。身近なよろこびの名人です。", "scenes": ["旅の焚き火で、ありあわせの食材から絶品スープを作っちゃう場面", "市場でその日いちばん元気な野菜をえらんでウキウキする朝", "おかわりを求められて、心の中でガッツポーズする夕食どき"], "quirk": "「ちょっと味見」をくり返して、みんなの分を出したころには自分が少しおなかいっぱい。でも「おいしい！」の一言でまた元気が出ます。", "landing": "おいしいごはんを作る人は、どこへ行っても愛される最強の存在。たまには人の作った一皿で、ゆっくり甘えてね。", "companions": [{"id": "martial_artist", "reason": "作った分だけ気持ちよく平らげてくれる最高の常連"}, {"id": "innkeeper", "reason": "あたたかい食卓と場所をいっしょに守れる黄金コンビ"}], "shareLine": "もし異世界に転生したら「料理人」が似合うらしい！ 味見だけでおなかいっぱいになりがち。", "palette": ["#B85B32", "#D9A84E"]}, {"id": "tailor", "folio": "14", "group": "craft", "name": "仕立て屋", "catch": "その人らしさにぴったりの一着で、ちょっと自信を届ける人。", "daily": "異世界では、鎧だってマントだって「着ていて気分が上がる」って大事です。きれいな布やリボン、ボタンを眺めながら、相手の雰囲気に合う形をあれこれ考える毎日がよく似合います。鏡を見た瞬間の「いいじゃん！」を作る、センス豊かな暮らしです。", "value": "量産された同じ形より、「その人にちゃんと似合う小さなこだわり」を大事にしたいのかも。美しさとやさしさが両立しています。", "scenes": ["色とりどりの布とボタンを広げて、組み合わせにニヤニヤする時間", "自信なさげな人が、新しいコートを着て背筋をのばす瞬間", "ちょっとしたほつれを、かえって可愛いワンポイントに直す技"], "quirk": "人の服を見ると、つい「あ、そこの袖をあと1センチ…」と脳内でお直しを始めてしまいます。自分のボタンはたまに色ちがいです。", "landing": "見た目や気分をちょっと整えるだけで、一日はぐっと明るくなるもの。あなたの審美眼は、町のおしゃれ魔法です。", "companions": [{"id": "dancer", "reason": "華やかなアイデアを思いっきり形にしてくれる相手"}, {"id": "merchant", "reason": "珍しい布や美しい糸をすぐ見つけてきてくれる相棒"}], "shareLine": "もし異世界に転生したら「仕立て屋」が似合うらしい！ 人の服を脳内で1センチお直ししがち。", "palette": ["#9B4F66", "#C8A46B"]}, {"id": "magic_engineer", "folio": "15", "group": "craft", "name": "魔導具技師", "catch": "「めんどくさいな」を見つけた瞬間、目がキラッと光る発明家。", "daily": "異世界にだって「ここ不便じゃない？」はいっぱいあります。自動で湯がわくポットや、道に迷わないランタンを設計して、町のみんなを「うわ、ラク！」と驚かせる暮らしがよく似合います。工夫ひとつで日常をアップデートする痛快な毎日です。", "value": "根性やがまんで乗り切るより、「仕組みをうまく作って、みんながラクできるようにしたい」という賢い優しさが光っています。", "scenes": ["「ちょっと待って、これ自動化できるよ」と図面をひらく瞬間", "小さなパーツがカチッと噛み合って、思い通りに動いた時の快感", "自分の作った道具が、町のあちこちで当たり前になっていく光景"], "quirk": "家事をラクにする道具を作るのに、気づけば丸3日ぶっ通しで集中しています。効率化のための徹夜だけは、永遠のなぞです。", "landing": "不便を笑い飛ばして変えていけるのは、未来をつくる天才の資質。完成したら、まず自分がその道具でサボってね。", "companions": [{"id": "mage", "reason": "魔力のルールを共有して新発明を生み出せる相棒"}, {"id": "guild_receptionist", "reason": "現場の「ここ困る！」を的確に教えてくれるパートナー"}], "shareLine": "もし異世界に転生したら「魔導具技師」が似合うらしい！ ラクするための発明で徹夜しがち。", "palette": ["#445C73", "#C28A3C"]}, {"id": "merchant", "folio": "16", "group": "society", "name": "商人", "catch": "「ほしい人」と「余ってるもの」をつないで、笑顔の輪を回す人。", "daily": "異世界の市場を歩きながら、「あ、隣の町ではこれが喜ばれるぞ」と閃く毎日。お金を動かすだけじゃなく、おたがいが得をして気持ちよく手を振れるやり取りを作る暮らしです。フットワーク軽く、どこへ行っても友達が増えるにぎやかな日々が似合います。", "value": "ひとりじめするより、「いいものを必要な場所へめぐらせる」軽やかなやり取りを面白がれるセンスがあるのかもしれません。", "scenes": ["屋台の活気を楽しみながら、とっておきの品を見つけ出す朝", "「いい買い物した！」と「助かった！」が同時に起こる交渉の瞬間", "旅の荷馬車で、次の町の流行をワクワク想像する夕暮れ"], "quirk": "お得なものを見つけると目が光って、「念のため」とつい自分用まで買いすぎます。帳簿を付けながら「あれ、これおやつ代か…」と笑う夜。", "landing": "価値を見つけて橋をかける才能は、世界を豊かにする大切な魔法。今日もいい出会いと、気持ちいい取引を。", "companions": [{"id": "info_broker", "reason": "次の町の空気や流行をいち早く教えてくれる頼れる相手"}, {"id": "tailor", "reason": "思わずすすめたくなる素敵な品を仕上げてくれる相棒"}], "shareLine": "もし異世界に転生したら「商人」が似合うらしい！ お得に弱くて自分用まで買いすぎがち。", "palette": ["#8C6A22", "#3A5A70"]}, {"id": "guild_receptionist", "folio": "17", "group": "society", "name": "ギルド受付", "catch": "町じゅうの「困った」と「得意」をサクッとつなぐ、頼れる案内人。", "daily": "戦う主役もいいけれど、冒険の出発点であるカウンターがいちばん熱い！ 依頼票をきれいに整理して、その人に合う仕事をニコッと差し出す暮らしが似合います。あなたがいるから町がスムーズにまわり、みんなが迷わず旅立てる、かっこいい司令塔です。", "value": "バタバタした状況でも「気持ちよく回る順番」を整えて、みんなが安心して動ける場を作りたいのかも。頼もしい段取りの達人です。", "scenes": ["ごちゃついた掲示板を、見てすぐわかる美しい配置に整える朝", "「あなたならこれ！」とぴったりの依頼をマッチングさせる瞬間", "帰ってきた冒険者から、いちばん早くみやげ話を聞ける特等席"], "quirk": "人が困っていると、つい「こうすれば早いですよ！」と資料や地図が3枚ふえます。休日の自分の買い出しまでルート最適化しがち。", "landing": "舞台裏でみんなをつなぐ人は、いちばん替えがきかない存在。今日は窓口を閉めて、自分もゆっくり寄り道してね。", "companions": [{"id": "magic_engineer", "reason": "町のしくみをもっと快適にしてくれる気の合う相手"}, {"id": "lord", "reason": "町全体のバランスを見ながら相談し合える頼もしい相棒"}], "shareLine": "もし異世界に転生したら「ギルド受付」が似合うらしい！ 休日の買い出しまで最適化しがち。", "palette": ["#2E4760", "#B88A38"]}, {"id": "innkeeper", "folio": "18", "group": "society", "name": "宿屋の主人", "catch": "いるだけで「ただいま」って言いたくなる、あたたかい灯り。", "daily": "にぎやかな冒険のあとに、ふかふかの布団とあったかい灯りで迎える暮らし。勝ち負けや成果はいったん玄関に置いて、だれもが肩の力をぬける場所を守る毎日がよく似合います。派手じゃなくても、異世界でいちばん愛される「帰る場所」の主役です。", "value": "ずっとがんばり続ける世界より、「ほっと呼吸できる居場所」があることそのものを、何より大切にしたいのかもしれません。", "scenes": ["夕暮れにランプを灯して、「おかえりなさい」と戸をあける時間", "ふしぎな旅人たちが、同じテーブルでなんとなく仲良くなる夜", "お日さまに干したシーツのにおいに、自分まで満足する昼下がり"], "quirk": "みんなの相談を聞いていたら、気づけばお茶のおかわりが3杯目。自分の用事だけ、メモのすみっこでずっとニコニコ待っています。", "landing": "あなたの灯りがあるから、みんな明日も外へ出ていけます。たまには自分にも、いちばんふかふかの枕をあげてね。", "companions": [{"id": "cook", "reason": "香りとぬくもりで宿を最高の場所にしてくれる相棒"}, {"id": "bard", "reason": "静かな夜に楽しい物語を運んでくれる大切な常連"}], "shareLine": "もし異世界に転生したら「宿屋の主人」が似合うらしい！ 相談に乗って自分の用事が残りがち。", "palette": ["#8C5B32", "#476054"]}, {"id": "info_broker", "folio": "19", "group": "society", "name": "情報屋", "catch": "点と点のうわさをサラッとつなぎ、「本当に効く話」を握る人。", "daily": "表のニュースだけじゃ、異世界はおもしろくない！ カフェの片すみで街の空気を読みながら、みんなが見落とした小さなヒントを集める暮らしが似合います。悪ぶることも飾ることもなく、必要な時にスッと核心をわたす、スマートで粋な立ち位置です。", "value": "表面のきれいごとだけでなく、「本当のところはどうなってる？」を面白がって見抜きたい知的な好奇心があるのかも。", "scenes": ["路地裏のカフェで、コーヒーを飲みながら耳寄りな話を拾う午後", "バラバラだった3つのうわさが、頭の中でカチッとつながる瞬間", "困っている人に、たったひと言のヒントだけ残して去るかっこよさ"], "quirk": "大事な秘密をぜんぶ覚えていられるのに、自分のカギを置いた場所だけ忘れがち。でも「まあ、すぐ見つかるさ」と平然としています。", "landing": "裏側が見える目は、おもしろい物語の案内人。気どらず軽やかに、異世界の知恵袋として楽しんでいこう。", "companions": [{"id": "thief", "reason": "話が早くて息もぴったりな、頼りになる相棒"}, {"id": "demon_king", "reason": "建前ぬきで本音のスケール話ができるおもしろい相手"}], "shareLine": "もし異世界に転生したら「情報屋」が似合うらしい！ 秘密は覚えるのにカギの場所は忘れがち。", "palette": ["#2E3440", "#A68244"]}, {"id": "lord", "folio": "20", "group": "society", "name": "領主", "catch": "大きな地図をひろげて、みんなが暮らせる町を育てていく人。", "daily": "自分の好き嫌いだけで動くより、「この町ぜんぶが10年先も笑顔でいられるには？」と考えるのが案外おもしろい暮らし。橋をかけて、祭りをひらいて、少し変な名物まで作る。スケールの大きな街づくりを、自分のセンスで楽しめる贅沢な日々です。", "value": "目先のひとつより、「みんなで長く楽しめる土台やルール」を育てていく手ごたえにワクワクする気持ちがあるのかも。", "scenes": ["バルコニーから、明かりがともり始めた自分の町を見わたす夕方", "みんながケンカしそうな問題を、まるっと得する案に変える場面", "お祭りの日、屋台をこっそり食べ歩きしながら「よしよし」と笑う夜"], "quirk": "気くばりの範囲が広すぎて、お城の庭の植木鉢の配置まで気になってしまいます。執事に「それはまかせてください！」と笑われがち。", "landing": "大きな夢をえがけるのは素晴らしい才能。全部自分で抱えず、上手にまかせながら素敵な町を育ててね。", "companions": [{"id": "knight", "reason": "大事な理念と町をまっすぐ守りぬいてくれる右腕"}, {"id": "guild_receptionist", "reason": "現場の声をすぐ形につなげてくれる頼れる相談役"}], "shareLine": "もし異世界に転生したら「領主」が似合うらしい！ 町どころか庭の植木鉢まで気にしがち。", "palette": ["#223A52", "#C49A45"]}, {"id": "ranger", "folio": "21", "group": "nature", "name": "レンジャー", "catch": "まだ地図にない抜け道を見つけて、軽やかに切りひらく人。", "daily": "舗装された大通りをずっと歩くだけなんて、ちょっと退屈！ 異世界では、自分の足と勘で新しいルートを見つけ、雨が降ったら岩かげで一休みする自由な暮らしが似合います。どんな地形でも楽しめちゃう、しなやかな開拓ライフです。", "value": "決められたレールの上より、「自分の目で確かめながら進める余白」と身軽さを大切にしたいのかも。", "scenes": ["地図がとぎれた先に、まだ誰も知らない絶景を見つける朝", "急な天気の変化にも、すぐ安全なルートを思いつく頼もしさ", "小さなロープとナイフだけで、快適な野営スポットを作る時間"], "quirk": "「近道があるよ！」と案内して、景色は最高だけどちょっとだけ坂がきつい道に連れていきがち。着いた先の空気のうまさで許されます。", "landing": "道がなければ、歩いたところが道になる。その軽やかなフットワークが、異世界をもっと広くしてくれますよ。", "companions": [{"id": "hunter", "reason": "自然の気配の読み方がしっくり合う、信頼できる相棒"}, {"id": "pirate", "reason": "未知の世界へ飛び出すワクワクを分かち合える仲間"}], "shareLine": "もし異世界に転生したら「レンジャー」が似合うらしい！ 景色最高なちょいキツ近道を選びがち。", "palette": ["#3C5E3A", "#8A6D3B"]}, {"id": "beast_vet", "folio": "22", "group": "nature", "name": "魔獣獣医", "catch": "こわがられがちな相手の小さなサインに気づいて、味方に変える人。", "daily": "巨大なドラゴンだって、小さなスライムだって、おなかが痛けりゃ機嫌はわるいもの。異世界では、みんなが見た目で逃げがちな生きものにもフラットに近づき、すっかり懐かれちゃう暮らしが似合います。おだやかでちょっと不思議な人気者です。", "value": "うわさや見た目で決めつけず、「まだ言葉にならない気持ちやサイン」をすくい上げたいやさしさがあるのかもしれません。", "scenes": ["みんながビビる大魔獣のとげを、ひょいと抜いてなつかせる場面", "小さな魔獣たちが、なぜかあなたの足もとに集まって昼寝する午後", "「こいつ、ただ眠かっただけですよ」と笑顔で解決する瞬間"], "quirk": "道端でしっぽを振られると、急ぎの用事でもついしゃがみ込んでしまいます。ポケットにはいつでも秘密のおやつが入っています。", "landing": "偏見なく向き合えるあなたは、異世界でいちばん頼もしい通訳者。きっと見たこともない最高の仲間が集まります。", "companions": [{"id": "hunter", "reason": "野生の生きものへの敬意が自然と通じ合う相棒"}, {"id": "summoner", "reason": "不思議な生きものとの暮らしを楽しめる気の合う仲間"}], "shareLine": "もし異世界に転生したら「魔獣獣医」が似合うらしい！ ポケットにいつも秘密のおやつ入り。", "palette": ["#4A6B4A", "#C47D44"]}, {"id": "farmer", "folio": "23", "group": "nature", "name": "農夫", "catch": "あせらず季節を味方につけて、たしかな実りを育てていく人。", "daily": "転生したら、毎日だれかと競うより、お日さまと土のリズムで暮らすのがいちばん気持ちいい。朝に種をまいて、育つ変化をのんびり見守り、収穫の日にはみんなで大喜びする。手ごたえと安心がじっくり積み上がる、贅沢な暮らしです。", "value": "すぐ出る結果ばかり追いかけるより、「コツコツ育てたものがちゃんと返ってくる安心感」を大切にしたいのかもしれません。", "scenes": ["夜明け前のひんやりした畑で、芽が出たのを見つけるうれしい朝", "収穫したての作物で、ご近所さんと笑いながら分け合う昼下がり", "縁側にすわって、夕立が土をうるおす音を聞くしあわせな時間"], "quirk": "「今年はこれくらいでいいか」と思いつつ、楽しくなって気づけば畑がひと回り広くなっています。おすそ分けの量もいつも大盛り。", "landing": "育てる時間は、ちゃんと自分の心まで育ててくれるもの。焦らずあなたの季節で、いい実りを迎えてくださいね。", "companions": [{"id": "herbalist", "reason": "土や天気、植物の話を心地よく分かち合える仲間"}, {"id": "fisher", "reason": "自然と付き合うおおらかなリズムが合う安心の相手"}], "shareLine": "もし異世界に転生したら「農夫」が似合うらしい！ 気づいたら畑がひと回り広くなりがち。", "palette": ["#546E36", "#C29243"]}, {"id": "fisher", "folio": "24", "group": "nature", "name": "漁師", "catch": "波まかせの日も笑って待って、ここぞで大物を引き当てる人。", "daily": "毎日ぴっちり計画通りにいかなくても、それが海のおもしろいところ。いい天気の日は風を楽しみ、しぶきの日は気合を入れて竿を握る。粘り強さとおおらかさの両方を抱えて、どーんと大きな成果を釣り上げる爽快な暮らしです。", "value": "すべてをコントロールしようと力むより、「流れや運もふくめて、その日の波を楽しむ」余裕を望んでいるのかもしれません。", "scenes": ["朝もやの海の上で、静かにウキが沈む瞬間を待つ贅沢な時間", "思いがけない大物がかかって、港のみんなを驚かせる夕暮れ", "釣れない日も「ま、いい風だったな」と笑って帰るカッコよさ"], "quirk": "いざという時の集中力はすごいのに、何もしない待ち時間はうっかり船の上でウトウト。そのころ限っていい波が来たりします。", "landing": "待つ時間を楽しめる人は、人生の大物に出会う名人。力まずいい風を待ちながら、自分らしい一匹を狙っていこう。", "companions": [{"id": "farmer", "reason": "天気や自然相手の会話でほっと笑い合える相棒"}, {"id": "blacksmith", "reason": "道具を大切にする頑固さと優しさが通じ合う相手"}], "shareLine": "もし異世界に転生したら「漁師」が似合うらしい！ 待ち時間にウトウトした頃に限って波が来る。", "palette": ["#2E5E73", "#B88446"]}, {"id": "pirate", "folio": "25", "group": "nature", "name": "海賊", "catch": "退屈なルールを脱ぎすてて、気の合う仲間と水平線へ飛び出す人。", "daily": "決められた陸のレールを歩くくらいなら、帆をあげて笑って出かけたい！ 異世界では、ちょっぴり無茶で自由な空気をまとって、誰も見たことがないお宝や景色を追う毎日が似合います。悪名まで武勇伝に変えちゃう、痛快でロマンあふれる暮らしです。", "value": "かしこまった常識にしばられるより、「自分で舵をにぎれる自由さ」とワクワクする冒険を思いっきり味わいたいのかも。", "scenes": ["朝焼けの海へ、仲間の掛け声と笑い声の中で帆をはる瞬間", "古い宝の地図を広げて、「こっちの方が面白そう！」で舵を切る場面", "甲板の上で、星を見ながらでっかい夢を語り明かす夜"], "quirk": "宝の地図はばっちり持っているのに、「あ、あっちの島うまいもんありそう！」とすぐ寄り道。でもそのおかげで伝説が増えます。", "landing": "自分の船で自由に走る姿は、異世界いちかっこいいロマン。たまには地図どおりじゃなく、笑う方へ舵を切ってOK。", "companions": [{"id": "bard", "reason": "とびきりの冒険話を最高の歌にしてくれる陽気な相棒"}, {"id": "ranger", "reason": "見たことのない景色を一緒に面白がれる頼れる仲間"}], "shareLine": "もし異世界に転生したら「海賊」が似合うらしい！ 宝さがしの途中でうまい島に寄り道しがち。", "palette": ["#1E4059", "#B8472F"]}, {"id": "thief", "folio": "26", "group": "shadow", "name": "盗賊", "catch": "正面からぶつからず、すき間とひらめきで鮮やかにさらう人。", "daily": "ガチガチの正面突破だけが正解じゃない！ 異世界では、屋根の上を軽く駆けて、だれも気づかない近道から「おもしろい獲物」をつかみとる身軽な暮らしがよく似合います。ルールをちょっとだけ笑い飛ばす、スリルと機転にあふれた粋な毎日です。", "value": "不自由なしがらみに縛られず、「自分の機転と身軽さでスマートに切りぬけたい」というクールな遊び心があるのかも。", "scenes": ["カギのかかった扉の横で、サラッと別の抜け道を見つけ出す瞬間", "ギリギリの場面でも、ウィンクひとつで軽やかにかわす身のこなし", "夜風を浴びながら、屋根の上でこっそり町を見下ろす自由な時間"], "quirk": "むずかしい罠は鮮やかにかわせるのに、通りがかりの焼き立てパンの香りには一発でつかまります。ポケットからクロワッサンが出てくるタイプ。", "landing": "近道や裏ワザを知っているのは、かしこくてしなやかな強さ。異世界の夜を、自分だけのテンポで軽やかに楽しんで。", "companions": [{"id": "info_broker", "reason": "話が早くてカッコいい仕事が成立する最高の相棒"}, {"id": "demon_king", "reason": "ルールを疑う面白さが通じ合う、痛快な組み合わせ"}], "shareLine": "もし異世界に転生したら「盗賊」が似合うらしい！ 罠はかわせるのにパンの香りに負けるタイプ。", "palette": ["#3D2F4F", "#B58E49"]}, {"id": "summoner", "folio": "27", "group": "shadow", "name": "召喚士", "catch": "ひとりじめせず、ふしぎな仲間を呼び出して世界を広げる人。", "daily": "全部を自分だけでこなそうとしなくていい！ 異世界では、火の使い手や巨大な相棒など、個性バラバラな存在と契約して、力をかけあわせる華やかな暮らしが似合います。ちょっと変わっていても面白い相手と組むほど、毎日がスケールアップします。", "value": "自分ひとりで完結するより、「違う得意を持ち寄って、想定以上のものを見たい」という掛け算の楽しさが好きのかも。", "scenes": ["魔法陣が光った瞬間、頼もしい相棒がドーンと現れる最高の見せ場", "ひとクセある仲間同士を、うまいこと組み合わせて大成功する場面", "にぎやかな召喚獣たちに囲まれて、お茶会みたいになる午後"], "quirk": "つい「あ、この子も呼んだら楽しそう！」で契約がふえすぎて、お部屋がいつも少しぎゅうぎゅう。点呼だけで朝の運動になります。", "landing": "頼ることも、呼ぶことも、立派な才能。ちがう個性を掛け合わせるあなたの周りには、きっと素敵な奇跡が集まります。", "companions": [{"id": "spirit_user", "reason": "人ならざる仲間への感覚がぴったり合う心強い相手"}, {"id": "beast_vet", "reason": "個性ゆたかな相棒たちの頼れるかかりつけ役"}], "shareLine": "もし異世界に転生したら「召喚士」が似合うらしい！ 呼んだ相棒が増えすぎて部屋がぎゅうぎゅう。", "palette": ["#4C3566", "#3E8C84"]}, {"id": "fortune_teller", "folio": "28", "group": "shadow", "name": "占い師", "catch": "かすかなサインを拾い上げて、迷う夜に小さな星をともす人。", "daily": "はっきり見えない未来だからこそ、おもしろい。異世界では、星やカードのひらめきを手がかりに、自分の流れや人の迷いをふっと軽くする暮らしが似合います。暗い部屋にろうそくがひとつ、少し不思議で心地よい距離感の毎日です。", "value": "白か黒か急いで決めつけず、「まだ見えない可能性やヒントを味わう余白」を大切にしたい気持ちがあるのかもしれません。", "scenes": ["カードを一枚めくって、「なるほど、こっちの風ね」とほほえむ夜", "ぐるぐる迷っている人に、思いがけない別の角度をそっと渡す場面", "雨の音と香りのなかで、ひとり静かに星の配置をたしかめる時間"], "quirk": "人の運気や流れはバッチリ読めるのに、自分がお出かけする日の傘だけ忘れがち。「あ、雨の星出てたのに！」と笑いながら歩きます。", "landing": "未来を決めるのはいつでも自分自身。あなたの言葉は、だれかが楽しくえらび直すための、やさしい灯りになります。", "companions": [{"id": "spirit_user", "reason": "目に見えない流れの楽しさを共有できるおだやかな相手"}, {"id": "necromancer", "reason": "静かな夜に深い話ができる、落ち着いた不思議な相棒"}], "shareLine": "もし異世界に転生したら「占い師」が似合うらしい！ 人の運気は読めるのに傘だけ忘れがち。", "palette": ["#3F2C54", "#C8A652"]}, {"id": "necromancer", "folio": "29", "group": "shadow", "name": "ネクロマンサー", "catch": "終わったものや影の美学に、もういちど生命と意味を宿す人。", "daily": "明るいお日さまの下だけが、異世界の魅力じゃない！ 静かな夜の図書館や古い遺跡で、みんなが忘れた過去や影の力をていねいに扱い、新しい役割を与えてよみがえらせる暮らしが似合います。ミステリアスでちょっぴり皮肉屋、だけど実は義理がたい毎日です。", "value": "みんなが避けるものや終わった話の中にも、「まだ捨てきれない価値や美しさ」を見つけ出したい深い眼差しがあるのかも。", "scenes": ["古びた遺跡の眠りをほどき、思いがけない味方を目覚めさせる夜", "影のある雰囲気で登場して、実は几帳面でみんなを驚かせるギャップ", "静かな部屋で、古い手紙や遺物の物語をじっくりひもとく時間"], "quirk": "せっかくカッコよく登場したのに、呼び出したガイコツが妙にフレンドリーで手を振りがち。雰囲気作りを毎回ちょっとがんばり直します。", "landing": "影を怖がらずに扱えるセンスは、とってもクールな個性。古いものも新しいものも、あなたの手ならまた輝きだします。", "companions": [{"id": "alchemist", "reason": "常識外の素材やテーマでワクワクし合える好相棒"}, {"id": "fortune_teller", "reason": "静かな美意識と夜の空気感を心地よく共有できる相手"}], "shareLine": "もし異世界に転生したら「ネクロマンサー」が似合うらしい！ 呼び出した骨がフレンドリーがち。", "palette": ["#2E263D", "#6C8E82"]}, {"id": "demon_king", "folio": "30", "group": "shadow", "name": "魔王", "catch": "ルールが合わないなら、自分で城を建てて笑って生きる人。", "daily": "「ふつうはこう」に従って小さくまとまるくらいなら、自分で旗をあげて王座に座るほうがずっと痛快！ 異世界では、圧倒的な存在感と自分だけの美学で、ちょっと危なくて最高の城を築く暮らしがよく似合います。敵に回すと強敵、味方にするとめちゃくちゃ頼もしい大物です。", "value": "だれかに用意された正解に合わせるより、「自分のものさしで世界を面白く作り直す」自由と誇りを味わいたいのかもしれません。", "scenes": ["高い玉座の窓から、自分の美学で整えた城下町を見おろす夜", "「それ、おもしろくないな」の一言で、つまらない常識をひっくり返す場面", "クセ強めな配下たちが、なんだかんだ楽しそうに集まってくる宴"], "quirk": "威厳たっぷりにマントをひるがえした直後、角を柱にちょっとぶつけがち。部下が気づかないふりをしてくれるおかげで威厳は保たれます。", "landing": "悪役っぽくたって、枠をこえる主役のかっこよさは最高の魅力。あなたの城で、思いっきり痛快な異世界を楽しんで。", "companions": [{"id": "info_broker", "reason": "建前なしの本音でスケール大きな話ができる相棒"}, {"id": "thief", "reason": "ルールを笑い飛ばすスマートなセンスが合う相手"}], "shareLine": "もし異世界に転生したら「魔王」が似合うらしい！ マント決めた直後に角をぶつけがち。", "palette": ["#291D30", "#C49B45"]}], "questions": [{"id": "Q1", "chapter": 1, "chapterTitle": "第一章｜異世界へ、最初の朝", "chapterIntro": "目を開けると、知らない空と風のにおい。あなたの物語が、静かにはじまります。", "text": "転生の朝、目覚めたらまず目に入った景色はどれ？", "choices": [{"text": "遠くまで続く道と、旅立ちを待つ大きな門", "main": "hero", "sub": "summoner"}, {"text": "お日さまの光が差し込む、あたたかな木の部屋", "main": "innkeeper", "sub": "cook"}, {"text": "見おろせば町が一望できる、高い塔のバルコニー", "main": "demon_king", "sub": "blacksmith"}, {"text": "波と風がかすかに聞こえる、潮風の港のそば", "main": "pirate", "sub": "martial_artist"}]}, {"id": "Q2", "chapter": 1, "text": "最初の荷物として、つい手に取りたくなるものは？", "choices": [{"text": "送り主の名前だけ消された、古い手紙", "main": "info_broker", "sub": "demon_king"}, {"text": "ずっしり重くて、何年でも使えそうな小さな手道具", "main": "blacksmith", "sub": "knight"}, {"text": "いろんな匂いの葉や実をつめた、小さな布袋", "main": "herbalist", "sub": "cook"}, {"text": "まだ白紙のページがたくさんある、分厚いノート", "main": "mage", "sub": "alchemist"}]}, {"id": "Q3", "chapter": 1, "text": "異世界の最初の1日。どんなペースで動いてみたい？", "choices": [{"text": "まずは体を動かして、この世界の空気を体でおぼえる", "main": "martial_artist", "sub": "dancer"}, {"text": "その日の風や気分にまかせて、気になる方へふらりと歩く", "main": "spirit_user", "sub": "ranger"}, {"text": "人の流れやお店の配置を見て、町の全体図をつかむ", "main": "guild_receptionist", "sub": "hero"}, {"text": "お気に入りの一角を見つけて、じっくり手を動かしてみる", "main": "farmer", "sub": "innkeeper"}]}, {"id": "Q4", "chapter": 1, "text": "町で「最初の相棒」に出会うなら、どんな相手がいい？", "choices": [{"text": "みんなが遠巻きにするけれど、じつは人なつっこい生きもの", "main": "beast_vet", "sub": "priest"}, {"text": "ちょっと危ない橋でも、ニヤリと笑って付き合う相手", "main": "thief", "sub": "hunter"}, {"text": "礼儀正しくて、背筋がすっと伸びる信頼できそうな相手", "main": "knight", "sub": "lord"}, {"text": "ちょっとした仕草や動きで、空気を明るくできる相手", "main": "dancer", "sub": "martial_artist"}]}, {"id": "Q5", "chapter": 1, "text": "転生先の住まいを選ぶなら、譲れないポイントは？", "choices": [{"text": "まだ誰も試していないことを、止められずに突きつめられること", "main": "alchemist", "sub": "herbalist"}, {"text": "しんと静かで、夜おそくまでだれにも邪魔されないこと", "main": "necromancer", "sub": "mage"}, {"text": "にぎやかな広場や市場まで、すぐ歩いて出られること", "main": "merchant", "sub": "cook"}, {"text": "小さな灯りをともすだけで、気持ちがふっとほどけること", "main": "priest", "sub": "beast_vet"}]}, {"id": "Q6", "chapter": 1, "text": "最初の旅費を少しだけ貯めるなら、どの動き方がしっくりくる？", "choices": [{"text": "色の組み合わせや見た目で、気分が上がる一品をつくる", "main": "tailor", "sub": "merchant"}, {"text": "相手の表情や空気を見て、ふしぎなヒントをわたす", "main": "fortune_teller", "sub": "info_broker"}, {"text": "タイミングと運を読みながら、待った末に大きなものを引く", "main": "fisher", "sub": "blacksmith"}, {"text": "町全体の困りごとを見直して、大きな仕組みを動かす", "main": "lord", "sub": "knight"}]}, {"id": "Q7", "chapter": 2, "chapterTitle": "第二章｜にぎやかな町と、酒場のざわめき", "chapterIntro": "町に一歩入ると、活気と少しのざわめき。最初の事件が近づいています。", "text": "町の広場でお祭りが中止になりそう。真っ先に気になるのは？", "choices": [{"text": "集まった人のおなかと気持ちが、ちゃんと温かく満たされるか", "main": "cook", "sub": "martial_artist"}, {"text": "予定や人の割り振りを組み直して、別の日でもうまく回るか", "main": "guild_receptionist", "sub": "knight"}, {"text": "いっそ場所を変えて、もっと自由な遊びにしちゃえるか", "main": "pirate", "sub": "bard"}, {"text": "落ちこんでいる人のそばで、空気がやわらぐひと言を置けるか", "main": "priest", "sub": "hero"}]}, {"id": "Q8", "chapter": 2, "text": "屋台通りを歩いていて、つい足が止まるのはどんなお店？", "choices": [{"text": "「見た目より、質と長持ち」を売りにしている道具屋", "main": "blacksmith", "sub": "fisher"}, {"text": "道端で拾った珍話を、声と笑いで語る人だかり", "main": "bard", "sub": "pirate"}, {"text": "ふしぎな生きものが何匹も手伝っている、ちょっと騒がしい店", "main": "summoner", "sub": "magic_engineer"}, {"text": "めずらしい毛皮や牙を、無口な主人が並べている渋い露店", "main": "hunter", "sub": "necromancer"}]}, {"id": "Q9", "chapter": 2, "text": "夜の酒場で、見知らぬ冒険者どうしがケンカを始めた！ どうする？", "choices": [{"text": "すぐ止めず、二人が何で揉めているか静かに聞き分ける", "main": "info_broker", "sub": "thief"}, {"text": "出入口と逃げ道をパッと確かめて、いつでも動けるようにする", "main": "ranger", "sub": "spirit_user"}, {"text": "あえて明るいひと言や手拍子を飛ばして、重たい空気を吹きとばす", "main": "dancer", "sub": "pirate"}, {"text": "ざわめく声のうしろにある、古い因縁や昔の傷に気がつく", "main": "necromancer", "sub": "blacksmith"}]}, {"id": "Q10", "chapter": 2, "text": "街の門が長い行列でぜんぜん進まない！ あなたならどう動く？", "choices": [{"text": "壁のスキマや裏の通用口をさがして、先に抜けてみる", "main": "thief", "sub": "merchant"}, {"text": "待たせる原因を見て、すぐ流れが早くなる手順を思いつく", "main": "magic_engineer", "sub": "lord"}, {"text": "列の横から様子をじっと見て、今いちばん早い窓口に並ぶ", "main": "hunter", "sub": "fisher"}, {"text": "後ろの旅人と話を合わせて、先に通してもらう交渉をする", "main": "merchant", "sub": "alchemist"}]}, {"id": "Q11", "chapter": 2, "text": "戦いの合間に、1日だけ自由時間ができた。何をして過ごしたい？", "choices": [{"text": "手をかけた場所が少しずつ変わっていくのを、のんびり見守る", "main": "farmer", "sub": "herbalist"}, {"text": "町じゅうを歩いて、10年先にも残る名物をこっそり考える", "main": "lord", "sub": "magic_engineer"}, {"text": "しずかな水辺や森で、言葉のない気配とのんびり過ごす", "main": "spirit_user", "sub": "beast_vet"}, {"text": "気持ちよく体を動かして、帰りにぐっすり眠れるくらい遊ぶ", "main": "martial_artist", "sub": "fisher"}]}, {"id": "Q12", "chapter": 2, "text": "初対面の冒険仲間として誘われた！ あなたがワクワクする役割は？", "choices": [{"text": "思わぬ組み合わせをその場で試して、ピンチをひっくり返す役", "main": "alchemist", "sub": "mage"}, {"text": "先頭を歩いて、「あっちへ行こう！」と方向を決める役", "main": "hero", "sub": "ranger"}, {"text": "ちょっぴり強気に前に出て、場全体の主導権をにぎる役", "main": "demon_king", "sub": "info_broker"}, {"text": "まわりのみんなが警戒する相手と、先に距離を縮める役", "main": "beast_vet", "sub": "summoner"}]}, {"id": "Q13", "chapter": 3, "chapterTitle": "第三章｜森の魔物と、戦いの場面", "chapterIntro": "空が暗くなり、森の向こうから低い鳴き声。いよいよ冒険が動きだします。", "text": "突然の雨で、目的地へ行く橋が通行止め。どう動きたい？", "choices": [{"text": "雨にぬれながらでも、まだ地図にない脇道をさがしてみる", "main": "ranger", "sub": "hero"}, {"text": "近くのあたたかい軒先で、みんなでお茶しながらやり過ごす", "main": "innkeeper", "sub": "herbalist"}, {"text": "「なぜ急にこの雨なんだ？」と空や地形のなぞを推理する", "main": "mage", "sub": "necromancer"}, {"text": "ちょうどいい、雨の日だからこそ試せることを始める", "main": "alchemist", "sub": "demon_king"}]}, {"id": "Q14", "chapter": 3, "text": "森の奥から、見たこともない巨大な影がうなりながら迫ってきた！", "choices": [{"text": "武器をむける前に、本当に怒っているのか怯えているのかを見る", "main": "beast_vet", "sub": "hunter"}, {"text": "影がまとっている古い気配から、その正体を静かに読みとく", "main": "necromancer", "sub": "alchemist"}, {"text": "まわりの人のけがや息切れに備えて、すぐ使える手当てをひらく", "main": "herbalist", "sub": "farmer"}, {"text": "「まずは腹をすかせているんじゃ…？」と匂いの強いものを投げてみる", "main": "cook", "sub": "innkeeper"}]}, {"id": "Q15", "chapter": 3, "text": "手ごわい相手との戦いで、こっちが少し押されている。どう立て直す？", "choices": [{"text": "動きにくい装備や乱れた身なりをサッと整えて、気持ちを上げる", "main": "tailor", "sub": "bard"}, {"text": "「あとでいいネタになるぞ！」と笑い飛ばして、仲間の肩の力をぬく", "main": "bard", "sub": "merchant"}, {"text": "焦って攻めず、相手の息がみだれる瞬間までじっと待つ", "main": "fisher", "sub": "fortune_teller"}, {"text": "自分の後ろに仲間を下げて、「ここは任せて」と正面で受けとめる", "main": "knight", "sub": "priest"}]}, {"id": "Q16", "chapter": 3, "text": "危ない依頼に「素人はやめろ！」と偉い人から止められた。どうする？", "choices": [{"text": "おたがい得する条件を並べて、うまく許可をもらう", "main": "merchant", "sub": "bard"}, {"text": "気づかれないうちに先回りして、さっさと結果だけ見せる", "main": "thief", "sub": "dancer"}, {"text": "口ゲンカはせず、自分の実力が伝わる一手だけ静かに見せる", "main": "hunter", "sub": "ranger"}, {"text": "「おっ、それ面白いですね」と冗談まじりに受け流して笑わせる", "main": "bard", "sub": "hero"}]}, {"id": "Q17", "chapter": 3, "text": "戦いのあと、仲間が「自分のせいかな…」と落ちこんでいる。どう声をかける？", "choices": [{"text": "「大丈夫だよ」と急かさずそばにいて、安心できる静けさを作る", "main": "priest", "sub": "innkeeper"}, {"text": "「別の角度から見るとおもしろいかも」とひと言そえる", "main": "fortune_teller", "sub": "tailor"}, {"text": "あとでちょっとラクになる仕掛けを、こっそり用意して渡す", "main": "magic_engineer", "sub": "mage"}, {"text": "いま起きている状況をサラッと整理して、いちばん効く話を渡す", "main": "info_broker", "sub": "fortune_teller"}]}, {"id": "Q18", "chapter": 3, "text": "いよいよ大ボスが立ちふさがった！ いちばん試したい勝ち方は？", "choices": [{"text": "個性バラバラな頼もしい味方を呼び合わせて、一気にしかける", "main": "summoner", "sub": "beast_vet"}, {"text": "理屈ぬきで飛びこんで、自分の拳ひとつで流れをこじあける", "main": "martial_artist", "sub": "demon_king"}, {"text": "全員の得意と動き順をサッと決めて、ムダなく追いこむ", "main": "guild_receptionist", "sub": "magic_engineer"}, {"text": "あわてず足もとを固めて、ぜったいに崩れない構えから切り返す", "main": "blacksmith", "sub": "farmer"}]}, {"id": "Q19", "chapter": 4, "chapterTitle": "第四章｜決着のあと、あなたの望む暮らし", "chapterIntro": "長い戦いにひと区切り。夜明けの光の中で、本当に望む毎日が浮かびます。", "text": "戦いの褒美として、ひとつだけ「ぜいたく」が許されるなら？", "choices": [{"text": "まだ誰も見たことがない知識がつまった、高い塔の部屋", "main": "mage", "sub": "fortune_teller"}, {"text": "どこへでも好きな時に飛び出せる、自分たちだけの乗り物", "main": "pirate", "sub": "thief"}, {"text": "見たこともない香りや味を試せる、広くてにぎやかな場所", "main": "cook", "sub": "farmer"}, {"text": "いつでも笑い声とあたたかい光が絶えない、お気に入りの宿", "main": "innkeeper", "sub": "priest"}]}, {"id": "Q20", "chapter": 4, "text": "ずっと先、だれかがあなたのことを語るなら、どんな一言がいちばん嬉しい？", "choices": [{"text": "「あの人がいたから、みんな安心して前に進めたよね」", "main": "hero", "sub": "pirate"}, {"text": "「あの人の煎じた一杯、なぜかいつも効くんだよな」", "main": "herbalist", "sub": "beast_vet"}, {"text": "「あの人、ちょっと怖そうに見えたけど最高におもしろかった」", "main": "demon_king", "sub": "lord"}, {"text": "「あの人のおかげで、この町は10年先も笑顔なんだよね」", "main": "lord", "sub": "summoner"}]}, {"id": "Q21", "chapter": 4, "text": "異世界の風景で、ふとした瞬間に「ここが好きだな」と思えそうなのは？", "choices": [{"text": "バラバラな場所から、頼もしい相棒たちが一気に集まる夜明け", "main": "summoner", "sub": "guild_receptionist"}, {"text": "昨日まで小さかったものが、朝もやの中で少しだけ育っている風景", "main": "farmer", "sub": "priest"}, {"text": "市場の活気の中で、気持ちよく「またね！」と言い合う朝", "main": "merchant", "sub": "tailor"}, {"text": "風がそよぐ木かげで、言葉のない季節の気配に身をゆだねる午後", "main": "spirit_user", "sub": "fortune_teller"}]}, {"id": "Q22", "chapter": 4, "text": "誰かの「ちょっとした気分や不便」を変えられるなら、どこから手をつけたい？", "choices": [{"text": "毎日の手間がすっと消えるような、新しいやり方をつくる", "main": "magic_engineer", "sub": "guild_receptionist"}, {"text": "勢いのあるひと言や動きで、重たい空気をパッと明るくする", "main": "dancer", "sub": "tailor"}, {"text": "思いがけない大物や風を待って、どーんと流れを変えること", "main": "fisher", "sub": "cook"}, {"text": "わずかな変化や兆しに気づいて、迷う夜に小さな灯りをともす", "main": "fortune_teller", "sub": "spirit_user"}]}, {"id": "Q23", "chapter": 4, "text": "旅の最後に、ひとつだけ思い出の品をもち帰るなら？", "choices": [{"text": "身につけるだけで気分が上がる、世界にひとつだけの品", "main": "tailor", "sub": "dancer"}, {"text": "まだ行ったことのない場所へ続く、少しボロボロの古地図", "main": "ranger", "sub": "thief"}, {"text": "大切な人と交わした誓いが刻まれた、ピカピカのバッジ", "main": "knight", "sub": "guild_receptionist"}, {"text": "これまで力を貸してくれた仲間たちの、にぎやかなしるし", "main": "summoner", "sub": "spirit_user"}]}, {"id": "Q24", "chapter": 4, "text": "もし次の朝、もう一度この異世界へ飛べるなら、何にいちばん胸が鳴る？", "choices": [{"text": "まだ誰もやったことがない組み合わせを、思い切って試す朝", "main": "alchemist", "sub": "necromancer"}, {"text": "今日あった熱い出来事を、あとでみんなが笑う話に変える", "main": "bard", "sub": "innkeeper"}, {"text": "静かな森の奥で気配をよみ、ここぞの一発を決める朝", "main": "hunter", "sub": "info_broker"}, {"text": "地図にも載っていない見知らぬ道へ、自分の足で飛び込む朝", "main": "ranger", "sub": "hunter"}]}], "computedDenominators": {"typeMax": {"hero": 11.4, "knight": 10.8, "mage": 10.8, "hunter": 13.8, "martial_artist": 10.8, "priest": 11.4, "spirit_user": 10.8, "bard": 13.8, "herbalist": 10.8, "dancer": 10.8, "blacksmith": 10.8, "alchemist": 13.8, "cook": 11.4, "tailor": 10.8, "magic_engineer": 10.8, "merchant": 13.8, "guild_receptionist": 10.8, "innkeeper": 11.4, "info_broker": 10.8, "lord": 10.8, "ranger": 13.8, "beast_vet": 11.4, "farmer": 10.8, "fisher": 10.8, "pirate": 10.8, "thief": 10.8, "summoner": 13.8, "fortune_teller": 11.4, "necromancer": 10.8, "demon_king": 10.8}, "groupMax": {"frontline": 48.0, "support": 48.0, "craft": 48.0, "society": 48.0, "nature": 48.0, "shadow": 48.0}, "mainCounts": {"hero": 3, "innkeeper": 3, "demon_king": 3, "pirate": 3, "info_broker": 3, "blacksmith": 3, "herbalist": 3, "mage": 3, "martial_artist": 3, "spirit_user": 3, "guild_receptionist": 3, "farmer": 3, "beast_vet": 3, "thief": 3, "knight": 3, "dancer": 3, "alchemist": 4, "necromancer": 3, "merchant": 4, "priest": 3, "tailor": 3, "fortune_teller": 3, "fisher": 3, "lord": 3, "cook": 3, "bard": 4, "summoner": 4, "hunter": 4, "ranger": 4, "magic_engineer": 3}, "subCounts": {"summoner": 3, "cook": 4, "blacksmith": 3, "martial_artist": 3, "demon_king": 3, "knight": 3, "alchemist": 3, "dancer": 3, "ranger": 3, "hero": 4, "innkeeper": 4, "priest": 4, "hunter": 3, "lord": 3, "herbalist": 3, "mage": 3, "beast_vet": 4, "merchant": 3, "info_broker": 3, "bard": 3, "fisher": 3, "pirate": 3, "magic_engineer": 3, "necromancer": 3, "thief": 3, "spirit_user": 3, "farmer": 3, "fortune_teller": 4, "tailor": 3, "guild_receptionist": 3}}}</script>
 
 <script>
 (() => {
@@ -760,18 +1090,18 @@
   const FORCE_MOTION_PARAM = /(?:\?|&)motion=on(?:&|$)/.test(location.search);
   let REDUCED = Boolean(OS_REDUCED && !FORCE_MOTION_PARAM);
 
-  const STORE_KEY = 'isekai_job_v4_state';
-  const ZUKAN_KEY = 'isekai_job_v4_zukan';
-  const AVATAR_KEY = 'isekai_job_v4_avatar';
-  const AUDIO_KEY = 'isekai_job_v4_audio';
+  const STORE_KEY = 'isekai_job_v5_state';
+  const ZUKAN_KEY = 'isekai_job_v5_zukan';
+  const AVATAR_KEY = 'isekai_job_v5_avatar';
+  const AUDIO_KEY = 'isekai_job_v5_audio';
 
   const CHAPTER_META = {
-    1: { label: '第一章｜異世界へ、最初の朝', intro: '目を開けると、知らない空と風のにおい。あなたの物語がはじまります。', roman: '挿絵 I' },
-    2: { label: '第二章｜にぎやかな町と、酒場のざわめき', intro: '町に一歩入ると、活気と少しのざわめき。最初の事件が近づいています。', roman: '挿絵 II' },
-    3: { label: '第三章｜森の魔物と、戦いの場面', intro: '空が暗くなり、森の向こうから低い鳴き声。いよいよ冒険が動きだします。', roman: '挿絵 III' },
-    4: { label: '第四章｜決着のあと、あなたの望む暮らし', intro: '長い戦いにひと区切り。夜明けの光の中で、本当に望む毎日が浮かびます。', roman: '挿絵 IV' }
+    1: { label: '第一章｜異世界へ、最初の朝', intro: '目を開けると、知らない空と風のにおい。あなたの物語がはじまります。', roman: '第一章' },
+    2: { label: '第二章｜にぎやかな町と、酒場のざわめき', intro: '町に一歩入ると、活気と少しのざわめき。最初の事件が近づいています。', roman: '第二章' },
+    3: { label: '第三章｜森の魔物と、戦いの場面', intro: '空が暗くなり、森の向こうから低い鳴き声。いよいよ冒険が動きだします。', roman: '第三章' },
+    4: { label: '第四章｜決着のあと、あなたの望む暮らし', intro: '長い戦いにひと区切り。夜明けの光の中で、本当に望む毎日が浮かびます。', roman: '第四章' }
   };
-  const CROP_POS = ['50% 42%', '36% 48%', '64% 46%', '42% 38%', '58% 54%', '50% 34%'];
+  const CROP_POS = ['50% 44%', '30% 48%', '70% 46%', '40% 36%', '60% 56%', '50% 30%'];
 
   // ---------------- Pure judge() ----------------
   function computeDenominators(data) {
@@ -823,7 +1153,7 @@
     avatar: loadAvatar(),
     answers: new Array(DATA.questions.length).fill(null),
     shuffles: [],
-    qIndex: 0, // 0..23
+    qIndex: -1, // -1 = opening prologue spread, 0..23 = questions
     startedAt: 0,
     lastResult: null,
     instanceId: null,
@@ -835,53 +1165,109 @@
     cardUrl: null,
     genderSubmitted: false,
     audio: loadAudio(),
-    heroSeed: 0,
     pageFlip: null,
-    isSpreadMode: null,
-    hasBuiltBook: false
+    isSpreadMode: null
   };
 
   function loadAvatar() { try { const v = localStorage.getItem(AVATAR_KEY); if (DATA.meta.avatars.some(a => a.id === v)) return v; } catch {} return DATA.meta.avatars[0].id; }
   function saveAvatar(id) { state.avatar = id; try { localStorage.setItem(AVATAR_KEY, id); } catch {} }
   function loadAudio() {
     try { const o = JSON.parse(localStorage.getItem(AUDIO_KEY) || 'null'); if (o) return { voiceOn: Boolean(o.voiceOn), sfxOn: Boolean(o.sfxOn), vol: Math.max(0, Math.min(100, Number(o.vol ?? 55))), rate: [0.86, 1.0, 1.18].includes(Number(o.rate)) ? Number(o.rate) : 1.0 }; } catch {}
-    return { voiceOn: false, sfxOn: false, vol: 55, rate: 1.0 }; // DEFAULT SILENT
+    return { voiceOn: false, sfxOn: false, vol: 55, rate: 1.0 };
   }
   function saveAudio() { try { localStorage.setItem(AUDIO_KEY, JSON.stringify(state.audio)); } catch {} }
   function loadZukan() { try { return new Set(JSON.parse(localStorage.getItem(ZUKAN_KEY) || '[]')); } catch { return new Set(); } }
   function markZukan(id) { const s = loadZukan(); s.add(id); try { localStorage.setItem(ZUKAN_KEY, JSON.stringify([...s])); } catch {} return s; }
-  function saveProgress() { try { localStorage.setItem(STORE_KEY, JSON.stringify({ version: DATA.meta.version, answers: state.answers, shuffles: state.shuffles, qIndex: state.qIndex, startedAt: state.startedAt })); } catch {} }
+  function saveProgress() { try { localStorage.setItem(STORE_KEY, JSON.stringify({ version: DATA.meta.version, answers: state.answers, shuffles: state.shuffles, qIndex: Math.max(0, state.qIndex), startedAt: state.startedAt })); } catch {} }
   function loadProgress() {
     try { const o = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); if (!o || o.version !== DATA.meta.version || !Array.isArray(o.answers) || o.answers.length !== DATA.questions.length) return null; return o; } catch { return null; }
   }
   function clearProgress() { try { localStorage.removeItem(STORE_KEY); } catch {} }
 
-  // ---------------- Scene SVG Fallbacks (auto-swap to assets/bg/*.jpg) ----------------
-  const SCENE_SVGS = {
-    top: `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D7E3E7"/><stop offset="100%" stop-color="#F6F0E1"/></linearGradient></defs><rect width="1600" height="900" fill="url(#st)"/><circle cx="380" cy="210" r="115" fill="#F2E2B3" opacity="0.65"/><path d="M0,560 Q320,440 680,510 T1600,480 L1600,900 L0,900 Z" fill="#B6C6B2"/><path d="M0,650 Q420,560 900,630 T1600,590 L1600,900 L0,900 Z" fill="#8FA68B" opacity="0.72"/></svg>`,
-    "1": `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C8DAE3"/><stop offset="100%" stop-color="#EDE5D0"/></linearGradient></defs><rect width="1600" height="900" fill="url(#s1)"/><circle cx="1180" cy="230" r="140" fill="#F7E5B4" opacity="0.78"/><path d="M0,530 Q360,400 760,490 T1600,450 L1600,900 L0,900 Z" fill="#AFC1C6"/><path d="M0,640 Q480,520 960,600 T1600,570 L1600,900 L0,900 Z" fill="#89A383" opacity="0.82"/><g fill="#69757D" opacity="0.68"><rect x="260" y="360" width="76" height="290"/><rect x="520" y="360" width="76" height="290"/><path d="M260,360 Q428,255 596,360 L596,435 Q428,345 260,435 Z"/></g></svg>`,
-    "2": `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#455670"/><stop offset="52%" stop-color="#C8875E"/><stop offset="100%" stop-color="#E7C99C"/></linearGradient></defs><rect width="1600" height="900" fill="url(#s2)"/><g fill="#594037" opacity="0.66"><rect x="120" y="420" width="290" height="480"/><polygon points="90,425 265,300 440,425"/><rect x="1080" y="400" width="380" height="500"/><polygon points="1050,405 1270,275 1490,405"/></g><g fill="#FAD57B" opacity="0.88"><circle cx="600" cy="460" r="16"/><circle cx="800" cy="435" r="18"/><circle cx="990" cy="465" r="16"/></g><path d="M0,740 Q800,700 1600,750 L1600,900 L0,900 Z" fill="#C7B293"/></svg>`,
-    "3": `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#282B40"/><stop offset="60%" stop-color="#3F5957"/><stop offset="100%" stop-color="#253933"/></linearGradient></defs><rect width="1600" height="900" fill="url(#s3)"/><circle cx="800" cy="280" r="150" fill="#E8D7A7" opacity="0.24"/><g fill="#1B2625" opacity="0.68"><rect x="160" y="190" width="84" height="710"/><rect x="1340" y="170" width="86" height="730"/><path d="M160,260 Q790,65 1426,230 L1426,305 Q790,145 160,335 Z"/></g><g fill="#E58B4D" opacity="0.82"><circle cx="340" cy="360" r="9"/><circle cx="1140" cy="320" r="10"/></g></svg>`,
-    "4": `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#CFD3E0"/><stop offset="46%" stop-color="#F2DAC0"/><stop offset="100%" stop-color="#E7E2CE"/></linearGradient></defs><rect width="1600" height="900" fill="url(#s4)"/><circle cx="800" cy="420" r="215" fill="#FBE5B0" opacity="0.78"/><path d="M0,600 Q420,520 820,590 T1600,560 L1600,900 L0,900 Z" fill="#7FA6AC" opacity="0.68"/><path d="M0,710 Q380,620 790,690 T1600,660 L1600,900 L0,900 Z" fill="#9FB293" opacity="0.82"/></svg>`,
-    result: `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><rect width="1600" height="900" fill="#F4EFE4"/><circle cx="800" cy="450" r="520" fill="none" stroke="#B89047" stroke-width="1.5" opacity="0.2" stroke-dasharray="6 10"/><path d="M0,0 L260,0 Q130,130 0,250 Z" fill="#B5C3B6" opacity="0.28"/><path d="M1600,0 L1320,0 Q1460,120 1600,260 Z" fill="#D9C8A9" opacity="0.3"/></svg>`
-  };
-
-  function bindBgImg(box, key, cropPos) {
-    const src = (DATA.meta.chapterBackgrounds && DATA.meta.chapterBackgrounds[key]) || '';
-    box.innerHTML = `${SCENE_SVGS[key] || SCENE_SVGS.top}${src ? `<img class="real-bg" src="${src}" alt="" loading="lazy" ${cropPos ? `style="object-position:${cropPos}"` : ''}>` : ''}`;
-    const img = box.querySelector('img.real-bg');
-    if (img) {
-      if (img.complete && img.naturalWidth > 0) box.classList.add('has-real');
-      else {
-        img.addEventListener('load', () => box.classList.add('has-real'), { once: true });
-        img.addEventListener('error', () => img.remove(), { once: true });
-      }
-    }
+  // ---------------- Scene SVG Fallbacks (16:9 panoramic, ZERO duplicate gradient IDs!) ----------------
+  function makePanoSvg(key) {
+    const map = {
+      cover: `<svg class="pano-svg" style="background:linear-gradient(135deg,#1d2d44 0%,#35526b 55%,#5e7076 100%);" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><circle cx="1140" cy="240" r="130" fill="#f0d797" opacity="0.58"/><path d="M0,560 Q320,410 720,520 T1600,480 L1600,900 L0,900 Z" fill="#2c444d"/><path d="M0,690 Q460,570 960,670 T1600,620 L1600,900 L0,900 Z" fill="#1c2a33"/><g fill="#f0d797" opacity="0.65"><circle cx="330" cy="180" r="4"/><circle cx="520" cy="140" r="3"/><circle cx="880" cy="190" r="3.5"/><circle cx="1310" cy="120" r="4"/></g><path d="M220,660 L220,380 L280,310 L340,380 L340,660 Z" fill="#1a2232" opacity="0.88"/><rect x="265" y="420" width="30" height="44" rx="14" fill="#f2cd7c" opacity="0.9"/></svg>`,
+      "1": `<svg class="pano-svg" style="background:linear-gradient(180deg,#c3dae6 0%,#f2e8d2 100%);" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><circle cx="420" cy="210" r="130" fill="#fae6b1" opacity="0.82"/><path d="M0,530 Q360,390 780,500 T1600,470 L1600,900 L0,900 Z" fill="#a8bec2"/><path d="M0,650 Q420,520 980,620 T1600,590 L1600,900 L0,900 Z" fill="#819f7d" opacity="0.86"/><g fill="#606d76" opacity="0.78"><rect x="190" y="340" width="76" height="330"/><rect x="460" y="340" width="76" height="330"/><path d="M190,340 Q363,225 536,340 L536,415 Q363,320 190,415 Z"/></g><path d="M310,900 Q370,660 470,560 L540,560 Q480,700 450,900 Z" fill="#efe6d1" opacity="0.78"/></svg>`,
+      "2": `<svg class="pano-svg" style="background:linear-gradient(180deg,#3e4e6b 0%,#c88154 52%,#ecd09e 100%);" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><g fill="#4f3931" opacity="0.76"><rect x="100" y="350" width="260" height="550"/><polygon points="75,355 230,220 385,355"/><rect x="380" y="420" width="220" height="480"/><polygon points="360,425 490,310 620,425"/></g><g fill="#fcd87e" opacity="0.9"><circle cx="240" cy="490" r="22"/><circle cx="480" cy="520" r="18"/><circle cx="670" cy="430" r="14"/></g><path d="M0,740 Q760,695 1600,760 L1600,900 L0,900 Z" fill="#b8a182"/></svg>`,
+      "3": `<svg class="pano-svg" style="background:linear-gradient(180deg,#1e2438 0%,#2f4d4b 58%,#1d2f29 100%);" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><circle cx="520" cy="240" r="130" fill="#e9d9ac" opacity="0.26"/><g fill="#15201f" opacity="0.78"><rect x="130" y="150" width="90" height="750"/><rect x="520" y="210" width="76" height="690"/><path d="M130,240 Q390,90 610,240 L610,320 Q390,180 130,320 Z"/></g><g fill="#eb8a4b" opacity="0.88"><circle cx="290" cy="420" r="11"/><circle cx="470" cy="390" r="9"/></g></svg>`,
+      "4": `<svg class="pano-svg" style="background:linear-gradient(180deg,#c6d2e2 0%,#f5d9bf 48%,#eae3cc 100%);" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><circle cx="460" cy="410" r="190" fill="#fde6b0" opacity="0.84"/><path d="M0,590 Q420,490 880,590 T1600,560 L1600,900 L0,900 Z" fill="#779fa6" opacity="0.72"/><path d="M0,710 Q380,610 860,695 T1600,665 L1600,900 L0,900 Z" fill="#92ab87" opacity="0.86"/></svg>`,
+      result: `<svg class="pano-svg" style="background:#f4efe4;" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><circle cx="800" cy="450" r="520" fill="none" stroke="#b89047" stroke-width="1.5" opacity="0.22" stroke-dasharray="6 10"/></svg>`
+    };
+    return map[key] || map["1"];
   }
+
+  // ---------------- Smart Scene Loader (q01..q24 -> chapter fallback -> SVG; sliding window!) ----------------
+  const SceneLoader = (() => {
+    const status = new Map(); // url -> 'ok' | 'err' | 'loading'
+    const fallbackCh = ch => (DATA.meta.chapterBackgrounds && DATA.meta.chapterBackgrounds[String(ch)]) || '';
+    const slotUrl = qi => (DATA.meta.sceneSlots && DATA.meta.sceneSlots[String(qi + 1).padStart(2, '0')]) || '';
+    const coverCandidates = () => [DATA.meta.chapterBackgrounds.cover, DATA.meta.chapterBackgrounds.top].filter(Boolean);
+
+    function loadWithFallback(candidates, onOk, onAllFail) {
+      let idx = 0;
+      const tryNext = () => {
+        if (idx >= candidates.length) { if (onAllFail) onAllFail(); return; }
+        const url = candidates[idx++];
+        const st = status.get(url);
+        if (st === 'err') { tryNext(); return; }
+        if (st === 'ok') { onOk(url); return; }
+        const im = new Image();
+        im.onload = () => { status.set(url, 'ok'); onOk(url); };
+        im.onerror = () => { status.set(url, 'err'); tryNext(); };
+        im.src = url;
+      };
+      tryNext();
+    }
+
+    function applyToWraps(qi) {
+      const q = DATA.questions[qi]; if (!q) return;
+      const wraps = document.querySelectorAll(`[data-scene-q="${qi}"]`);
+      if (!wraps.length) return;
+      const cands = [slotUrl(qi), fallbackCh(q.chapter)].filter(Boolean);
+      const crop = CROP_POS[qi % CROP_POS.length];
+      loadWithFallback(cands, (url) => {
+        wraps.forEach(w => {
+          const im = w.querySelector('img');
+          if (!im) return;
+          if (im.getAttribute('src') !== url) im.setAttribute('src', url);
+          im.style.objectPosition = crop;
+          w.classList.add('has-real');
+        });
+      });
+    }
+
+    // Sliding window: load current question + 1 behind + 2 ahead only
+    function ensureWindow(qi) {
+      const lo = Math.max(0, qi - 1);
+      const hi = Math.min(DATA.questions.length - 1, qi + 2);
+      for (let i = lo; i <= hi; i++) applyToWraps(i);
+    }
+
+    function applyCover(box) {
+      box.innerHTML = `${makePanoSvg('cover')}<img alt="">`;
+      const im = box.querySelector('img');
+      loadWithFallback(coverCandidates(), (url) => {
+        im.src = url;
+        box.classList.add('has-real');
+      });
+    }
+
+    function applyResultBg(box) {
+      box.innerHTML = `${makePanoSvg('result')}<img alt="">`;
+      const im = box.querySelector('img');
+      loadWithFallback([DATA.meta.chapterBackgrounds.result].filter(Boolean), (url) => {
+        im.src = url;
+        box.classList.add('has-real');
+      });
+    }
+
+    return { ensureWindow, applyCover, applyResultBg, applyToWraps };
+  })();
 
   // ---------------- MP3-Ready NarrationEngine (TTS = placeholder only) ----------------
   const NarrationEngine = (() => {
-    const cfg = DATA.meta.audio || { mode: 'tts_placeholder', basePath: 'assets/audio/', enableTtsFallback: true, pattern: {} };
+    const cfg = DATA.meta.audio || { mode: 'tts_placeholder', basePath: 'assets/audio/', enableTtsFallback: true };
     let seq = 0, active = false, currentAudio = null, jaVoice = null;
     const hasTts = () => ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window);
     function pickVoice() {
@@ -937,6 +1323,7 @@
       step();
     }
     function playQuestion(qi) {
+      if (qi < 0) return;
       const q = DATA.questions[qi], nn = pad2(qi + 1), base = cfg.basePath || 'assets/audio/';
       const root = document.querySelector(`[data-qidx="${qi}"]`);
       const items = [];
@@ -966,7 +1353,7 @@
       const len = Math.floor(audioCtx.sampleRate * 0.22), buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate), d = buf.getChannelData(0);
       for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(Math.sin((i / len) * Math.PI), 1.4) * 0.9;
       const src = audioCtx.createBufferSource(); src.buffer = buf;
-      const flt = audioCtx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.setValueAtTime(1100, now); flt.frequency.exponentialRampToValueAtTime(2200, now + 0.18);
+      const flt = audioCtx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.setValueAtTime(1050, now); flt.frequency.exponentialRampToValueAtTime(2100, now + 0.18);
       const g = audioCtx.createGain(); g.gain.setValueAtTime(gM * 0.9, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
       src.connect(flt).connect(g).connect(audioCtx.destination); src.start(now);
     } else if (kind === 'finish') {
@@ -985,7 +1372,7 @@
     try { fetch(DATA.meta.statsEndpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' }, body: new URLSearchParams(payload).toString(), keepalive: true }).catch(() => {}); } catch {}
   }
   function sendGA(name, params) {
-    const p = Object.assign({ diagnosis_id: DATA.meta.id, quiz_version: 'v4-trial' }, params || {});
+    const p = Object.assign({ diagnosis_id: DATA.meta.id, quiz_version: 'v5-trial' }, params || {});
     if (IS_TEST) { console.debug('[TEST ga4]', name, p); return; }
     try { if (typeof window.gtag === 'function') window.gtag('event', name, p); } catch {}
   }
@@ -996,7 +1383,7 @@
     sendGA(name, { result_type: jobId, channel });
   }
 
-  // ---------------- Art Plate Renderer ----------------
+  // ---------------- Art Plate Renderer (Result / Zukan) ----------------
   function jobImagePath(jobId, av) { return `${DATA.meta.assetBase}${av || state.avatar}/${jobId}.jpg`; }
   function buildMotifSvg(group, p0, p1) {
     const m = {
@@ -1022,163 +1409,259 @@
     const mk = (av, cls) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = cls;
       b.setAttribute('aria-pressed', av.id === state.avatar ? 'true' : 'false');
-      b.innerHTML = cls === 'avatar-tab' ? `<span class="mini-dot"></span><span>${av.label}</span>` : av.label;
-      b.addEventListener('click', () => { saveAvatar(av.id); playSfx('flip'); renderAvatarControls(); renderHeroCollage(); if (state.lastResult && !document.getElementById('scr-result').hidden) refreshResultImages(); });
+      b.textContent = av.label;
+      b.addEventListener('click', () => { saveAvatar(av.id); playSfx('flip'); renderAvatarControls(); if (state.lastResult && !document.getElementById('scr-result').hidden) refreshResultImages(); });
       return b;
     };
     tT.innerHTML = ''; rT.innerHTML = '';
-    DATA.meta.avatars.forEach(av => { tT.appendChild(mk(av, 'avatar-tab')); rT.appendChild(mk(av, 'mini-pill')); });
-  }
-  const HERO_TRIPLETS = [['innkeeper', 'hero', 'demon_king'], ['alchemist', 'bard', 'ranger'], ['guild_receptionist', 'pirate', 'fortune_teller'], ['cook', 'knight', 'necromancer'], ['mage', 'beast_vet', 'dancer']];
-  function renderHeroCollage() {
-    const [m, l, r] = HERO_TRIPLETS[state.heroSeed % HERO_TRIPLETS.length], mj = JOB_MAP[m];
-    renderArtPlate(document.getElementById('hero-plate-main'), mj);
-    renderArtPlate(document.getElementById('hero-plate-left'), JOB_MAP[l], { compact: true });
-    renderArtPlate(document.getElementById('hero-plate-right'), JOB_MAP[r], { compact: true });
-    document.getElementById('hero-caption-folio').textContent = `No.${mj.folio}`;
-    document.getElementById('hero-caption-name').textContent = mj.name;
+    DATA.meta.avatars.forEach(av => { tT.appendChild(mk(av, 'desk-pill')); rT.appendChild(mk(av, 'mini-pill')); });
   }
 
   function showScreen(id) {
     NarrationEngine.stop();
-    ['scr-top', 'scr-quiz', 'scr-result'].forEach(sid => { document.getElementById(sid).hidden = sid !== id; });
+    ['scr-top', 'scr-quiz', 'scr-result', 'scr-back'].forEach(sid => { document.getElementById(sid).hidden = sid !== id; });
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
-  // ---------------- Build StPageFlip Page DOM ----------------
   function stopBubble(el) {
-    ['mousedown', 'touchstart', 'pointerdown'].forEach(evt => {
-      el.addEventListener(evt, e => e.stopPropagation(), { passive: true });
-    });
+    ['mousedown', 'touchstart', 'pointerdown'].forEach(evt => el.addEventListener(evt, e => e.stopPropagation(), { passive: true }));
   }
 
-  function makeStoryPageEl(qi, isMobileUnit) {
-    const q = DATA.questions[qi];
-    const el = document.createElement('div');
-    el.className = 'pf-story-page' + (isMobileUnit ? ' mobile-unit' : '');
-    el.dataset.qidx = String(qi);
-
-    if (isMobileUnit) {
-      const strip = document.createElement('div'); strip.className = 'mob-illus-strip';
-      const ib = document.createElement('div'); ib.className = 'illus-img-box';
-      bindBgImg(ib, String(q.chapter), CROP_POS[qi % CROP_POS.length]);
-      strip.appendChild(ib); el.appendChild(strip);
-    }
-
-    const headBlock = document.createElement('div');
-    if (q.chapterTitle) {
-      const cn = document.createElement('div'); cn.className = 'pf-ch-note';
-      cn.textContent = q.chapterTitle;
-      headBlock.appendChild(cn);
-    }
-    const qh = document.createElement('div'); qh.className = 'pf-q-head';
-    qh.innerHTML = `<span class="pf-q-num">Q.${String(qi + 1).padStart(2, '0')}</span><span class="pf-q-ch">第${['一','二','三','四'][q.chapter - 1]}章</span>`;
-    headBlock.appendChild(qh);
-
-    const qt = document.createElement('h2'); qt.className = 'pf-q-text'; qt.textContent = q.text;
-    headBlock.appendChild(qt);
-    el.appendChild(headBlock);
-
-    const list = document.createElement('div'); list.className = 'pf-choices';
-    const order = state.shuffles[qi] || [0, 1, 2, 3];
-    const keys = ['A', 'B', 'C', 'D'];
-    order.forEach((canonIdx, pos) => {
-      const c = q.choices[canonIdx];
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'choice-slip' + (state.answers[qi] === canonIdx ? ' selected' : '');
-      b.innerHTML = `<span class="choice-key">${keys[pos]}</span><span class="c-txt">${c.text}</span><span class="choice-check">✓</span>`;
-      stopBubble(b);
-      b.addEventListener('click', (e) => {
-        e.stopPropagation();
-        selectAnswer(qi, canonIdx, list, b);
-      });
-      list.appendChild(b);
-    });
-    el.appendChild(list);
-
-    const foot = document.createElement('div'); foot.className = 'pf-foot';
-    foot.innerHTML = `<span>${CHAPTER_META[q.chapter].roman}</span><span>— ${String(qi + 1).padStart(2, '0')} / 24 —</span>`;
-    el.appendChild(foot);
+  // ---------------- Build StPageFlip Pages ----------------
+  function makeOpeningLeftEl() {
+    const el = document.createElement('div'); el.className = 'pf-prologue';
+    el.innerHTML = `<div class="pf-exlibris">
+      <span class="stamp indigo" style="align-self:center;">序章 ／ PROLOGUE</span>
+      <h2>異世界ジョブ診断</h2>
+      <p>目を閉じ、もう一度ひらいたとき、<br>見知らぬ空と風のにおいがしたら。<br><br>
+      ページをめくるたびに<br><strong>24の景色</strong>がひらきます。<br>
+      正解はありません。ただ、<br>あなたが「生きたい」と思う方を選んでください。</p>
+    </div>
+    <div class="pf-foot"><span>EX LIBRIS</span><span>— 序 —</span></div>`;
     return el;
   }
 
-  function makeIllusPageEl(qi) {
-    const q = DATA.questions[qi], cm = CHAPTER_META[q.chapter];
-    const wrap = document.createElement('div'); wrap.className = 'pf-illus-page';
-    const mat = document.createElement('div'); mat.className = 'illus-mat';
-    const box = document.createElement('div'); box.className = 'illus-img-box';
-    bindBgImg(box, String(q.chapter), CROP_POS[qi % CROP_POS.length]);
-    const cap = document.createElement('div'); cap.className = 'illus-cap';
-    cap.innerHTML = `<strong>${cm.label}</strong><span>${cm.roman}（${String(qi + 1).padStart(2, '0')}）</span>`;
-    const sub = document.createElement('p'); sub.className = 'illus-sub'; sub.textContent = cm.intro;
-    mat.appendChild(box); mat.appendChild(cap); mat.appendChild(sub);
-    wrap.appendChild(mat);
-    return wrap;
-  }
-
-  function makeFrontCoverEl() {
-    const c = document.createElement('div'); c.className = 'pf-cover';
-    const bg = document.createElement('div'); bg.className = 'pf-cover-bg';
-    bindBgImg(bg, 'top');
-    c.appendChild(bg);
-    const fr = document.createElement('div'); fr.className = 'pf-cover-frame';
-    fr.innerHTML = `<span class="stamp gold">異世界転生 紙コラージュ絵本</span><h2>異世界ジョブ診断</h2><p>ページをめくりながら選ぶ24の場面。<br>あなたに似合う暮らしと相棒が待っています。</p>`;
-    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'pf-cover-btn'; btn.textContent = '最初の頁をひらく →';
+  function makeOpeningRightEl() {
+    const el = document.createElement('div'); el.className = 'pf-prologue';
+    const top = document.createElement('div');
+    top.innerHTML = `<div style="font-family:var(--serif);font-size:12px;letter-spacing:0.16em;color:var(--vermilion);font-weight:700;margin-bottom:4px;">もくじ</div>
+      <h2 style="margin:0 0 12px;font-family:var(--serif);font-size:22px;color:var(--indigo);">四つの章、24の見開き</h2>
+      <ul class="pf-toc-list">
+        <li><strong>第一章　最初の朝</strong><span>Q.01 – 06</span></li>
+        <li><strong>第二章　町と酒場</strong><span>Q.07 – 12</span></li>
+        <li><strong>第三章　魔物と戦</strong><span>Q.13 – 18</span></li>
+        <li><strong>第四章　望む暮し</strong><span>Q.19 – 24</span></li>
+      </ul>`;
+    const bot = document.createElement('div'); bot.style.cssText = 'display:flex;flex-direction:column;gap:10px;';
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn-primary'; btn.textContent = '第一章をめくる →';
     stopBubble(btn);
-    btn.addEventListener('click', (e) => { e.stopPropagation(); if (state.pageFlip) state.pageFlip.flipNext('bottom'); });
-    fr.appendChild(btn);
-    c.appendChild(fr);
-    c.insertAdjacentHTML('beforeend', '<div class="pf-corner-hint">角をドラッグしてめくれます ↗</div>');
-    return c;
-  }
-
-  function makeBackCoverEl() {
-    const c = document.createElement('div'); c.className = 'pf-cover';
-    const fr = document.createElement('div'); fr.className = 'pf-cover-frame';
-    fr.innerHTML = `<span class="stamp gold">物語のしめくくり</span><h2>おわり</h2><p id="back-cover-msg">あなたの転生ジョブがまとまりました。</p>`;
-    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'pf-cover-btn'; btn.id = 'btn-reveal-result'; btn.textContent = '結果の頁をひらく →';
-    stopBubble(btn);
-    btn.addEventListener('click', (e) => { e.stopPropagation(); tryFinishFromBackCover(); });
-    fr.appendChild(btn);
-    c.appendChild(fr);
-    return c;
-  }
-
-  function updateHud(qi) {
-    const qIdx = Math.max(0, Math.min(DATA.questions.length - 1, qi));
-    const q = DATA.questions[qIdx];
-    document.querySelectorAll('#chapter-ribbon .ch-pip').forEach(pip => {
-      const ch = Number(pip.dataset.ch);
-      pip.classList.toggle('active', ch === q.chapter);
-      pip.classList.toggle('done', ch < q.chapter);
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      if (state.pageFlip) state.pageFlip.flipNext('bottom');
+      else renderReducedPage(0);
     });
-    document.getElementById('hud-q-now').textContent = String(qIdx + 1).padStart(2, '0');
+    bot.appendChild(btn);
+    bot.insertAdjacentHTML('beforeend', `<div class="pf-foot"><span>目次</span><span>— 1 —</span></div>`);
+    el.appendChild(top); el.appendChild(bot);
+    return el;
+  }
+
+  function makeLeftPanoPageEl(qi) {
+    const q = DATA.questions[qi], cm = CHAPTER_META[q.chapter];
+    const el = document.createElement('div'); el.className = 'pf-pano-half';
+    el.innerHTML = `
+      <div class="pano-img-wrap is-left" data-scene-q="${qi}">
+        ${makePanoSvg(String(q.chapter))}
+        <img class="pano-img" alt="">
+      </div>
+      <div class="left-scene-ui">
+        <div class="left-ch-ribbon">${cm.label}</div>
+        <div class="left-bottom-bar">
+          <div class="left-folio-pill">— ${String(qi + 1).padStart(2, '0')} / 24 —</div>
+          ${q.chapterTitle ? `<div class="left-intro-plate">${cm.intro}</div>` : ''}
+        </div>
+      </div>`;
+    return el;
+  }
+
+  function makeRightPanoQuestionEl(qi) {
+    const q = DATA.questions[qi], cm = CHAPTER_META[q.chapter];
+    const el = document.createElement('div'); el.className = 'pf-pano-half'; el.dataset.qidx = String(qi);
+    el.innerHTML = `<div class="pano-img-wrap is-right" data-scene-q="${qi}">${makePanoSvg(String(q.chapter))}<img class="pano-img" alt=""></div>`;
+    const ui = document.createElement('div'); ui.className = 'right-overlay-ui';
+    const panel = document.createElement('div'); panel.className = 'parchment-panel';
+    panel.innerHTML = `
+      <div class="pf-q-head"><span class="pf-q-num">Q.${String(qi + 1).padStart(2, '0')}</span><span class="pf-q-ch">${cm.roman}</span></div>
+      <h2 class="pf-q-text">${q.text}</h2>`;
+    const list = document.createElement('div'); list.className = 'pf-choices';
+    const order = state.shuffles[qi] || [0, 1, 2, 3], keys = ['A', 'B', 'C', 'D'];
+    order.forEach((canonIdx, pos) => {
+      const c = q.choices[canonIdx];
+      const b = document.createElement('button'); b.type = 'button';
+      b.className = 'choice-slip' + (state.answers[qi] === canonIdx ? ' selected' : '');
+      b.innerHTML = `<span class="choice-key">${keys[pos]}</span><span class="c-txt">${c.text}</span><span class="choice-check">✓</span>`;
+      stopBubble(b);
+      b.addEventListener('click', e => { e.stopPropagation(); selectAnswer(qi, canonIdx, list, b); });
+      list.appendChild(b);
+    });
+    panel.appendChild(list);
+    panel.insertAdjacentHTML('beforeend', `<div class="pf-foot"><span>${cm.roman}</span><span>${String(qi + 1).padStart(2, '0')} / 24</span></div>`);
+    ui.appendChild(panel); el.appendChild(ui);
+    return el;
+  }
+
+  function makeMobileUnitEl(qi) {
+    const q = DATA.questions[qi], cm = CHAPTER_META[q.chapter];
+    const el = document.createElement('div'); el.className = 'pf-mob-unit'; el.dataset.qidx = String(qi);
+    el.innerHTML = `
+      <div class="mob-pano-top" data-scene-q="${qi}">
+        ${makePanoSvg(String(q.chapter))}
+        <img alt="">
+        <span class="mob-ch-tag">${cm.label}</span>
+        <div class="mob-pano-fade"></div>
+      </div>`;
+    const body = document.createElement('div'); body.className = 'mob-body';
+    body.innerHTML = `
+      <div class="pf-q-head"><span class="pf-q-num">Q.${String(qi + 1).padStart(2, '0')}</span><span class="pf-q-ch">${cm.roman}</span></div>
+      <h2 class="pf-q-text">${q.text}</h2>`;
+    const list = document.createElement('div'); list.className = 'pf-choices';
+    const order = state.shuffles[qi] || [0, 1, 2, 3], keys = ['A', 'B', 'C', 'D'];
+    order.forEach((canonIdx, pos) => {
+      const c = q.choices[canonIdx];
+      const b = document.createElement('button'); b.type = 'button';
+      b.className = 'choice-slip' + (state.answers[qi] === canonIdx ? ' selected' : '');
+      b.innerHTML = `<span class="choice-key">${keys[pos]}</span><span class="c-txt">${c.text}</span><span class="choice-check">✓</span>`;
+      stopBubble(b);
+      b.addEventListener('click', e => { e.stopPropagation(); selectAnswer(qi, canonIdx, list, b); });
+      list.appendChild(b);
+    });
+    body.appendChild(list);
+    body.insertAdjacentHTML('beforeend', `<div class="pf-foot"><span>${cm.roman}</span><span>— ${String(qi + 1).padStart(2, '0')} / 24 —</span></div>`);
+    el.appendChild(body);
+    return el;
+  }
+
+  function makeHardFrontCoverEl() {
+    const c = document.createElement('div'); c.className = 'pf-hard-cover';
+    c.innerHTML = `<div class="pf-hard-frame"><span class="stamp gold">✦ ISEKAI STORYBOOK ✦</span><h2>異世界<br>ジョブ診断</h2><p>24の見開きをめくり、<br>あなたに似合う暮らしを見つけましょう。</p></div><div class="pf-corner-hint">角をドラッグして開く ↗</div>`;
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'pf-hard-btn'; btn.textContent = '表紙をひらく →';
+    stopBubble(btn);
+    btn.addEventListener('click', e => { e.stopPropagation(); if (state.pageFlip) state.pageFlip.flipNext('bottom'); });
+    c.querySelector('.pf-hard-frame').appendChild(btn);
+    return c;
+  }
+
+  function makeClosingPageEl(isLeft) {
+    if (isLeft) {
+      const el = document.createElement('div'); el.className = 'pf-pano-half';
+      el.innerHTML = `<div class="pano-img-wrap is-left" data-scene-q="23">${makePanoSvg('4')}<img class="pano-img" alt=""></div>`;
+      return el;
+    }
+    const el = document.createElement('div'); el.className = 'pf-prologue';
+    const box = document.createElement('div'); box.className = 'pf-exlibris';
+    box.innerHTML = `<span class="stamp indigo" style="align-self:center;">結び</span><h2>すべての頁を読み終えました</h2><p id="closing-msg">あなたの転生ジョブがまとまりました。</p>`;
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn-primary'; btn.id = 'btn-reveal-result'; btn.textContent = '結果の頁をひらく →';
+    stopBubble(btn);
+    btn.addEventListener('click', e => { e.stopPropagation(); tryFinishFromClosing(); });
+    box.appendChild(btn); el.appendChild(box);
+    el.insertAdjacentHTML('beforeend', `<div class="pf-foot"><span>FINALE</span><span>— 終 —</span></div>`);
+    return el;
+  }
+
+  function makeHardBackCoverEl() {
+    const c = document.createElement('div'); c.className = 'pf-hard-cover';
+    c.innerHTML = `<div class="pf-hard-frame"><span class="stamp gold">奥付</span><h2>おわり</h2><p>また別の日にひらけば、<br>ちがう異世界の朝が待っています。</p></div>`;
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'pf-hard-btn'; btn.textContent = '結果を見る →';
+    stopBubble(btn);
+    btn.addEventListener('click', e => { e.stopPropagation(); tryFinishFromClosing(); });
+    c.querySelector('.pf-hard-frame').appendChild(btn);
+    return c;
+  }
+
+  // Page index mapping (EXACT parity: Cover -> Opening -> Q01..Q24 -> Closing -> Back)
+  // Desktop (54 pages): 0=Cover, [1,2]=Opening, [3,4]=Q01 ... [49,50]=Q24, [51,52]=Closing, 53=Back
+  // Mobile  (28 pages): 0=Cover, 1=Opening, 2=Q01 ... 25=Q24, 26=Closing, 27=Back
+  function qFromPage(pIdx, isSpread) {
+    if (pIdx <= 0) return -2; // Cover
+    if (isSpread) {
+      if (pIdx <= 2) return -1; // Opening spread
+      if (pIdx >= 51) return 24; // Closing / Back
+      return Math.floor((pIdx - 3) / 2);
+    }
+    if (pIdx === 1) return -1;
+    if (pIdx >= 26) return 24;
+    return pIdx - 2;
+  }
+  function pageForQ(qi, isSpread) {
+    if (qi === -2) return 0;
+    if (qi === -1) return 1;
+    return isSpread ? (3 + qi * 2) : (2 + qi);
+  }
+
+  function updateBookChrome(qi) {
+    const lbl = document.getElementById('hud-folio-label');
     const prevBtn = document.getElementById('btn-prev');
-    prevBtn.disabled = (!REDUCED && state.pageFlip) ? state.pageFlip.getCurrentPageIndex() <= 0 : qIdx <= 0;
+    const readBtn = document.getElementById('btn-read-q');
+    // Shift left/right stacked paper thickness to physically visualize progress!
+    const frac = qi < 0 ? 0 : Math.min(1, (qi + 1) / DATA.questions.length);
+    const lPx = Math.round(3 + frac * 14);
+    const rPx = Math.round(17 - frac * 14);
+    document.documentElement.style.setProperty('--stack-l', `${lPx}px`);
+    document.documentElement.style.setProperty('--stack-r', `${rPx}px`);
+
+    if (qi < 0) {
+      lbl.innerHTML = qi === -2 ? '絵本の表紙' : '序章・見開き';
+      readBtn.disabled = true;
+      document.querySelectorAll('#chapter-ribbon .ch-pip').forEach(p => { p.classList.remove('active', 'done'); });
+    } else if (qi >= DATA.questions.length) {
+      lbl.innerHTML = '結び・結果へ';
+      readBtn.disabled = true;
+      document.querySelectorAll('#chapter-ribbon .ch-pip').forEach(p => { p.classList.remove('active'); p.classList.add('done'); });
+    } else {
+      const q = DATA.questions[qi];
+      lbl.innerHTML = `頁 <b>${String(qi + 1).padStart(2, '0')}</b> / 24`;
+      readBtn.disabled = false;
+      document.querySelectorAll('#chapter-ribbon .ch-pip').forEach(p => {
+        const ch = Number(p.dataset.ch);
+        p.classList.toggle('active', ch === q.chapter);
+        p.classList.toggle('done', ch < q.chapter);
+      });
+    }
+    prevBtn.disabled = (!REDUCED && state.pageFlip) ? state.pageFlip.getCurrentPageIndex() <= 0 : qi <= -1;
   }
 
-  function qIndexFromPageIndex(pageIdx, isSpread) {
-    if (pageIdx <= 0) return 0;
-    if (isSpread) return Math.min(DATA.questions.length - 1, Math.floor((pageIdx - 1) / 2));
-    return Math.min(DATA.questions.length - 1, pageIdx - 1);
+  function updateClosingMsg() {
+    const msg = document.getElementById('closing-msg');
+    const btn = document.getElementById('btn-reveal-result');
+    const miss = state.answers.findIndex(a => a === null);
+    if (!msg || !btn) return;
+    if (miss !== -1) {
+      msg.textContent = `まだ答えていない頁があります（Q.${miss + 1} など）。`;
+      btn.textContent = `Q.${miss + 1} にもどって答える ←`;
+    } else {
+      msg.textContent = '全24見開きの旅おつかれさま！あなたの転生ジョブがまとまりました。';
+      btn.textContent = '結果の頁をひらく →';
+    }
   }
-  function targetPageIndexForQ(qi, isSpread) {
-    return isSpread ? (1 + qi * 2) : (1 + qi);
+  function tryFinishFromClosing() {
+    const miss = state.answers.findIndex(a => a === null);
+    if (miss !== -1) {
+      if (state.pageFlip) state.pageFlip.turnToPage(pageForQ(miss, state.isSpreadMode));
+      else renderReducedPage(miss);
+      return;
+    }
+    finishQuiz();
   }
 
-  function buildStPageFlip(startQIdx) {
+  function buildStPageFlip(startQi) {
     const mount = document.getElementById('flipbook-mount');
     const reducedMount = document.getElementById('reduced-mount');
+    const openBoards = document.getElementById('open-boards');
 
-    if (state.pageFlip) {
-      try { state.pageFlip.destroy(); } catch {}
-      state.pageFlip = null;
-    }
+    if (state.pageFlip) { try { state.pageFlip.destroy(); } catch {} state.pageFlip = null; }
 
     if (REDUCED || typeof St === 'undefined' || !St.PageFlip) {
-      // Calm accessible fade reader (also safe fallback if StPageFlip fails to load)
-      mount.innerHTML = '';
+      openBoards.hidden = true;
       reducedMount.hidden = false;
       const dh = document.getElementById('drag-hint');
       if (OS_REDUCED && typeof St !== 'undefined' && St.PageFlip) {
@@ -1188,12 +1671,13 @@
       } else {
         dh.textContent = '選択肢をタップすると次の頁へすすみます（自動保存あり）。';
       }
-      renderReducedPage(startQIdx);
+      renderReducedPage(startQi);
       return;
     }
 
-    document.getElementById('drag-hint').textContent = 'ページの角をドラッグしてもめくれます。選択肢をタップすると自動で次の頁へすすみます（自動保存あり）。';
+    openBoards.hidden = false;
     reducedMount.hidden = true;
+    document.getElementById('drag-hint').textContent = 'ページの角をドラッグしてめくれます。選択肢をタップすると次の見開きへ進みます（自動保存あり）。';
     mount.innerHTML = '<div id="flipbook"></div>';
     const bookEl = document.getElementById('flipbook');
     const isSpread = window.matchMedia('(min-width: 860px)').matches;
@@ -1201,39 +1685,47 @@
 
     const addPage = (innerEl, density) => {
       const p = document.createElement('div');
-      p.className = 'pf-page';
-      p.dataset.density = density || 'soft';
-      p.appendChild(innerEl);
-      bookEl.appendChild(p);
+      p.className = 'pf-page'; p.dataset.density = density || 'soft';
+      p.appendChild(innerEl); bookEl.appendChild(p);
     };
 
-    // Front cover (hard)
-    addPage(makeFrontCoverEl(), 'hard');
-    // 24 Questions: spread=[left illus, right Q], mobile=[single unified Q]
+    // Cover (hard)
+    addPage(makeHardFrontCoverEl(), 'hard');
+    // Opening Spread (PC: 2 pages, Mobile: 1 page)
+    if (isSpread) addPage(makeOpeningLeftEl(), 'soft');
+    addPage(makeOpeningRightEl(), 'soft');
+    // 24 Questions
     for (let qi = 0; qi < DATA.questions.length; qi++) {
-      if (isSpread) addPage(makeIllusPageEl(qi), 'soft');
-      addPage(makeStoryPageEl(qi, !isSpread), 'soft');
+      if (isSpread) {
+        addPage(makeLeftPanoPageEl(qi), 'soft');
+        addPage(makeRightPanoQuestionEl(qi), 'soft');
+      } else {
+        addPage(makeMobileUnitEl(qi), 'soft');
+      }
     }
-    // Back cover (hard)
-    addPage(makeBackCoverEl(), 'hard');
+    // Closing Spread
+    if (isSpread) addPage(makeClosingPageEl(true), 'soft');
+    addPage(makeClosingPageEl(false), 'soft');
+    // Back Cover (hard)
+    addPage(makeHardBackCoverEl(), 'hard');
 
-    const startPage = targetPageIndexForQ(startQIdx, isSpread);
+    const startPage = pageForQ(startQi, isSpread);
     const pageFlip = new St.PageFlip(bookEl, {
-      width: isSpread ? 440 : 340,
-      height: isSpread ? 530 : 540,
+      width: isSpread ? 485 : 350,
+      height: isSpread ? 520 : 590,
       size: 'stretch',
-      minWidth: isSpread ? 320 : 280,
-      maxWidth: isSpread ? 460 : 420,
-      minHeight: isSpread ? 450 : 460,
-      maxHeight: isSpread ? 545 : 600,
+      minWidth: isSpread ? 340 : 280,
+      maxWidth: isSpread ? 510 : 430,
+      minHeight: isSpread ? 440 : 500,
+      maxHeight: isSpread ? 540 : 620,
       drawShadow: true,
-      maxShadowOpacity: 0.44,
+      maxShadowOpacity: 0.46,
       showCover: true,
       usePortrait: true,
-      flippingTime: 720,
+      flippingTime: 740,
       showPageCorners: true,
       clickEventForward: true,
-      disableFlipByClick: true, // Keep A/B/C/D choice taps 100% conflict-free!
+      disableFlipByClick: true,
       mobileScrollSupport: false,
       swipeDistance: 30,
       startPage
@@ -1242,60 +1734,52 @@
     pageFlip.on('flip', (e) => {
       NarrationEngine.stop();
       playSfx('flip');
-      const pIdx = e.data;
-      const totalPages = pageFlip.getPageCount();
-      if (pIdx >= totalPages - 1) {
-        updateBackCoverMsg();
-        return;
-      }
-      const nq = qIndexFromPageIndex(pIdx, isSpread);
+      const nq = qFromPage(e.data, isSpread);
       state.qIndex = nq;
-      saveProgress();
-      updateHud(nq);
-      if (pIdx >= 1 && state.audio.voiceOn && !document.getElementById('scr-quiz').hidden) {
-        setTimeout(() => NarrationEngine.playQuestion(state.qIndex), 200);
+      if (nq >= 0 && nq < DATA.questions.length) {
+        saveProgress();
+        SceneLoader.ensureWindow(nq);
+      } else if (nq === -1) {
+        SceneLoader.ensureWindow(0);
+      } else if (nq >= DATA.questions.length) {
+        updateClosingMsg();
+        SceneLoader.applyToWraps(23);
+      }
+      updateBookChrome(nq);
+      if (nq >= 0 && nq < DATA.questions.length && state.audio.voiceOn && !document.getElementById('scr-quiz').hidden) {
+        setTimeout(() => NarrationEngine.playQuestion(nq), 200);
       }
     });
 
     pageFlip.loadFromHTML(bookEl.querySelectorAll('.pf-page'));
     state.pageFlip = pageFlip;
-    state.hasBuiltBook = true;
-    state.qIndex = startQIdx;
-    updateHud(startQIdx);
+    state.qIndex = startQi;
+    updateBookChrome(startQi);
+    SceneLoader.ensureWindow(Math.max(0, startQi));
   }
 
   function renderReducedPage(qi) {
     const rm = document.getElementById('reduced-mount');
     rm.innerHTML = '';
     const card = document.createElement('div'); card.className = 'reduced-reader';
-    card.appendChild(makeStoryPageEl(qi, true));
-    rm.appendChild(card);
-    state.qIndex = qi;
-    updateHud(qi);
-    if (state.audio.voiceOn) setTimeout(() => NarrationEngine.playQuestion(qi), 160);
-  }
-
-  function updateBackCoverMsg() {
-    const msg = document.getElementById('back-cover-msg');
-    const btn = document.getElementById('btn-reveal-result');
-    const miss = state.answers.findIndex(a => a === null);
-    if (!msg || !btn) return;
-    if (miss !== -1) {
-      msg.textContent = `まだ答えていない頁があります（Q.${miss + 1} など）。`;
-      btn.textContent = `Q.${miss + 1} にもどって答える ←`;
+    if (qi < 0) {
+      card.appendChild(makeOpeningRightEl());
+      state.qIndex = -1;
+      updateBookChrome(-1);
+      SceneLoader.ensureWindow(0);
+    } else if (qi >= DATA.questions.length) {
+      card.appendChild(makeClosingPageEl(false));
+      state.qIndex = 24;
+      updateBookChrome(24);
+      updateClosingMsg();
     } else {
-      msg.textContent = '全24頁の旅おつかれさま！あなたの転生ジョブがまとまりました。';
-      btn.textContent = '結果の頁をひらく →';
+      card.appendChild(makeMobileUnitEl(qi));
+      state.qIndex = qi;
+      updateBookChrome(qi);
+      SceneLoader.ensureWindow(qi);
+      if (state.audio.voiceOn) setTimeout(() => NarrationEngine.playQuestion(qi), 160);
     }
-  }
-
-  function tryFinishFromBackCover() {
-    const miss = state.answers.findIndex(a => a === null);
-    if (miss !== -1) {
-      if (state.pageFlip) state.pageFlip.turnToPage(targetPageIndexForQ(miss, state.isSpreadMode));
-      return;
-    }
-    finishQuiz();
+    rm.appendChild(card);
   }
 
   function selectAnswer(qi, canonIdx, listEl, btnEl) {
@@ -1315,16 +1799,13 @@
     }
 
     if (qi + 1 < DATA.questions.length) {
-      setTimeout(() => state.pageFlip.flipNext('bottom'), 110);
+      setTimeout(() => state.pageFlip.flipNext('bottom'), 120);
     } else {
       setTimeout(() => {
         const miss = state.answers.findIndex(a => a === null);
-        if (miss !== -1) {
-          state.pageFlip.flip(targetPageIndexForQ(miss, state.isSpreadMode), 'bottom');
-        } else {
-          finishQuiz();
-        }
-      }, 220);
+        if (miss !== -1) state.pageFlip.flip(pageForQ(miss, state.isSpreadMode), 'bottom');
+        else finishQuiz();
+      }, 240);
     }
   }
 
@@ -1333,19 +1814,24 @@
     for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
     return arr;
   }
-  function startNewQuiz() {
+  function startFromClosedCover() {
+    const tome = document.getElementById('closed-tome');
+    tome.classList.add('is-opening');
+    playSfx('flip');
     state.answers = new Array(DATA.questions.length).fill(null);
     state.shuffles = DATA.questions.map(q => shuffledOrder(q.choices.length));
-    state.qIndex = 0; state.startedAt = Date.now(); state.lastResult = null;
+    state.qIndex = -1; state.startedAt = Date.now(); state.lastResult = null;
     state.instanceId = null; state.completeSent = false; state.shareFirstSent = false;
     state.followShownForInstance = false; state.genderSubmitted = false;
     saveProgress(); sendGA('quiz_start', { avatar_choice: state.avatar });
-    showScreen('scr-quiz');
-    buildStPageFlip(0);
-    if (state.audio.voiceOn) setTimeout(() => NarrationEngine.playQuestion(0), 260);
+    setTimeout(() => {
+      tome.classList.remove('is-opening');
+      showScreen('scr-quiz');
+      buildStPageFlip(-1); // Opens straight into Opening Spread!
+    }, REDUCED ? 40 : 280);
   }
   function resumeQuiz() {
-    const saved = loadProgress(); if (!saved) return startNewQuiz();
+    const saved = loadProgress(); if (!saved) return startFromClosedCover();
     state.answers = saved.answers;
     state.shuffles = (Array.isArray(saved.shuffles) && saved.shuffles.length === DATA.questions.length) ? saved.shuffles : DATA.questions.map(q => shuffledOrder(q.choices.length));
     state.qIndex = Math.max(0, Math.min(DATA.questions.length - 1, Number(saved.qIndex || 0)));
@@ -1443,7 +1929,7 @@
     ctx.fillStyle = '#1E1B18'; ctx.font = `800 ${mj.name.length >= 6 ? 68 : 82}px serif`; ctx.fillText(mj.name, W / 2, py + 132);
     ctx.fillStyle = '#4A433B'; ctx.font = '500 27px serif'; wrapCanvasText(ctx, mj.catch, W / 2, py + 190, pw - 90, 38, 2);
     ctx.fillStyle = '#5B5349'; ctx.textAlign = 'left'; ctx.font = '700 24px sans-serif'; ctx.fillText(`もう一つの顔：${sj.name}`, 96, 1266);
-    ctx.textAlign = 'right'; ctx.fillStyle = '#B8432E'; ctx.fillText('#異世界ジョブ診断', W - 96, 1266);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#A63A24'; ctx.fillText('#異世界ジョブ診断', W - 96, 1266);
     c.toBlob(blob => {
       if (!blob) return; if (state.cardUrl) URL.revokeObjectURL(state.cardUrl);
       state.cardBlob = blob; state.cardUrl = URL.createObjectURL(blob);
@@ -1512,7 +1998,6 @@
     NarrationEngine.syncBtns();
   }
 
-  // Handle orientation/breakpoint crossing cleanly
   let resizeTimer = null;
   window.addEventListener('resize', () => {
     if (document.getElementById('scr-quiz').hidden || REDUCED) return;
@@ -1522,17 +2007,16 @@
       resizeTimer = setTimeout(() => buildStPageFlip(state.qIndex), 180);
     }
   });
-
   window.addEventListener('pagehide', () => {
     NarrationEngine.stop();
     if (!document.getElementById('scr-quiz').hidden && !state.completeSent) {
-      sendGA('quiz_abandon', { step: state.qIndex + 1, answered_count: state.answers.filter(a => a !== null).length });
+      sendGA('quiz_abandon', { step: Math.max(0, state.qIndex + 1), answered_count: state.answers.filter(a => a !== null).length });
     }
   });
 
   function init() {
-    bindBgImg(document.getElementById('bg-top'), 'top');
-    bindBgImg(document.getElementById('bg-result'), 'result');
+    SceneLoader.applyCover(document.getElementById('cover-art-win'));
+    SceneLoader.applyResultBg(document.getElementById('bg-result'));
 
     const saved = loadProgress();
     const rb = document.getElementById('btn-resume');
@@ -1541,11 +2025,9 @@
       rb.hidden = false;
     }
 
-    renderAvatarControls(); renderHeroCollage(); syncAudioUI();
+    renderAvatarControls(); syncAudioUI();
 
-    const cycle = () => { state.heroSeed += 1; playSfx('flip'); renderHeroCollage(); };
-    ['btn-cycle-hero', 'hero-slot-main', 'hero-slot-left', 'hero-slot-right'].forEach(id => document.getElementById(id).addEventListener('click', cycle));
-    document.getElementById('btn-start').addEventListener('click', startNewQuiz);
+    document.getElementById('btn-start').addEventListener('click', startFromClosedCover);
     document.getElementById('btn-resume').addEventListener('click', resumeQuiz);
     document.getElementById('btn-open-zukan').addEventListener('click', openZukan);
     document.getElementById('btn-result-zukan').addEventListener('click', openZukan);
@@ -1560,10 +2042,14 @@
     document.getElementById('btn-home').addEventListener('click', goHome);
     document.getElementById('btn-pause-home').addEventListener('click', () => { saveProgress(); goHome(); });
     document.getElementById('btn-prev').addEventListener('click', () => {
-      if (REDUCED || !state.pageFlip) { if (state.qIndex > 0) renderReducedPage(state.qIndex - 1); return; }
+      if (REDUCED || !state.pageFlip) { if (state.qIndex > -1) renderReducedPage(state.qIndex - 1); return; }
       state.pageFlip.flipPrev('bottom');
     });
-    document.getElementById('btn-restart').addEventListener('click', () => { clearProgress(); rb.hidden = true; startNewQuiz(); });
+    document.getElementById('btn-to-backcover').addEventListener('click', () => { playSfx('flip'); showScreen('scr-back'); });
+    document.getElementById('btn-back-to-result').addEventListener('click', () => { playSfx('flip'); showScreen('scr-result'); });
+    const replayAll = () => { clearProgress(); rb.hidden = true; goHome(); };
+    document.getElementById('btn-restart').addEventListener('click', replayAll);
+    document.getElementById('btn-back-replay').addEventListener('click', replayAll);
 
     document.getElementById('btn-read-q').addEventListener('click', () => { NarrationEngine.isActive() ? NarrationEngine.stop() : NarrationEngine.playQuestion(state.qIndex); });
     document.getElementById('btn-read-result').addEventListener('click', () => { if (!state.lastResult) return; NarrationEngine.isActive() ? NarrationEngine.stop() : NarrationEngine.playResult(JOB_MAP[state.lastResult.main.id], JOB_MAP[state.lastResult.sub.id]); });
@@ -1593,7 +2079,7 @@
     document.addEventListener('click', () => { sp.hidden = true; sm.setAttribute('aria-expanded', 'false'); });
     document.getElementById('btn-voice-toggle').addEventListener('click', () => {
       state.audio.voiceOn = !state.audio.voiceOn; saveAudio(); syncAudioUI();
-      if (state.audio.voiceOn) { if (!document.getElementById('scr-quiz').hidden) NarrationEngine.playQuestion(state.qIndex); else if (!document.getElementById('scr-result').hidden && state.lastResult) NarrationEngine.playResult(JOB_MAP[state.lastResult.main.id], JOB_MAP[state.lastResult.sub.id]); }
+      if (state.audio.voiceOn) { if (!document.getElementById('scr-quiz').hidden && state.qIndex >= 0) NarrationEngine.playQuestion(state.qIndex); else if (!document.getElementById('scr-result').hidden && state.lastResult) NarrationEngine.playResult(JOB_MAP[state.lastResult.main.id], JOB_MAP[state.lastResult.sub.id]); }
       else NarrationEngine.stop();
     });
     document.getElementById('btn-sfx-toggle').addEventListener('click', () => { state.audio.sfxOn = !state.audio.sfxOn; saveAudio(); syncAudioUI(); if (state.audio.sfxOn) playSfx('flip'); });
