@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>異世界ジョブ診断｜重厚ハードカバー絵本版（v5 trial）</title>
+<title>異世界ジョブ診断｜重厚ハードカバー絵本版（v6 trial）</title>
 <meta name="description" content="分厚いハードカバーの絵本をひらき、24の見開きパノラマ風景をめくりながら進む異世界ジョブ診断。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="異世界ジョブ診断">
@@ -34,15 +34,13 @@
     --desk-mid: #281f18;
     --desk-deep: #18120e;
     --cloth: #1f2a3d;
-    --cloth-dark: #151d2b;
     --cloth-hi: #2d3d57;
-    --spine-dark: #101622;
     --foil: #d8b56b;
     --foil-bright: #f2d99a;
     --foil-deep: #9c7632;
     --brass: #b89047;
     --paper: #f8f2e4;
-    --paper-panel: rgba(251, 246, 236, 0.93);
+    --paper-panel: rgba(251, 246, 236, 0.98);
     --paper-warm: #ede3cd;
     --paper-light: #fffcf5;
     --ink: #1b1611;
@@ -76,7 +74,6 @@
     overflow-x: clip;
     min-height: 100svh;
   }
-  /* Subtle warm table grain */
   body::before {
     content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.12;
     background-image:
@@ -89,12 +86,12 @@
   img { display: block; max-width: 100%; }
   [hidden] { display: none !important; }
 
-  /* Running Header (dark wood translucent bar matching desk) */
+  /* Running Header */
   .running-head {
     position: sticky; top: 0; z-index: 400;
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     padding: 8px 16px;
-    background: rgba(24, 18, 14, 0.90);
+    background: rgba(24, 18, 14, 0.92);
     border-bottom: 1px solid rgba(216, 181, 107, 0.25);
     color: #f4ead6;
   }
@@ -144,11 +141,11 @@
     display: inline-flex; align-items: center; gap: 5px;
     font-family: var(--serif); font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em;
     padding: 3px 9px; border: 1.5px solid var(--vermilion); color: var(--vermilion);
-    background: rgba(255,252,245,0.94); line-height: 1.2;
+    background: rgba(255,252,245,0.96); line-height: 1.2;
   }
   .stamp.indigo { border-color: var(--indigo); color: var(--indigo); }
   .stamp.group { border-color: var(--group-color); color: var(--group-color); }
-  .stamp.gold { border-color: var(--foil); color: var(--foil-bright); background: rgba(16, 22, 34, 0.72); }
+  .stamp.gold { border-color: var(--foil); color: var(--foil-bright); background: rgba(16, 22, 34, 0.78); }
 
   .btn-primary {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -182,7 +179,7 @@
     box-shadow: 0 2px 4px rgba(30,24,18,0.12); pointer-events: none; z-index: 6;
   }
 
-  /* Art plate (real img + SVG collage fallback) */
+  /* Art plate (Result / Zukan) */
   .art-plate { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--paper-warm); }
   .art-plate img { position: relative; z-index: 2; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
   .art-fallback { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 14px; color: #fbf8f1; overflow: hidden; }
@@ -194,222 +191,23 @@
   .hero-plate .art-fallback-top { opacity: 0; }
   .hero-plate .art-fallback { padding-bottom: 58px; }
 
-  /* ======================== CLOSED HARDCOVER LANDING (Harry Potter-style Tome) ======================== */
-  .cover-hall {
-    min-height: calc(100svh - 46px);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 20px 16px 26px; gap: 18px;
-  }
-  .tome-stage {
-    position: relative;
-    perspective: 1600px;
-    display: flex; align-items: center; justify-content: center;
-    padding: 6px 24px 18px 8px;
-  }
-  /* Thick closed hardcover physical construction */
-  .tome-3d {
-    position: relative;
-    display: flex; align-items: stretch;
-    width: min(460px, calc(100vw - 54px));
-    min-height: min(600px, calc(100svh - 175px));
-    border-radius: 5px 7px 7px 5px;
-    transform: rotateY(-5deg) rotateX(1.2deg);
-    transform-style: preserve-3d;
-    transition: transform 0.55s cubic-bezier(.2,.75,.25,1);
-    box-shadow:
-      0 34px 54px -18px rgba(0, 0, 0, 0.78),
-      0 14px 24px -10px rgba(0, 0, 0, 0.62),
-      -10px 22px 26px -14px rgba(0, 0, 0, 0.58);
-  }
-  .tome-3d:hover { transform: rotateY(-2deg) rotateX(0.5deg) translateY(-2px); }
-  .tome-3d.is-opening { transform: rotateY(-22deg) scale(1.03); opacity: 0.92; }
-
-  /* Left Spine with raised leather bands */
-  .tome-spine {
-    width: 40px; flex-shrink: 0; position: relative; z-index: 4;
-    border-radius: 6px 0 0 6px;
-    background:
-      linear-gradient(90deg,
-        #0c111b 0%,
-        #223048 26%,
-        #1a2436 56%,
-        #0f1521 86%,
-        #070a10 100%);
-    box-shadow: inset -2px 0 5px rgba(0,0,0,0.65), inset 2px 0 4px rgba(255,235,190,0.08);
-    display: flex; flex-direction: column; justify-content: space-between; padding: 26px 0;
-  }
-  @media (max-width: 520px) {
-    .tome-spine { width: 28px; }
-    .tome-3d { min-height: 490px; width: calc(100vw - 52px); transform: none; }
-  }
-  .spine-band {
-    height: 10px; width: 100%;
-    background: linear-gradient(180deg, rgba(255,230,175,0.22) 0%, #1d283b 35%, #0c1018 85%, rgba(255,230,175,0.12) 100%);
-    border-top: 1px solid rgba(216,181,107,0.45);
-    border-bottom: 1px solid rgba(216,181,107,0.38);
-  }
-  .spine-title {
-    writing-mode: vertical-rl; text-orientation: upright;
-    margin: 0 auto; font-family: var(--serif); font-size: 12px; font-weight: 700;
-    letter-spacing: 0.25em; color: rgba(242, 217, 154, 0.78);
-    text-shadow: 0 1px 2px #000;
-  }
-
-  /* Thick clothbound Front Board (protruding past page block) */
-  .tome-front {
-    flex: 1; position: relative; z-index: 5;
-    border-radius: 0 6px 6px 0;
-    background:
-      repeating-linear-gradient(45deg, rgba(255,255,255,0.018) 0 2px, transparent 2px 5px),
-      repeating-linear-gradient(-45deg, rgba(0,0,0,0.09) 0 2px, transparent 2px 5px),
-      linear-gradient(155deg, #27354d 0%, #1a2436 52%, #131a28 100%);
-    border: 2px solid #0e141f;
-    border-left: 3px solid rgba(0, 0, 0, 0.65);
-    box-shadow:
-      inset 4px 0 10px rgba(0,0,0,0.52),
-      inset -2px 2px 6px rgba(255, 232, 182, 0.08),
-      inset 0 -3px 8px rgba(0,0,0,0.45);
-    padding: 18px 18px 16px;
-    display: flex; flex-direction: column;
-  }
-  /* Embossed vertical hinge groove */
-  .tome-front::before {
-    content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 2px;
-    background: linear-gradient(90deg, rgba(0,0,0,0.6), rgba(255,235,190,0.12));
-    pointer-events: none;
-  }
-  /* Antique brass corner guards */
-  .brass-corner {
-    position: absolute; width: 22px; height: 22px; z-index: 7; pointer-events: none;
-    border-color: var(--foil); border-style: solid; opacity: 0.88;
-  }
-  .bc-tr { top: 6px; right: 6px; border-width: 3px 3px 0 0; }
-  .bc-br { bottom: 6px; right: 6px; border-width: 0 3px 3px 0; }
-  .bc-tl { top: 6px; left: 16px; border-width: 3px 0 0 3px; }
-  .bc-bl { bottom: 6px; left: 16px; border-width: 0 0 3px 3px; }
-
-  /* Visible thick fore-edge & tail-edge stacked cream page block */
-  .tome-fore-edge {
-    position: absolute; top: 7px; bottom: 7px; right: -19px; width: 20px; z-index: 2;
-    border-radius: 0 3px 3px 0;
-    background:
-      linear-gradient(180deg, rgba(72,56,36,0.28) 0%, transparent 10%, transparent 88%, rgba(56,42,26,0.34) 100%),
-      repeating-linear-gradient(90deg,
-        #efe6d3 0px, #efe6d3 1.4px,
-        #d8cab0 1.4px, #d8cab0 2.5px,
-        #f5efe0 2.5px, #f5efe0 3.6px);
-    box-shadow: inset 3px 0 6px rgba(32, 22, 10, 0.35), 2px 3px 8px rgba(0,0,0,0.42);
-    border-right: 1px solid #b5a382;
-    transform: skewY(-0.6deg);
-    transform-origin: left center;
-  }
-  /* Back cover board peeking past the page block */
-  .tome-back-edge {
-    position: absolute; top: 3px; bottom: -16px; left: 4px; right: -23px; z-index: 1;
-    border-radius: 5px 7px 7px 5px;
-    background: linear-gradient(160deg, #161f2e 0%, #0d131d 100%);
-    border: 1px solid #090d14;
-    box-shadow: 6px 12px 24px rgba(0,0,0,0.68);
-  }
-  /* Bottom tail-edge page block */
-  .tome-tail-edge {
-    position: absolute; left: 38px; right: -18px; bottom: -12px; height: 13px; z-index: 2;
-    background:
-      linear-gradient(90deg, rgba(40,28,16,0.45) 0%, transparent 12%, transparent 90%, rgba(40,28,16,0.35) 100%),
-      repeating-linear-gradient(180deg,
-        #ece2cd 0px, #ece2cd 1.5px,
-        #d2c2a4 1.5px, #d2c2a4 2.6px);
-    border-bottom: 1px solid #a99573;
-    transform: skewX(-16deg);
-    transform-origin: top left;
-  }
-  @media (max-width: 520px) {
-    .tome-fore-edge { right: -14px; width: 15px; }
-    .tome-back-edge { right: -18px; bottom: -13px; }
-    .tome-tail-edge { left: 26px; right: -13px; height: 10px; bottom: -10px; }
-  }
-
-  /* Gold-foil inner cover border & art plate */
-  .cover-foil-frame {
-    position: relative; flex: 1;
-    border: 1.5px solid rgba(216, 181, 107, 0.72);
-    outline: 1px solid rgba(216, 181, 107, 0.34);
-    outline-offset: -6px;
-    padding: 18px 16px 16px;
-    display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: space-between; gap: 12px;
-    margin-left: 8px;
-  }
-  .cover-eyebrow {
-    font-family: var(--serif); font-size: 11px; letter-spacing: 0.2em; color: var(--foil);
-    padding: 3px 12px; border-top: 1px solid rgba(216,181,107,0.45); border-bottom: 1px solid rgba(216,181,107,0.45);
-  }
-  .cover-title {
-    margin: 0; font-family: var(--serif); font-weight: 800;
-    font-size: clamp(29px, 7vw, 40px); letter-spacing: 0.12em; line-height: 1.18;
-    color: var(--foil-bright);
-    text-shadow: 0 2px 0 #0a0e16, 0 0 18px rgba(216, 181, 107, 0.26);
-  }
-  .cover-sub {
-    margin: 0; font-family: var(--serif); font-size: 13px; letter-spacing: 0.06em; line-height: 1.65;
-    color: rgba(242, 231, 207, 0.88);
-  }
-  .cover-art-window {
-    position: relative; width: 100%; aspect-ratio: 16 / 10;
-    background: #141a25;
-    border: 2px solid var(--foil-deep);
-    box-shadow: inset 0 0 0 1px rgba(242,217,154,0.35), 0 8px 18px -8px rgba(0,0,0,0.68);
-    overflow: hidden;
-  }
-  .cover-art-window svg, .cover-art-window img {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  }
-  .cover-art-window img { opacity: 0; transition: opacity 0.35s; }
-  .cover-art-window.has-real img { opacity: 1; }
-  .cover-art-window.has-real svg { opacity: 0; }
-  .cover-open-btn {
-    width: 100%; min-height: 50px; padding: 12px 18px;
-    background: linear-gradient(180deg, #b8422b 0%, #8e2d1b 100%);
-    color: #fbf5e6; border: 1.5px solid var(--foil);
-    font-family: var(--serif); font-size: 16.5px; font-weight: 800; letter-spacing: 0.12em;
-    box-shadow: inset 0 1px 0 rgba(255,228,178,0.35), 0 8px 16px -6px rgba(0,0,0,0.58);
-  }
-  .cover-open-btn:hover { background: linear-gradient(180deg, #c64b33 0%, #9b331f 100%); }
-  .cover-folio-mark {
-    font-family: var(--serif); font-size: 10.5px; letter-spacing: 0.16em; color: rgba(216,181,107,0.72);
-  }
-
-  /* Companion bar sitting quietly on the desk below the closed book */
-  .desk-companion {
-    width: min(560px, 100%);
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px;
-    padding: 10px 14px;
-    background: rgba(24, 18, 14, 0.72);
-    border: 1px solid rgba(216, 181, 107, 0.28);
-    color: #f0e4cd; font-size: 12px;
-  }
-  .desk-avatar-group { display: inline-flex; align-items: center; gap: 7px; }
-  .desk-pill {
-    padding: 4px 11px; font-size: 12px; font-weight: 700;
-    background: rgba(255,252,245,0.08); color: #efe3ca;
-    border: 1px solid rgba(216, 181, 107, 0.36);
-  }
-  .desk-pill[aria-pressed="true"] { background: var(--foil); color: #1a1610; border-color: var(--foil-bright); }
-  .desk-link-btn {
-    padding: 4px 10px; font-size: 12px; font-weight: 700;
-    background: transparent; color: var(--foil-bright);
-    border: 1px solid rgba(216, 181, 107, 0.42);
-  }
-  .desk-note { margin: 0; font-size: 11px; color: rgba(240, 228, 205, 0.65); text-align: center; }
-
-  /* ======================== OPEN HARDCOVER + StPageFlip STAGE ======================== */
+  /* ======================== UNIFIED HARDCOVER + StPageFlip BOOK STAGE ======================== */
   .book-room {
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 8px 10px 18px; min-height: calc(100svh - 46px);
-    position: relative; z-index: 5;
+    padding: 8px 10px 22px; min-height: calc(100svh - 46px);
+    position: relative; z-index: 5; gap: 8px; overflow-x: clip;
   }
+
+  /* HUD collapses gracefully when book is closed (front/back cover) */
   .book-hud {
     width: 100%; max-width: 1060px;
-    display: flex; flex-direction: column; gap: 5px; margin-bottom: 8px;
+    display: flex; flex-direction: column; gap: 5px;
+    transition: opacity 0.35s ease, max-height 0.4s ease, margin 0.4s ease;
+    max-height: 110px; overflow: hidden;
+  }
+  .book-room[data-book-pose="front"] .book-hud,
+  .book-room[data-book-pose="back"] .book-hud {
+    opacity: 0; max-height: 0; pointer-events: none; margin: 0;
   }
   .chapter-ribbon { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .ch-pip {
@@ -438,29 +236,59 @@
   .hud-btn.speaking { background: var(--vermilion); border-color: var(--foil); color: #fbf8f1; }
   .hud-folio b { font-family: var(--serif); color: var(--foil-bright); font-size: 15px; }
 
-  /* Hardcover outer cradle around open StPageFlip spread */
+  /* Open book cradle with strict overflow containment (kills ghost bleed!) */
+  .book-viewport {
+    position: relative;
+    width: 100%; max-width: 1060px;
+    display: flex; justify-content: center; align-items: center;
+    padding: 8px 0 10px;
+  }
+  /* Slides entire StPageFlip stage so closed Front/Back covers sit dead-center on desktop! */
+  .flipbook-slide {
+    width: 100%; max-width: 1020px;
+    display: flex; justify-content: center; align-items: stretch;
+    transform: translateX(0);
+    transition: transform 0.74s cubic-bezier(.22, .72, .25, 1);
+    position: relative;
+  }
+  @media (min-width: 860px) {
+    .book-room[data-book-pose="front"] .flipbook-slide { transform: translateX(-25%); }
+    .book-room[data-book-pose="back"] .flipbook-slide { transform: translateX(25%); }
+  }
+
+  /* Open-book outer hardcover board frame (ONLY shown when spread is settled open, zero giant box behind closing cover!) */
   .open-boards {
     position: relative;
-    padding: 10px 12px 12px;
+    width: 100%;
+    padding: 0;
     border-radius: 6px;
+    background: transparent;
+    border: 2px solid transparent;
+    box-shadow: none;
+    display: flex; align-items: stretch; justify-content: center;
+    overflow: visible;
+    transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
+  }
+  .book-room[data-book-pose="open"].is-settled-open .open-boards {
+    padding: 10px 12px 12px;
     background:
       repeating-linear-gradient(45deg, rgba(255,255,255,0.016) 0 2px, transparent 2px 5px),
       linear-gradient(180deg, #25334a 0%, #172030 100%);
-    border: 2px solid #0b1019;
+    border-color: #0b1019;
     box-shadow:
       0 30px 56px -18px rgba(0, 0, 0, 0.78),
       0 10px 22px -8px rgba(0, 0, 0, 0.55),
       inset 0 1px 0 rgba(242,217,154,0.22);
-    max-width: 1060px; width: 100%;
-    display: flex; align-items: stretch; justify-content: center;
+    overflow: hidden;
   }
-  @media (max-width: 859px) {
-    .open-boards { padding: 7px 9px 9px; max-width: 470px; }
+  .book-room:not(.is-settled-open) .page-stack-l,
+  .book-room:not(.is-settled-open) .page-stack-r {
+    opacity: 0; width: 0; border: 0;
   }
-  /* Dynamic left/right stacked paper thickness indicators */
+
   .page-stack-l, .page-stack-r {
     flex-shrink: 0; align-self: stretch;
-    transition: width 0.35s ease;
+    transition: width 0.35s ease, opacity 0.35s ease;
     background: repeating-linear-gradient(90deg, #ede4d1 0px, #ede4d1 1.4px, #d0c0a3 1.4px, #d0c0a3 2.5px);
     box-shadow: inset 0 0 6px rgba(30,22,12,0.28);
   }
@@ -471,46 +299,205 @@
   .flipbook-stage {
     flex: 1; min-width: 0;
     display: flex; align-items: center; justify-content: center;
+    overflow: visible;
+  }
+  .book-room[data-book-pose="open"].is-settled-open .flipbook-stage {
+    overflow: hidden;
   }
   #flipbook-mount { width: 100%; display: flex; justify-content: center; }
 
-  /* Individual StPageFlip Page */
+  /* Hard strict containment & opaque backing for content pages; cover pages stay transparent/overflow-visible for rounded spine & thick cream page block! */
   .pf-page {
+    display: none;
     background: var(--paper);
     color: var(--ink);
     overflow: hidden;
     position: relative;
+    isolation: isolate;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
   }
-  .pf-page.--left { box-shadow: inset -22px 0 30px -18px rgba(18, 12, 6, 0.38); }
-  .pf-page.--right { box-shadow: inset 22px 0 30px -18px rgba(18, 12, 6, 0.34); }
+  .pf-page.is-cover-page {
+    background: transparent !important;
+    overflow: visible !important;
+  }
+  .pf-page.stf__item { will-change: transform, clip-path; }
+  .pf-page.--left { box-shadow: inset -22px 0 30px -18px rgba(18, 12, 6, 0.36); }
+  .pf-page.--right { box-shadow: inset 22px 0 30px -18px rgba(18, 12, 6, 0.32); }
 
-  /* Hardcover inside StPageFlip (page 0 & last page) */
-  .pf-hard-cover {
+  /* ======================== SINGLE-SOURCE-OF-TRUTH THICK HARDCOVER (Page 0 & Last Page) ======================== */
+  .tome-page-shell {
+    position: relative;
     width: 100%; height: 100%;
+    display: flex; align-items: stretch;
+    background: transparent;
+    overflow: visible;
+  }
+  .tome-page-shell.front {
+    filter: drop-shadow(0 28px 34px rgba(0,0,0,0.68));
+  }
+  .tome-page-shell.back {
+    filter: drop-shadow(0 28px 34px rgba(0,0,0,0.68));
+  }
+  /* Fore-edge & tail-edge stacked cream page block baked right onto Cover / Back Cover */
+  .cover-fore-edge {
+    position: absolute; top: 7px; bottom: 7px; right: -16px; width: 16px; z-index: 0;
+    border-radius: 0 3px 3px 0;
+    background:
+      linear-gradient(180deg, rgba(64,48,30,0.28) 0%, transparent 10%, transparent 88%, rgba(48,36,22,0.34) 100%),
+      repeating-linear-gradient(90deg, #efe6d3 0px, #efe6d3 1.4px, #d6c6aa 1.4px, #d6c6aa 2.5px);
+    border-right: 1px solid #b5a382;
+    pointer-events: none;
+  }
+  .cover-tail-edge {
+    position: absolute; left: 32px; right: -15px; bottom: -10px; height: 10px; z-index: 0;
+    background: repeating-linear-gradient(180deg, #ece2cd 0px, #ece2cd 1.5px, #d0c0a2 1.5px, #d0c0a2 2.6px);
+    border-bottom: 1px solid #a99573;
+    transform: skewX(-16deg); transform-origin: top left;
+    pointer-events: none;
+  }
+  .tome-page-shell.back .cover-fore-edge { right: auto; left: -16px; border-radius: 3px 0 0 3px; border-right: 0; border-left: 1px solid #b5a382; }
+  .tome-page-shell.back .cover-tail-edge { left: -15px; right: 32px; transform: skewX(16deg); transform-origin: top right; }
+  /* Hide protruding page-block edges smoothly while flipping/open so boards never clip awkwardly */
+  .book-room:not([data-book-pose="front"]) .tome-page-shell.front .cover-fore-edge,
+  .book-room:not([data-book-pose="front"]) .tome-page-shell.front .cover-tail-edge,
+  .book-room:not([data-book-pose="back"]) .tome-page-shell.back .cover-fore-edge,
+  .book-room:not([data-book-pose="back"]) .tome-page-shell.back .cover-tail-edge {
+    opacity: 0;
+  }
+
+  .cover-spine-strip {
+    width: 34px; flex-shrink: 0; position: relative; z-index: 3;
+    background:
+      linear-gradient(90deg, #0c111b 0%, #223048 28%, #1a2436 58%, #0f1521 88%, #070a10 100%);
+    box-shadow: inset -2px 0 5px rgba(0,0,0,0.65), inset 2px 0 4px rgba(255,235,190,0.08);
+    display: flex; flex-direction: column; justify-content: space-between; padding: 24px 0;
+    border-radius: 5px 0 0 5px;
+  }
+  .tome-page-shell.back .cover-spine-strip {
+    border-radius: 0 5px 5px 0;
+    background: linear-gradient(270deg, #0c111b 0%, #223048 28%, #1a2436 58%, #0f1521 88%, #070a10 100%);
+  }
+  .spine-band {
+    height: 9px; width: 100%;
+    background: linear-gradient(180deg, rgba(255,230,175,0.22) 0%, #1d283b 35%, #0c1018 85%, rgba(255,230,175,0.12) 100%);
+    border-top: 1px solid rgba(216,181,107,0.45);
+    border-bottom: 1px solid rgba(216,181,107,0.38);
+  }
+  .spine-title {
+    writing-mode: vertical-rl; text-orientation: upright;
+    margin: 0 auto; font-family: var(--serif); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.24em; color: rgba(242, 217, 154, 0.8);
+    text-shadow: 0 1px 2px #000;
+  }
+  @media (max-width: 520px) { .cover-spine-strip { width: 24px; } }
+
+  .pf-hard-board {
+    flex: 1; position: relative; z-index: 4;
     background:
       repeating-linear-gradient(45deg, rgba(255,255,255,0.018) 0 2px, transparent 2px 5px),
-      linear-gradient(155deg, #27354d 0%, #1a2436 55%, #111824 100%);
-    color: #f6efe0; padding: 20px; position: relative; overflow: hidden;
+      repeating-linear-gradient(-45deg, rgba(0,0,0,0.09) 0 2px, transparent 2px 5px),
+      linear-gradient(155deg, #27354d 0%, #1a2436 52%, #131a28 100%);
     border: 2px solid #0b1019;
+    box-shadow: inset 4px 0 10px rgba(0,0,0,0.5), inset -2px 2px 6px rgba(255,232,182,0.08);
+    padding: 15px 15px 13px;
+    display: flex; flex-direction: column;
+    color: #f6efe0;
+    border-radius: 0 5px 5px 0;
   }
-  .pf-hard-frame {
-    height: 100%; border: 1.5px solid rgba(216,181,107,0.72);
-    outline: 1px solid rgba(216,181,107,0.3); outline-offset: -6px;
-    padding: 20px 18px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px;
-  }
-  .pf-hard-frame h2 { margin: 0; font-family: var(--serif); font-size: clamp(26px, 4vw, 36px); font-weight: 800; letter-spacing: 0.12em; color: var(--foil-bright); }
-  .pf-hard-frame p { margin: 0; font-family: var(--serif); font-size: 13.5px; color: rgba(242,231,207,0.88); line-height: 1.75; }
-  .pf-hard-btn {
-    padding: 11px 24px; background: linear-gradient(180deg, #b8422b 0%, #8e2d1b 100%);
-    color: #fbf5e6; border: 1.5px solid var(--foil);
-    font-family: var(--serif); font-size: 15px; font-weight: 700; letter-spacing: 0.1em;
-  }
-  .pf-corner-hint { position: absolute; bottom: 10px; right: 14px; font-size: 11px; color: rgba(242,217,154,0.75); }
+  .tome-page-shell.back .pf-hard-board { border-radius: 5px 0 0 5px; }
+  .brass-corner { position: absolute; width: 20px; height: 20px; z-index: 7; pointer-events: none; border-color: var(--foil); border-style: solid; opacity: 0.88; }
+  .bc-tl { top: 6px; left: 6px; border-width: 3px 0 0 3px; }
+  .bc-tr { top: 6px; right: 6px; border-width: 3px 3px 0 0; }
+  .bc-bl { bottom: 6px; left: 6px; border-width: 0 0 3px 3px; }
+  .bc-br { bottom: 6px; right: 6px; border-width: 0 3px 3px 0; }
 
-  /* Opening Spread (pages 1-2 desktop / page 1 mobile) */
+  .cover-foil-frame {
+    position: relative; flex: 1;
+    border: 1.5px solid rgba(216, 181, 107, 0.72);
+    outline: 1px solid rgba(216, 181, 107, 0.34);
+    outline-offset: -5px;
+    padding: 14px 14px 12px;
+    display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: space-between; gap: 8px;
+  }
+  .cover-eyebrow {
+    font-family: var(--serif); font-size: 10.5px; letter-spacing: 0.18em; color: var(--foil);
+    padding: 2px 10px; border-top: 1px solid rgba(216,181,107,0.45); border-bottom: 1px solid rgba(216,181,107,0.45);
+  }
+  .cover-title {
+    margin: 0; font-family: var(--serif); font-weight: 800;
+    font-size: clamp(27px, 4.4vw, 37px); letter-spacing: 0.12em; line-height: 1.15;
+    color: var(--foil-bright);
+    text-shadow: 0 2px 0 #0a0e16, 0 0 18px rgba(216, 181, 107, 0.28);
+  }
+  .cover-sub {
+    margin: 0; font-family: var(--serif); font-size: 12.2px; letter-spacing: 0.05em; line-height: 1.55;
+    color: rgba(242, 231, 207, 0.9);
+  }
+  .cover-art-window {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 185px;
+    background: #141a25;
+    border: 2px solid var(--foil-deep);
+    box-shadow: inset 0 0 0 1px rgba(242,217,154,0.35), 0 8px 18px -8px rgba(0,0,0,0.68);
+    overflow: hidden;
+  }
+  .cover-art-window svg, .cover-art-window img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cover-art-window img { opacity: 0; transition: opacity 0.35s; }
+  .cover-art-window.has-real img { opacity: 1; }
+  .cover-art-window.has-real svg { opacity: 0; }
+  .cover-open-btn {
+    width: 100%; min-height: 46px; padding: 10px 14px;
+    background: linear-gradient(180deg, #b8422b 0%, #8e2d1b 100%);
+    color: #fbf5e6; border: 1.5px solid var(--foil);
+    font-family: var(--serif); font-size: 15.5px; font-weight: 800; letter-spacing: 0.1em;
+    box-shadow: inset 0 1px 0 rgba(255,228,178,0.35), 0 8px 16px -6px rgba(0,0,0,0.58);
+  }
+  .cover-open-btn:hover { background: linear-gradient(180deg, #c64b33 0%, #9b331f 100%); }
+  .cover-magic-btn {
+    width: 100%; min-height: 48px; padding: 11px 14px;
+    background: linear-gradient(180deg, #c99d43 0%, #9c7224 100%);
+    color: #19130c; border: 1.5px solid var(--foil-bright);
+    font-family: var(--serif); font-size: 15.5px; font-weight: 800; letter-spacing: 0.1em;
+    box-shadow: 0 0 22px rgba(216,181,107,0.38), inset 0 1px 0 rgba(255,244,210,0.65);
+  }
+  .cover-folio-mark { font-family: var(--serif); font-size: 10px; letter-spacing: 0.16em; color: rgba(216,181,107,0.75); }
+  .cover-sub-btn {
+    width: 100%; padding: 6px 10px; font-size: 12px; font-weight: 700;
+    background: rgba(255,252,245,0.08); color: var(--foil-bright);
+    border: 1px solid rgba(216,181,107,0.42);
+  }
+
+  /* Companion bar sits cleanly on desk below book ONLY when on Front Cover */
+  .desk-companion {
+    width: min(560px, 100%);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px;
+    padding: 9px 14px;
+    background: rgba(24, 18, 14, 0.78);
+    border: 1px solid rgba(216, 181, 107, 0.28);
+    color: #f0e4cd; font-size: 12px;
+    transition: opacity 0.3s ease;
+  }
+  .book-room:not([data-book-pose="front"]) .desk-companion,
+  .book-room:not([data-book-pose="front"]) .desk-note {
+    display: none;
+  }
+  .desk-avatar-group { display: inline-flex; align-items: center; gap: 7px; }
+  .desk-pill {
+    padding: 4px 11px; font-size: 12px; font-weight: 700;
+    background: rgba(255,252,245,0.08); color: #efe3ca;
+    border: 1px solid rgba(216, 181, 107, 0.36);
+  }
+  .desk-pill[aria-pressed="true"] { background: var(--foil); color: #1a1610; border-color: var(--foil-bright); }
+  .desk-link-btn {
+    padding: 4px 10px; font-size: 12px; font-weight: 700;
+    background: transparent; color: var(--foil-bright);
+    border: 1px solid rgba(216, 181, 107, 0.42);
+  }
+  .desk-note { margin: 0; font-size: 11px; color: rgba(240, 228, 205, 0.66); text-align: center; }
+
+  /* Opening Spread (Prologue + TOC) */
   .pf-prologue {
-    height: 100%; padding: 24px 26px;
+    height: 100%; padding: 24px 24px;
     display: flex; flex-direction: column; justify-content: space-between;
     background: var(--paper); position: relative;
   }
@@ -530,81 +517,59 @@
   .pf-toc-list li span { font-size: 11px; color: var(--ink-mute); white-space: nowrap; }
 
   /* ======================== FULL-BLEED PANORAMIC QUESTION SPREAD ======================== */
-  .pf-pano-half {
-    position: relative; width: 100%; height: 100%; overflow: hidden; background: #262018;
-  }
-  /* Seamless 200%-wide landscape image split cleanly across Left & Right pages! */
-  .pano-img-wrap {
-    position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
-  }
-  .pano-img-wrap svg.pano-svg {
-    position: absolute; top: 0; width: 200%; height: 100%; max-width: none;
-  }
-  .pano-img-wrap img.pano-img {
-    position: absolute; top: 0; width: 200%; height: 100%; max-width: none;
-    object-fit: cover; opacity: 0; transition: opacity 0.32s ease;
-  }
+  .pf-pano-half { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--paper); }
+  .pano-img-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; background: var(--paper); }
+  .pano-img-wrap svg.pano-svg { position: absolute; top: 0; width: 200%; height: 100%; max-width: none; }
+  .pano-img-wrap img.pano-img { position: absolute; top: 0; width: 200%; height: 100%; max-width: none; object-fit: cover; opacity: 0; transition: opacity 0.28s ease; }
   .pano-img-wrap.is-left svg.pano-svg, .pano-img-wrap.is-left img.pano-img { left: 0; }
   .pano-img-wrap.is-right svg.pano-svg, .pano-img-wrap.is-right img.pano-img { left: -100%; }
   .pano-img-wrap.has-real img.pano-img { opacity: 1; }
   .pano-img-wrap.has-real svg.pano-svg { opacity: 0; }
 
-  /* Left full-bleed scenic page subtle chrome */
   .left-scene-ui {
     position: relative; z-index: 2; height: 100%;
     display: flex; flex-direction: column; justify-content: space-between; padding: 14px 16px;
     pointer-events: none;
   }
   .left-ch-ribbon {
-    align-self: flex-start;
-    padding: 5px 12px;
-    background: rgba(251, 246, 236, 0.90);
+    align-self: flex-start; padding: 5px 12px;
+    background: rgba(251, 246, 236, 0.96);
     border-left: 3px solid var(--vermilion);
-    border-top: 1px solid rgba(156,118,50,0.4); border-right: 1px solid rgba(156,118,50,0.4); border-bottom: 1px solid rgba(156,118,50,0.4);
+    border-top: 1px solid rgba(156,118,50,0.42); border-right: 1px solid rgba(156,118,50,0.42); border-bottom: 1px solid rgba(156,118,50,0.42);
     font-family: var(--serif); font-size: 12px; font-weight: 700; color: var(--ink);
     box-shadow: 0 4px 12px -4px rgba(0,0,0,0.28);
   }
-  .left-bottom-bar {
-    display: flex; align-items: flex-end; justify-content: flex-start; gap: 10px;
-  }
+  .left-bottom-bar { display: flex; align-items: flex-end; justify-content: flex-start; gap: 10px; }
   .left-intro-plate {
-    max-width: 88%; padding: 8px 12px;
-    background: rgba(251, 246, 236, 0.92);
+    max-width: 82%; padding: 8px 12px;
+    background: rgba(251, 246, 236, 0.96);
     border: 1px solid rgba(156,118,50,0.45);
     font-family: var(--serif); font-size: 12px; line-height: 1.55; color: var(--ink);
-    box-shadow: 0 6px 16px -6px rgba(0,0,0,0.34);
   }
   .left-folio-pill {
     padding: 3px 9px; font-family: var(--serif); font-size: 10.5px; letter-spacing: 0.1em;
-    color: var(--ink); background: rgba(251,246,236,0.88); border: 1px solid rgba(156,118,50,0.4);
-    white-space: nowrap;
+    color: var(--ink); background: rgba(251,246,236,0.95); border: 1px solid rgba(156,118,50,0.42); white-space: nowrap;
   }
 
-  /* Right panoramic page: crisp high-contrast parchment overlay panel (>16:1 contrast!) */
   .right-overlay-ui {
     position: relative; z-index: 2; height: 100%;
     display: flex; flex-direction: column; justify-content: center; padding: 16px 14px 14px 16px;
   }
   .parchment-panel {
-    background: var(--paper-panel);
+    background: var(--paper-panel); /* 98% opaque to prevent shadow ghosting! */
     border: 1px solid rgba(156, 118, 50, 0.56);
     outline: 1px solid rgba(156, 118, 50, 0.24);
     outline-offset: -5px;
     padding: 15px 15px 12px;
-    box-shadow: 0 14px 28px -12px rgba(15, 10, 5, 0.48);
-    display: flex; flex-direction: column; gap: 9px;
-    max-height: 100%;
+    box-shadow: 0 12px 24px -10px rgba(15, 10, 5, 0.44);
+    display: flex; flex-direction: column; gap: 9px; max-height: 100%;
   }
-  .pf-q-head {
-    display: flex; justify-content: space-between; align-items: baseline;
-    border-bottom: 1px solid rgba(27,22,17,0.18); padding-bottom: 4px;
-  }
+  .pf-q-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid rgba(27,22,17,0.18); padding-bottom: 4px; }
   .pf-q-num { font-family: var(--serif); font-weight: 800; font-size: 20px; color: var(--vermilion); line-height: 1; }
   .pf-q-ch { font-family: var(--serif); font-size: 11px; color: var(--ink-soft); letter-spacing: 0.08em; }
   .pf-q-text {
     margin: 1px 0 4px; font-family: var(--serif); font-weight: 700;
-    font-size: clamp(15.5px, 1.62vw, 17.8px); line-height: 1.5; color: var(--ink);
-    line-break: strict;
+    font-size: clamp(15.5px, 1.62vw, 17.8px); line-height: 1.5; color: var(--ink); line-break: strict;
   }
   .pf-q-text.reading { background: rgba(216,181,107,0.28); border-left: 3px solid var(--foil-deep); padding-left: 8px; }
   .pf-choices { display: flex; flex-direction: column; gap: 7px; }
@@ -631,49 +596,144 @@
     display: flex; justify-content: space-between; font-size: 10.5px; color: var(--ink-mute); font-family: var(--serif); letter-spacing: 0.1em;
   }
 
-  /* Mobile single-page unified layout: HUGE 16:9 top scene + crisp parchment panel below */
-  .pf-mob-unit {
-    height: 100%; display: flex; flex-direction: column; background: var(--paper); overflow: hidden;
-  }
-  .mob-pano-top {
-    position: relative; width: 100%; aspect-ratio: 16 / 9; flex-shrink: 0;
-    background: #262018; overflow: hidden;
-  }
-  .mob-pano-top svg, .mob-pano-top img {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  }
-  .mob-pano-top img { opacity: 0; transition: opacity 0.3s; }
+  /* Mobile single-page unified layout */
+  .pf-mob-unit { height: 100%; display: flex; flex-direction: column; background: var(--paper); overflow: hidden; }
+  .mob-pano-top { position: relative; width: 100%; aspect-ratio: 16 / 9; flex-shrink: 0; background: var(--paper); overflow: hidden; }
+  .mob-pano-top svg, .mob-pano-top img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .mob-pano-top img { opacity: 0; transition: opacity 0.28s; }
   .mob-pano-top.has-real img { opacity: 1; }
   .mob-pano-top.has-real svg { opacity: 0; }
-  .mob-pano-fade {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 28px; z-index: 2;
-    background: linear-gradient(180deg, transparent, var(--paper)); pointer-events: none;
-  }
-  .mob-ch-tag {
-    position: absolute; top: 8px; left: 8px; z-index: 3;
-    padding: 3px 9px; font-family: var(--serif); font-size: 10.5px; font-weight: 700;
-    background: rgba(251,246,236,0.92); color: var(--ink); border-left: 3px solid var(--vermilion);
-  }
-  .mob-body {
-    flex: 1; padding: 6px 14px 10px;
-    display: flex; flex-direction: column; gap: 7px; overflow: hidden;
-  }
+  .mob-pano-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 28px; z-index: 2; background: linear-gradient(180deg, transparent, var(--paper)); pointer-events: none; }
+  .mob-ch-tag { position: absolute; top: 8px; left: 8px; z-index: 3; padding: 3px 9px; font-family: var(--serif); font-size: 10.5px; font-weight: 700; background: rgba(251,246,236,0.96); color: var(--ink); border-left: 3px solid var(--vermilion); }
+  .mob-body { flex: 1; padding: 6px 14px 10px; display: flex; flex-direction: column; gap: 7px; overflow: hidden; }
   .mob-body .pf-foot { margin-top: auto; }
 
   .book-drag-hint {
-    margin-top: 7px; font-size: 11.5px; color: rgba(240, 228, 205, 0.85); text-align: center;
+    margin: 4px 0 0; font-size: 11.5px; color: rgba(240, 228, 205, 0.85); text-align: center;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;
   }
-  .hint-inline-btn {
-    padding: 3px 10px; font-size: 11px; font-weight: 700;
-    background: var(--foil); color: #1a1610; border: 1px solid var(--foil-bright);
-  }
+  .hint-inline-btn { padding: 3px 10px; font-size: 11px; font-weight: 700; background: var(--foil); color: #1a1610; border: 1px solid var(--foil-bright); }
 
   /* Reduced motion fallback reader */
   .reduced-reader {
-    width: 100%; max-width: 680px; background: var(--paper);
-    border: 2px solid var(--cloth); box-shadow: var(--shadow-print);
+    width: min(460px, calc(100vw - 32px)); background: var(--paper);
+    border: 2px solid var(--cloth); box-shadow: var(--shadow-print); overflow: hidden;
+  }
+  .reduced-reader.wide { width: min(620px, calc(100vw - 32px)); }
+  .reduced-reader.cover-only { background: transparent; border: 0; box-shadow: none; overflow: visible; }
+
+  /* ======================== MAGICAL FINALE (Float -> Pages Fly Out -> Paste Together -> Result) ======================== */
+  .finale-overlay {
+    position: fixed; inset: 0; z-index: 480;
+    background: radial-gradient(ellipse at 50% 48%, rgba(48, 38, 28, 0.96) 0%, rgba(16, 12, 9, 0.98) 72%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
     overflow: hidden;
+  }
+  .finale-skip {
+    position: fixed; top: 16px; right: 16px; z-index: 495;
+    padding: 7px 14px; font-size: 12.5px; font-weight: 700;
+    background: rgba(24, 18, 14, 0.86); color: var(--foil-bright);
+    border: 1px solid rgba(216,181,107,0.58);
+  }
+  .finale-stage {
+    position: relative; width: min(520px, 94vw); height: min(520px, 78vh);
+    display: flex; align-items: center; justify-content: center;
+    perspective: 1200px;
+  }
+  .magic-aura {
+    position: absolute; width: 320px; height: 320px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(242,217,154,0.42) 0%, rgba(216,181,107,0.12) 45%, transparent 72%);
+    opacity: 0; transform: scale(0.5);
+    animation: auraPulse 3.6s ease-out forwards;
+    pointer-events: none;
+  }
+  .finale-tome {
+    position: relative; z-index: 2;
+    width: 190px; height: 256px;
+    background: linear-gradient(155deg, #27354d 0%, #151e2e 100%);
+    border: 2px solid var(--foil);
+    border-left: 14px solid #0e141f;
+    border-radius: 4px 7px 7px 4px;
+    box-shadow: 0 24px 48px rgba(0,0,0,0.68), 0 0 28px rgba(216,181,107,0.28);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; padding: 14px;
+    color: var(--foil-bright); font-family: var(--serif);
+    animation: tomeFloatBurst 3.6s cubic-bezier(.22,.72,.28,1) forwards;
+  }
+  .finale-tome strong { font-size: 20px; letter-spacing: 0.12em; }
+  .finale-tome span { font-size: 11px; opacity: 0.82; letter-spacing: 0.16em; }
+
+  /* Assembled parchment destination card where flying pages paste (ペタペタ) */
+  .assemble-board {
+    position: absolute; z-index: 4;
+    width: 240px; height: 310px;
+    background: #f8f2e4; border: 2px solid var(--foil);
+    box-shadow: 0 22px 54px rgba(0,0,0,0.65), 0 0 36px rgba(242,217,154,0.34);
+    opacity: 0; transform: scale(0.75);
+    animation: boardReveal 0.85s ease 1.95s forwards;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18px;
+    color: var(--ink); font-family: var(--serif); gap: 8px;
+  }
+  .assemble-board small { font-size: 11px; letter-spacing: 0.14em; color: var(--vermilion); font-weight: 700; }
+  .assemble-board strong { font-size: 24px; letter-spacing: 0.1em; color: var(--indigo); }
+
+  /* Individual flying + sticking (ペタペタ) pages */
+  .fly-leaf {
+    position: absolute; z-index: 3;
+    width: 96px; height: 126px;
+    background: linear-gradient(160deg, #fffcf4 0%, #ede2ca 100%);
+    border: 1px solid rgba(156,118,50,0.58);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.38);
+    padding: 8px; display: flex; flex-direction: column; justify-content: space-between;
+    font-family: var(--serif); font-size: 10px; color: var(--ink-soft);
+    opacity: 0;
+    animation: leafBurstPaste 1.65s cubic-bezier(.18,.82,.26,1) var(--dl, 0s) forwards;
+    pointer-events: none;
+  }
+  .fly-leaf i { display: block; height: 4px; background: rgba(27,22,17,0.16); border-radius: 1px; }
+  .fly-leaf i.c { width: 72%; background: var(--leaf-c, #a63a24); opacity: 0.65; }
+  .fly-leaf b { font-size: 11px; color: var(--vermilion); }
+
+  .finale-spark {
+    position: absolute; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--foil-bright); box-shadow: 0 0 10px var(--foil);
+    opacity: 0;
+    animation: sparkRise 2.4s ease-out var(--dl, 0s) infinite;
+    pointer-events: none;
+  }
+  .finale-caption {
+    margin-top: 12px; font-family: var(--serif); font-size: 15px; letter-spacing: 0.14em;
+    color: var(--foil-bright); text-align: center;
+  }
+
+  @keyframes auraPulse {
+    0% { opacity: 0; transform: scale(0.45); }
+    26% { opacity: 0.95; transform: scale(1.18); }
+    72% { opacity: 0.85; transform: scale(1.42); }
+    100% { opacity: 1; transform: scale(1.85); }
+  }
+  @keyframes tomeFloatBurst {
+    0% { transform: translateY(28px) scale(0.92); opacity: 1; }
+    24% { transform: translateY(-30px) scale(1.06) rotate(-2deg); opacity: 1; }
+    42% { transform: translateY(-38px) scale(1.12) rotate(2deg); opacity: 1; }
+    60% { transform: translateY(-48px) scale(0.88); opacity: 0.25; }
+    100% { transform: translateY(-56px) scale(0.7); opacity: 0; }
+  }
+  @keyframes leafBurstPaste {
+    0% { opacity: 0; transform: translate(0, 0) scale(0.35) rotate(0deg); }
+    18% { opacity: 1; transform: translate(var(--bx), var(--by)) scale(0.95) rotate(var(--br)); }
+    52% { opacity: 1; transform: translate(calc(var(--bx) * 1.16), calc(var(--by) * 1.08)) scale(1.05) rotate(var(--br)); }
+    82% { opacity: 1; transform: translate(var(--px), var(--py)) scale(1.12) rotate(var(--pr)); }
+    92% { opacity: 1; transform: translate(var(--px), var(--py)) scale(0.96) rotate(var(--pr)); }
+    100% { opacity: 0.96; transform: translate(var(--px), var(--py)) scale(1.0) rotate(var(--pr)); }
+  }
+  @keyframes boardReveal {
+    0% { opacity: 0; transform: scale(0.82); }
+    100% { opacity: 1; transform: scale(1.05); }
+  }
+  @keyframes sparkRise {
+    0% { opacity: 0; transform: translateY(40px) scale(0.4); }
+    35% { opacity: 0.95; }
+    100% { opacity: 0; transform: translateY(-160px) scale(1.2); }
   }
 
   /* ======================== RESULT SCREEN ======================== */
@@ -683,6 +743,8 @@
   .scene-bg-result.has-real img { opacity: 1; }
   .scene-bg-result.has-real svg { opacity: 0; }
   .result-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: rgba(244,239,228,0.82); }
+  .result-enter { animation: resultFadeIn 0.42s ease both; }
+  @keyframes resultFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
   .result-shell {
     position: relative; z-index: 2; max-width: 1160px; margin: 0 auto; padding: 20px 16px 64px;
@@ -740,37 +802,6 @@
   .stats-gender-box { border: 1px dashed var(--rule-strong); padding: 10px 14px; font-size: 12px; color: var(--ink-soft); background: rgba(252,249,242,0.75); }
   .gender-opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 
-  /* ======================== BACK COVER (COLOPHON) ======================== */
-  .back-hall {
-    min-height: calc(100svh - 46px);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 24px 16px 34px; gap: 18px;
-  }
-  .tome-back-face {
-    width: min(460px, calc(100vw - 44px)); min-height: 550px;
-    border-radius: 7px 5px 5px 7px;
-    background:
-      repeating-linear-gradient(45deg, rgba(255,255,255,0.018) 0 2px, transparent 2px 5px),
-      linear-gradient(205deg, #27354d 0%, #1a2436 55%, #111824 100%);
-    border: 2px solid #0b1019;
-    box-shadow: 0 34px 54px -18px rgba(0,0,0,0.78), 10px 18px 26px -14px rgba(0,0,0,0.58);
-    padding: 0; display: flex; align-items: stretch; position: relative;
-  }
-  .tome-back-inner { flex: 1; padding: 20px 18px 20px 22px; display: flex; position: relative; }
-  .tome-back-spine {
-    width: 34px; flex-shrink: 0; border-radius: 0 6px 6px 0;
-    background: linear-gradient(270deg, #0c111b 0%, #223048 26%, #1a2436 58%, #0f1521 88%, #070a10 100%);
-    box-shadow: inset 2px 0 5px rgba(0,0,0,0.65);
-    display: flex; flex-direction: column; justify-content: space-between; padding: 26px 0;
-  }
-  .colophon-box {
-    flex: 1; border: 1.5px solid rgba(216,181,107,0.68); outline: 1px solid rgba(216,181,107,0.3); outline-offset: -6px;
-    padding: 28px 22px; color: #f2e7cf; text-align: center;
-    display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 14px;
-  }
-  .colophon-box h2 { margin: 0; font-family: var(--serif); font-size: 28px; letter-spacing: 0.16em; color: var(--foil-bright); }
-  .colophon-meta { font-family: var(--serif); font-size: 13px; line-height: 1.9; color: rgba(242,231,207,0.84); }
-
   /* Modals & Toast */
   .modal-backdrop { position: fixed; inset: 0; z-index: 500; background: rgba(14,10,6,0.72); display: flex; align-items: center; justify-content: center; padding: 16px; }
   .modal-sheet { width: 100%; max-width: 900px; max-height: 88svh; overflow-y: auto; background: var(--paper); border: 1.5px solid var(--foil-deep); padding: 20px; }
@@ -800,7 +831,7 @@
     <span class="edition">Hardcover Edition</span>
   </button>
   <div class="head-tools">
-    <span class="test-ribbon">V5 TRIAL</span>
+    <span class="test-ribbon">V6 TRIAL</span>
     <button class="icon-btn" id="btn-sound-menu" type="button" aria-expanded="false" aria-controls="sound-popover">
       <span id="sound-icon">🔇</span><span id="sound-label">音 オフ</span>
     </button>
@@ -831,56 +862,10 @@
 </header>
 
 <main>
-  <!-- ==================== 1. CLOSED HARDCOVER (START HERE) ==================== -->
-  <section id="scr-top" class="screen" aria-label="絵本の表紙">
-    <div class="cover-hall">
-      <div class="tome-stage">
-        <div class="tome-3d" id="closed-tome">
-          <div class="tome-back-edge" aria-hidden="true"></div>
-          <div class="tome-tail-edge" aria-hidden="true"></div>
-          <div class="tome-fore-edge" aria-hidden="true"></div>
-
-          <div class="tome-spine" aria-hidden="true">
-            <div class="spine-band"></div>
-            <div class="spine-band"></div>
-            <div class="spine-title">異世界ジョブ診断</div>
-            <div class="spine-band"></div>
-            <div class="spine-band"></div>
-          </div>
-
-          <div class="tome-front">
-            <span class="brass-corner bc-tl" aria-hidden="true"></span>
-            <span class="brass-corner bc-tr" aria-hidden="true"></span>
-            <span class="brass-corner bc-bl" aria-hidden="true"></span>
-            <span class="brass-corner bc-br" aria-hidden="true"></span>
-            <div class="cover-foil-frame">
-              <div class="cover-eyebrow">全30ジョブ・24の見開き物語</div>
-              <h1 class="cover-title">異世界<br>ジョブ診断</h1>
-              <div class="cover-art-window" id="cover-art-win"></div>
-              <p class="cover-sub">もし転生したら、生きたい暮らしから<br>あなたに似合う役目が見つかります。</p>
-              <button class="cover-open-btn" id="btn-start" type="button">表紙をひらいてはじめる →</button>
-              <button class="desk-link-btn" id="btn-resume" type="button" hidden style="width:100%;padding:8px;">つづきから開く</button>
-              <div class="cover-folio-mark">✦ ISEKAI STORYBOOK EDITION ✦</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="desk-companion">
-        <div class="desk-avatar-group">
-          <span>絵の見た目（判定には影響なし）：</span>
-          <div id="top-avatar-tabs" style="display:flex;gap:6px;"></div>
-        </div>
-        <button class="desk-link-btn" id="btn-open-zukan" type="button">30ジョブ図鑑</button>
-      </div>
-      <p class="desk-note">フィクションの診断です。匿名の統計を取っています（個人情報は送信しません）。</p>
-    </div>
-  </section>
-
-  <!-- ==================== 2. OPEN HARDCOVER BOOK (OPENING SPREAD + 24 QUESTIONS) ==================== -->
-  <section id="scr-quiz" class="screen" hidden aria-label="絵本見開き">
-    <div class="book-room">
-      <div class="book-hud">
+  <!-- ==================== UNIFIED BOOK SCREEN (Cover -> Prologue -> Q01..Q24 -> Back Cover) ==================== -->
+  <section id="scr-book" class="screen" aria-label="異世界ジョブ診断 絵本">
+    <div class="book-room" id="book-room" data-book-pose="front">
+      <div class="book-hud" id="book-hud">
         <div class="chapter-ribbon" id="chapter-ribbon">
           <div class="ch-pip" data-ch="1"><strong>第一章</strong><span>最初の朝</span></div>
           <div class="ch-pip" data-ch="2"><strong>第二章</strong><span>町と酒場</span></div>
@@ -890,7 +875,7 @@
         <div class="hud-bar">
           <div class="hud-left">
             <button class="hud-btn dark" id="btn-prev" type="button">← まえの頁へ</button>
-            <button class="hud-btn dark" id="btn-pause-home" type="button">本をとじる</button>
+            <button class="hud-btn dark" id="btn-close-book" type="button">表紙にとじる</button>
           </div>
           <div class="hud-folio" id="hud-folio-label">序章・見開き</div>
           <div class="hud-right">
@@ -899,25 +884,45 @@
         </div>
       </div>
 
-      <div class="open-boards" id="open-boards">
-        <div class="page-stack-l" aria-hidden="true"></div>
-        <div class="flipbook-stage">
-          <div id="flipbook-mount"></div>
+      <div class="book-viewport" id="book-viewport">
+        <div class="flipbook-slide" id="flipbook-slide">
+          <div class="open-boards" id="open-boards">
+            <div class="page-stack-l" aria-hidden="true"></div>
+            <div class="flipbook-stage">
+              <div id="flipbook-mount"></div>
+            </div>
+            <div class="page-stack-r" aria-hidden="true"></div>
+          </div>
         </div>
-        <div class="page-stack-r" aria-hidden="true"></div>
       </div>
 
       <div id="reduced-mount" hidden></div>
 
-      <p class="book-drag-hint" id="drag-hint">ページの角をドラッグしてめくれます。選択肢をタップすると次の見開きへ進みます（自動保存あり）。</p>
+      <!-- Shown cleanly below the closed Front Cover only -->
+      <div class="desk-companion" id="desk-companion">
+        <div class="desk-avatar-group">
+          <span>絵の見た目（判定には影響なし）：</span>
+          <div id="top-avatar-tabs" style="display:flex;gap:6px;"></div>
+        </div>
+        <button class="desk-link-btn" id="btn-open-zukan" type="button">30ジョブ図鑑</button>
+      </div>
+      <p class="desk-note" id="desk-note">フィクションの診断です。匿名の統計を取っています（個人情報は送信しません）。</p>
+      <p class="book-drag-hint" id="drag-hint"></p>
     </div>
   </section>
 
-  <!-- ==================== 3. RESULT SCREEN ==================== -->
+  <!-- ==================== MAGICAL FINALE OVERLAY (Float -> Burst -> Paste -> Result) ==================== -->
+  <section id="scr-finale" class="finale-overlay" hidden aria-label="魔法の結果演出">
+    <button class="finale-skip" id="btn-skip-finale" type="button">スキップして結果を見る →</button>
+    <div class="finale-stage" id="finale-stage"></div>
+    <p class="finale-caption" id="finale-caption">ページがあなたの物語をあつめています…</p>
+  </section>
+
+  <!-- ==================== RESULT SCREEN ==================== -->
   <section id="scr-result" class="screen" hidden aria-label="結果ページ">
     <div class="scene-bg-result" id="bg-result"></div>
     <div class="result-scrim"></div>
-    <div class="result-shell">
+    <div class="result-shell" id="result-shell">
       <div class="result-visual-col">
         <div class="hero-plate-wrap">
           <div class="hero-plate-back"></div>
@@ -991,7 +996,7 @@
         </section>
         <div class="cta-stack">
           <button class="btn-secondary" id="btn-result-zukan" type="button">30ジョブ図鑑を見る（<span id="zukan-count-inline">1</span> / 30 発見）</button>
-          <button class="btn-secondary btn-indigo" id="btn-to-backcover" type="button">裏表紙（奥付）をとじる →</button>
+          <button class="btn-secondary btn-indigo" id="btn-replay-finale" type="button">魔法の演出をもう一度みる ✨</button>
           <button class="btn-secondary" id="btn-restart" type="button">表紙からもう一度あそぶ</button>
         </div>
         <section class="author-block">
@@ -1016,43 +1021,10 @@
       </div>
     </div>
   </section>
-
-  <!-- ==================== 4. BACK COVER (COLOPHON) ==================== -->
-  <section id="scr-back" class="screen" hidden aria-label="裏表紙">
-    <div class="back-hall">
-      <div class="tome-back-face">
-        <div class="tome-back-inner">
-          <span class="brass-corner bc-tl" style="left:6px;" aria-hidden="true"></span>
-          <span class="brass-corner bc-bl" style="left:6px;" aria-hidden="true"></span>
-          <div class="colophon-box">
-            <div class="cover-eyebrow">奥付 ／ おしまい</div>
-            <h2>おわり</h2>
-            <p class="colophon-meta">
-              異世界ジョブ診断<br>
-              全30ジョブ・24の見開き物語<br><br>
-              また別の朝にめくりなおせば、<br>
-              きっと違う暮らしが待っています。
-            </p>
-            <div class="cta-stack" style="width:100%;">
-              <button class="cover-open-btn" id="btn-back-replay" type="button">表紙からもう一度あそぶ</button>
-              <button class="desk-link-btn" id="btn-back-to-result" type="button" style="width:100%;padding:9px;">← 結果の頁にもどる</button>
-            </div>
-            <div class="cover-folio-mark">✦ FINIS ✦</div>
-          </div>
-        </div>
-        <div class="tome-back-spine" aria-hidden="true">
-          <div class="spine-band"></div>
-          <div class="spine-band"></div>
-          <div class="spine-band"></div>
-          <div class="spine-band"></div>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="site-footer">
-  異世界ジョブ診断 v5試作（Hardcover + StPageFlip 2.0.7 / MIT・未公開）／ 匿名の統計を取っています
+  異世界ジョブ診断 v6試作（Hardcover + StPageFlip 2.0.7 / MIT・未公開）／ 匿名の統計を取っています
 </footer>
 
 <div class="modal-backdrop" id="modal-zukan" hidden role="dialog" aria-modal="true" aria-labelledby="zukan-title">
@@ -1090,10 +1062,10 @@
   const FORCE_MOTION_PARAM = /(?:\?|&)motion=on(?:&|$)/.test(location.search);
   let REDUCED = Boolean(OS_REDUCED && !FORCE_MOTION_PARAM);
 
-  const STORE_KEY = 'isekai_job_v5_state';
-  const ZUKAN_KEY = 'isekai_job_v5_zukan';
-  const AVATAR_KEY = 'isekai_job_v5_avatar';
-  const AUDIO_KEY = 'isekai_job_v5_audio';
+  const STORE_KEY = 'isekai_job_v6_state';
+  const ZUKAN_KEY = 'isekai_job_v6_zukan';
+  const AVATAR_KEY = 'isekai_job_v6_avatar';
+  const AUDIO_KEY = 'isekai_job_v6_audio';
 
   const CHAPTER_META = {
     1: { label: '第一章｜異世界へ、最初の朝', intro: '目を開けると、知らない空と風のにおい。あなたの物語がはじまります。', roman: '第一章' },
@@ -1102,6 +1074,7 @@
     4: { label: '第四章｜決着のあと、あなたの望む暮らし', intro: '長い戦いにひと区切り。夜明けの光の中で、本当に望む毎日が浮かびます。', roman: '第四章' }
   };
   const CROP_POS = ['50% 44%', '30% 48%', '70% 46%', '40% 36%', '60% 56%', '50% 30%'];
+  const FLIP_MS = 740;
 
   // ---------------- Pure judge() ----------------
   function computeDenominators(data) {
@@ -1149,11 +1122,12 @@
   window.ISEKAI_JUDGE = judge;
 
   // ---------------- State ----------------
+  // qIndex semantics: -2 = Front Cover (page 0), -1 = Opening Spread, 0..23 = Q01..Q24, 24 = Back Cover
   const state = {
     avatar: loadAvatar(),
     answers: new Array(DATA.questions.length).fill(null),
-    shuffles: [],
-    qIndex: -1, // -1 = opening prologue spread, 0..23 = questions
+    shuffles: DATA.questions.map(q => shuffledOrder(q.choices.length)),
+    qIndex: -2,
     startedAt: 0,
     lastResult: null,
     instanceId: null,
@@ -1166,9 +1140,17 @@
     genderSubmitted: false,
     audio: loadAudio(),
     pageFlip: null,
-    isSpreadMode: null
+    isSpreadMode: null,
+    isFlipping: false,
+    flipUnlockTimer: null,
+    finaleTimers: []
   };
 
+  function shuffledOrder(n) {
+    const arr = Array.from({ length: n }, (_, i) => i);
+    for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+    return arr;
+  }
   function loadAvatar() { try { const v = localStorage.getItem(AVATAR_KEY); if (DATA.meta.avatars.some(a => a.id === v)) return v; } catch {} return DATA.meta.avatars[0].id; }
   function saveAvatar(id) { state.avatar = id; try { localStorage.setItem(AVATAR_KEY, id); } catch {} }
   function loadAudio() {
@@ -1178,13 +1160,16 @@
   function saveAudio() { try { localStorage.setItem(AUDIO_KEY, JSON.stringify(state.audio)); } catch {} }
   function loadZukan() { try { return new Set(JSON.parse(localStorage.getItem(ZUKAN_KEY) || '[]')); } catch { return new Set(); } }
   function markZukan(id) { const s = loadZukan(); s.add(id); try { localStorage.setItem(ZUKAN_KEY, JSON.stringify([...s])); } catch {} return s; }
-  function saveProgress() { try { localStorage.setItem(STORE_KEY, JSON.stringify({ version: DATA.meta.version, answers: state.answers, shuffles: state.shuffles, qIndex: Math.max(0, state.qIndex), startedAt: state.startedAt })); } catch {} }
+  function saveProgress() {
+    if (state.qIndex < 0 || state.qIndex >= DATA.questions.length) return;
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({ version: DATA.meta.version, answers: state.answers, shuffles: state.shuffles, qIndex: state.qIndex, startedAt: state.startedAt })); } catch {}
+  }
   function loadProgress() {
     try { const o = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); if (!o || o.version !== DATA.meta.version || !Array.isArray(o.answers) || o.answers.length !== DATA.questions.length) return null; return o; } catch { return null; }
   }
   function clearProgress() { try { localStorage.removeItem(STORE_KEY); } catch {} }
 
-  // ---------------- Scene SVG Fallbacks (16:9 panoramic, ZERO duplicate gradient IDs!) ----------------
+  // ---------------- Scene SVG Fallbacks (NO <defs> duplicate IDs!) ----------------
   function makePanoSvg(key) {
     const map = {
       cover: `<svg class="pano-svg" style="background:linear-gradient(135deg,#1d2d44 0%,#35526b 55%,#5e7076 100%);" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><circle cx="1140" cy="240" r="130" fill="#f0d797" opacity="0.58"/><path d="M0,560 Q320,410 720,520 T1600,480 L1600,900 L0,900 Z" fill="#2c444d"/><path d="M0,690 Q460,570 960,670 T1600,620 L1600,900 L0,900 Z" fill="#1c2a33"/><g fill="#f0d797" opacity="0.65"><circle cx="330" cy="180" r="4"/><circle cx="520" cy="140" r="3"/><circle cx="880" cy="190" r="3.5"/><circle cx="1310" cy="120" r="4"/></g><path d="M220,660 L220,380 L280,310 L340,380 L340,660 Z" fill="#1a2232" opacity="0.88"/><rect x="265" y="420" width="30" height="44" rx="14" fill="#f2cd7c" opacity="0.9"/></svg>`,
@@ -1197,17 +1182,17 @@
     return map[key] || map["1"];
   }
 
-  // ---------------- Smart Scene Loader (q01..q24 -> chapter fallback -> SVG; sliding window!) ----------------
+  // ---------------- Smart Scene Loader ----------------
   const SceneLoader = (() => {
-    const status = new Map(); // url -> 'ok' | 'err' | 'loading'
+    const status = new Map();
     const fallbackCh = ch => (DATA.meta.chapterBackgrounds && DATA.meta.chapterBackgrounds[String(ch)]) || '';
     const slotUrl = qi => (DATA.meta.sceneSlots && DATA.meta.sceneSlots[String(qi + 1).padStart(2, '0')]) || '';
     const coverCandidates = () => [DATA.meta.chapterBackgrounds.cover, DATA.meta.chapterBackgrounds.top].filter(Boolean);
 
-    function loadWithFallback(candidates, onOk, onAllFail) {
+    function loadWithFallback(candidates, onOk) {
       let idx = 0;
       const tryNext = () => {
-        if (idx >= candidates.length) { if (onAllFail) onAllFail(); return; }
+        if (idx >= candidates.length) return;
         const url = candidates[idx++];
         const st = status.get(url);
         if (st === 'err') { tryNext(); return; }
@@ -1219,7 +1204,6 @@
       };
       tryNext();
     }
-
     function applyToWraps(qi) {
       const q = DATA.questions[qi]; if (!q) return;
       const wraps = document.querySelectorAll(`[data-scene-q="${qi}"]`);
@@ -1236,36 +1220,24 @@
         });
       });
     }
-
-    // Sliding window: load current question + 1 behind + 2 ahead only
     function ensureWindow(qi) {
-      const lo = Math.max(0, qi - 1);
-      const hi = Math.min(DATA.questions.length - 1, qi + 2);
+      const lo = Math.max(0, qi - 1), hi = Math.min(DATA.questions.length - 1, qi + 2);
       for (let i = lo; i <= hi; i++) applyToWraps(i);
     }
-
     function applyCover(box) {
       box.innerHTML = `${makePanoSvg('cover')}<img alt="">`;
       const im = box.querySelector('img');
-      loadWithFallback(coverCandidates(), (url) => {
-        im.src = url;
-        box.classList.add('has-real');
-      });
+      loadWithFallback(coverCandidates(), (url) => { im.src = url; box.classList.add('has-real'); });
     }
-
     function applyResultBg(box) {
       box.innerHTML = `${makePanoSvg('result')}<img alt="">`;
       const im = box.querySelector('img');
-      loadWithFallback([DATA.meta.chapterBackgrounds.result].filter(Boolean), (url) => {
-        im.src = url;
-        box.classList.add('has-real');
-      });
+      loadWithFallback([DATA.meta.chapterBackgrounds.result].filter(Boolean), (url) => { im.src = url; box.classList.add('has-real'); });
     }
-
-    return { ensureWindow, applyCover, applyResultBg, applyToWraps };
+    return { ensureWindow, applyCover, applyResultBg };
   })();
 
-  // ---------------- MP3-Ready NarrationEngine (TTS = placeholder only) ----------------
+  // ---------------- MP3-Ready NarrationEngine ----------------
   const NarrationEngine = (() => {
     const cfg = DATA.meta.audio || { mode: 'tts_placeholder', basePath: 'assets/audio/', enableTtsFallback: true };
     let seq = 0, active = false, currentAudio = null, jaVoice = null;
@@ -1280,10 +1252,8 @@
     const pad2 = n => String(n).padStart(2, '0');
     const clearHL = () => document.querySelectorAll('.reading').forEach(el => el.classList.remove('reading'));
     function syncBtns() {
-      const qb = document.getElementById('btn-read-q');
-      const rb = document.getElementById('btn-read-result');
-      const onQ = !document.getElementById('scr-quiz').hidden;
-      const onR = !document.getElementById('scr-result').hidden;
+      const qb = document.getElementById('btn-read-q'), rb = document.getElementById('btn-read-result');
+      const onQ = !document.getElementById('scr-book').hidden, onR = !document.getElementById('scr-result').hidden;
       if (qb) { qb.classList.toggle('speaking', active && onQ); qb.textContent = (active && onQ) ? '■ 停止' : '▶ この頁を読む'; }
       if (rb) { rb.classList.toggle('speaking', active && onR); rb.textContent = (active && onR) ? '■ 停止' : '▶ 結果を読む'; }
     }
@@ -1323,15 +1293,13 @@
       step();
     }
     function playQuestion(qi) {
-      if (qi < 0) return;
+      if (qi < 0 || qi >= DATA.questions.length) return;
       const q = DATA.questions[qi], nn = pad2(qi + 1), base = cfg.basePath || 'assets/audio/';
-      const root = document.querySelector(`[data-qidx="${qi}"]`);
-      const items = [];
+      const root = document.querySelector(`[data-qidx="${qi}"]`), items = [];
       if (q.chapterTitle) items.push({ mp3: `${base}ch${q.chapter}_intro.mp3`, text: `${q.chapterTitle.replace('｜', '。')} ${q.chapterIntro || ''}`, pause: 240 });
       items.push({ mp3: `${base}q${nn}.mp3`, text: q.text, el: root ? root.querySelector('.pf-q-text') : null, pause: 240 });
-      const btns = root ? root.querySelectorAll('.choice-slip') : [];
-      const keys = ['a', 'b', 'c', 'd'], labels = ['A', 'B', 'C', 'D'];
-      btns.forEach((b, idx) => { items.push({ mp3: `${base}q${nn}_${keys[idx]}.mp3`, text: `${labels[idx]}。${b.querySelector('.c-txt').textContent}`, el: b, pause: 180 }); });
+      const btns = root ? root.querySelectorAll('.choice-slip') : [], keys = ['a', 'b', 'c', 'd'], labels = ['A', 'B', 'C', 'D'];
+      btns.forEach((b, idx) => items.push({ mp3: `${base}q${nn}_${keys[idx]}.mp3`, text: `${labels[idx]}。${b.querySelector('.c-txt').textContent}`, el: b, pause: 180 }));
       playQueue(items);
     }
     function playResult(mj, sj) {
@@ -1341,26 +1309,36 @@
     return { playQuestion, playResult, stop, setLiveVolume: v => { if (currentAudio) currentAudio.volume = Math.max(0, Math.min(1, v)); }, syncBtns, isActive: () => active };
   })();
 
-  // ---------------- Paper Flip SFX ----------------
+  // ---------------- SFX (Flip + Magical Paste 'Peta!') ----------------
   let audioCtx = null;
-  function playSfx(kind) {
-    if (!state.audio.sfxOn || state.audio.vol <= 0) return;
+  function ensureAudioCtx() {
+    if (!state.audio.sfxOn || state.audio.vol <= 0) return null;
     if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (!audioCtx) return;
-    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-    const gM = (state.audio.vol / 100) * 0.16, now = audioCtx.currentTime;
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
+  function playSfx(kind) {
+    const ctx = ensureAudioCtx(); if (!ctx) return;
+    const gM = (state.audio.vol / 100) * 0.16, now = ctx.currentTime;
     if (kind === 'flip') {
-      const len = Math.floor(audioCtx.sampleRate * 0.22), buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate), d = buf.getChannelData(0);
+      const len = Math.floor(ctx.sampleRate * 0.22), buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
       for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(Math.sin((i / len) * Math.PI), 1.4) * 0.9;
-      const src = audioCtx.createBufferSource(); src.buffer = buf;
-      const flt = audioCtx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.setValueAtTime(1050, now); flt.frequency.exponentialRampToValueAtTime(2100, now + 0.18);
-      const g = audioCtx.createGain(); g.gain.setValueAtTime(gM * 0.9, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-      src.connect(flt).connect(g).connect(audioCtx.destination); src.start(now);
+      const src = ctx.createBufferSource(); src.buffer = buf;
+      const flt = ctx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.setValueAtTime(1050, now); flt.frequency.exponentialRampToValueAtTime(2100, now + 0.18);
+      const g = ctx.createGain(); g.gain.setValueAtTime(gM * 0.9, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      src.connect(flt).connect(g).connect(ctx.destination); src.start(now);
+    } else if (kind === 'peta') {
+      const len = Math.floor(ctx.sampleRate * 0.06), buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.28));
+      const src = ctx.createBufferSource(); src.buffer = buf;
+      const flt = ctx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.setValueAtTime(750, now);
+      const g = ctx.createGain(); g.gain.setValueAtTime(gM * 0.55, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+      src.connect(flt).connect(g).connect(ctx.destination); src.start(now);
     } else if (kind === 'finish') {
       [523.25, 659.25, 783.99].forEach((f, idx) => {
-        const o = audioCtx.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(f, now + idx * 0.08);
-        const g = audioCtx.createGain(); g.gain.setValueAtTime(0.001, now + idx * 0.08); g.gain.linearRampToValueAtTime(gM * 0.45, now + idx * 0.08 + 0.02); g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.56);
-        o.connect(g).connect(audioCtx.destination); o.start(now + idx * 0.08); o.stop(now + idx * 0.08 + 0.6);
+        const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(f, now + idx * 0.08);
+        const g = ctx.createGain(); g.gain.setValueAtTime(0.001, now + idx * 0.08); g.gain.linearRampToValueAtTime(gM * 0.45, now + idx * 0.08 + 0.02); g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.56);
+        o.connect(g).connect(ctx.destination); o.start(now + idx * 0.08); o.stop(now + idx * 0.08 + 0.6);
       });
     }
   }
@@ -1372,7 +1350,7 @@
     try { fetch(DATA.meta.statsEndpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' }, body: new URLSearchParams(payload).toString(), keepalive: true }).catch(() => {}); } catch {}
   }
   function sendGA(name, params) {
-    const p = Object.assign({ diagnosis_id: DATA.meta.id, quiz_version: 'v5-trial' }, params || {});
+    const p = Object.assign({ diagnosis_id: DATA.meta.id, quiz_version: 'v6-trial' }, params || {});
     if (IS_TEST) { console.debug('[TEST ga4]', name, p); return; }
     try { if (typeof window.gtag === 'function') window.gtag('event', name, p); } catch {}
   }
@@ -1383,7 +1361,7 @@
     sendGA(name, { result_type: jobId, channel });
   }
 
-  // ---------------- Art Plate Renderer (Result / Zukan) ----------------
+  // ---------------- Art Plate Renderer ----------------
   function jobImagePath(jobId, av) { return `${DATA.meta.assetBase}${av || state.avatar}/${jobId}.jpg`; }
   function buildMotifSvg(group, p0, p1) {
     const m = {
@@ -1394,7 +1372,7 @@
       nature:    `<path d="M0,70 Q32,48 64,66 T100,58 L100,100 L0,100 Z" fill="${p1}" opacity="0.28"/>`,
       shadow:    `<polygon points="50,12 92,84 8,84" fill="${p1}" opacity="0.2"/><circle cx="50" cy="40" r="21" fill="none" stroke="#f0d99e" stroke-width="1.2" opacity="0.45"/>`
     };
-    return `<svg class="motif" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gm-${p0.slice(1)}-${p1.slice(1)}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${p0}"/><stop offset="100%" stop-color="${p1}" stop-opacity="0.72"/></linearGradient></defs><rect width="100" height="100" fill="url(#gm-${p0.slice(1)}-${p1.slice(1)})"/>${m[group] || ''}</svg>`;
+    return `<svg class="motif" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" style="background:linear-gradient(135deg,${p0},${p1});">${m[group] || ''}</svg>`;
   }
   function renderArtPlate(el, job, opts = {}) {
     const [p0, p1] = job.palette || ['#26466D', '#B8432E'], grp = GROUP_MAP[job.group], compact = Boolean(opts.compact), av = opts.avatar || state.avatar;
@@ -1419,15 +1397,175 @@
 
   function showScreen(id) {
     NarrationEngine.stop();
-    ['scr-top', 'scr-quiz', 'scr-result', 'scr-back'].forEach(sid => { document.getElementById(sid).hidden = sid !== id; });
+    ['scr-book', 'scr-finale', 'scr-result'].forEach(sid => { document.getElementById(sid).hidden = sid !== id; });
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
-  function stopBubble(el) {
-    ['mousedown', 'touchstart', 'pointerdown'].forEach(evt => el.addEventListener(evt, e => e.stopPropagation(), { passive: true }));
+  // Safe Flip Lock (prevents double-click / mid-flip glitches)
+  function setSettledOpen(on) {
+    document.getElementById('book-room').classList.toggle('is-settled-open', Boolean(on));
+  }
+  function lockFlip(ms = FLIP_MS + 100, isCoverTransition = false) {
+    state.isFlipping = true;
+    if (isCoverTransition) setSettledOpen(false);
+    clearTimeout(state.flipUnlockTimer);
+    state.flipUnlockTimer = setTimeout(() => {
+      state.isFlipping = false;
+      setSettledOpen(state.qIndex >= -1 && state.qIndex < DATA.questions.length);
+    }, ms);
+  }
+  function unlockFlip() {
+    clearTimeout(state.flipUnlockTimer);
+    state.isFlipping = false;
+    if (state.qIndex >= -1 && state.qIndex < DATA.questions.length) setSettledOpen(true);
   }
 
-  // ---------------- Build StPageFlip Pages ----------------
+  // Pose helper controls centering & exterior spine/edge visibility
+  function setBookPose(pose) {
+    document.getElementById('book-room').dataset.bookPose = pose;
+  }
+
+  // ---------------- Build Single-Source-of-Truth Book Pages ----------------
+  // Desktop (52 pages, 0..51): 0=FrontCover(hard), [1,2]=Opening, [3,4]=Q01 ... [49,50]=Q24, 51=BackCover(hard)
+  // Mobile  (27 pages, 0..26): 0=FrontCover(hard), 1=Opening, 2=Q01 ... 25=Q24, 26=BackCover(hard)
+  function qFromPage(pIdx, isSpread) {
+    if (pIdx <= 0) return -2;
+    if (isSpread) {
+      if (pIdx <= 2) return -1;
+      if (pIdx >= 51) return 24;
+      return Math.floor((pIdx - 3) / 2);
+    }
+    if (pIdx === 1) return -1;
+    if (pIdx >= 26) return 24;
+    return pIdx - 2;
+  }
+  function pageForQ(qi, isSpread) {
+    if (qi <= -2) return 0;
+    if (qi === -1) return 1;
+    if (qi >= DATA.questions.length) return isSpread ? 51 : 26;
+    return isSpread ? (3 + qi * 2) : (2 + qi);
+  }
+
+  function makeHardFrontCoverEl() {
+    const shell = document.createElement('div'); shell.className = 'tome-page-shell front';
+    shell.innerHTML = `
+      <div class="cover-fore-edge" aria-hidden="true"></div>
+      <div class="cover-tail-edge" aria-hidden="true"></div>
+      <div class="cover-spine-strip" aria-hidden="true">
+        <div class="spine-band"></div><div class="spine-band"></div>
+        <div class="spine-title">異世界ジョブ診断</div>
+        <div class="spine-band"></div><div class="spine-band"></div>
+      </div>
+      <div class="pf-hard-board">
+        <span class="brass-corner bc-tl" aria-hidden="true"></span>
+        <span class="brass-corner bc-tr" aria-hidden="true"></span>
+        <span class="brass-corner bc-bl" aria-hidden="true"></span>
+        <span class="brass-corner bc-br" aria-hidden="true"></span>
+        <div class="cover-foil-frame">
+          <div class="cover-eyebrow">全30ジョブ・24の見開き物語</div>
+          <h1 class="cover-title">異世界<br>ジョブ診断</h1>
+          <div class="cover-art-window" data-cover-art="1"></div>
+          <p class="cover-sub">もし転生したら、生きたい暮らしから<br>あなたに似合う役目が見つかります。</p>
+          <button class="cover-open-btn" type="button" data-action="open-cover">表紙をひらいてはじめる →</button>
+          <button class="cover-sub-btn" type="button" data-action="resume-cover" hidden>つづきから開く</button>
+          <div class="cover-folio-mark">✦ ISEKAI STORYBOOK EDITION ✦</div>
+        </div>
+      </div>`;
+    SceneLoader.applyCover(shell.querySelector('[data-cover-art]'));
+
+    const openBtn = shell.querySelector('[data-action="open-cover"]');
+    openBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (state.isFlipping) return;
+      state.answers = new Array(DATA.questions.length).fill(null);
+      state.shuffles = DATA.questions.map(q => shuffledOrder(q.choices.length));
+      state.startedAt = Date.now(); state.lastResult = null;
+      state.completeSent = false; state.shareFirstSent = false; state.followShownForInstance = false; state.genderSubmitted = false;
+      sendGA('quiz_start', { avatar_choice: state.avatar });
+      playSfx('flip');
+      if (REDUCED || !state.pageFlip) { renderReducedPage(-1); return; }
+      lockFlip(FLIP_MS + 100, true);
+      setBookPose('open');
+      state.pageFlip.flipNext('top');
+    });
+
+    const resBtn = shell.querySelector('[data-action="resume-cover"]');
+    resBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (state.isFlipping) return;
+      const saved = loadProgress(); if (!saved) { openBtn.click(); return; }
+      state.answers = saved.answers;
+      state.shuffles = (Array.isArray(saved.shuffles) && saved.shuffles.length === DATA.questions.length) ? saved.shuffles : DATA.questions.map(q => shuffledOrder(q.choices.length));
+      const targetQ = Math.max(0, Math.min(DATA.questions.length - 1, Number(saved.qIndex || 0)));
+      state.startedAt = saved.startedAt || Date.now();
+      sendGA('quiz_resume', { step: targetQ + 1 });
+      playSfx('flip');
+      if (REDUCED || !state.pageFlip) { renderReducedPage(targetQ); return; }
+      // Rebuild choices order in DOM? Jump smoothly directly to saved page!
+      buildBook(targetQ);
+    });
+    return shell;
+  }
+
+  function syncResumeBtns() {
+    const saved = loadProgress();
+    const hasSaved = saved && saved.answers.some(a => a !== null);
+    document.querySelectorAll('[data-action="resume-cover"]').forEach(b => {
+      if (hasSaved) {
+        const nextP = Math.min(DATA.questions.length, saved.answers.filter(a => a !== null).length + 1);
+        b.textContent = `つづきから開く（${nextP}頁目から）`;
+        b.hidden = false;
+      } else {
+        b.hidden = true;
+      }
+    });
+  }
+
+  function makeHardBackCoverEl() {
+    const shell = document.createElement('div'); shell.className = 'tome-page-shell back';
+    shell.innerHTML = `
+      <div class="cover-fore-edge" aria-hidden="true"></div>
+      <div class="cover-tail-edge" aria-hidden="true"></div>
+      <div class="pf-hard-board">
+        <span class="brass-corner bc-tl" aria-hidden="true"></span>
+        <span class="brass-corner bc-tr" aria-hidden="true"></span>
+        <span class="brass-corner bc-bl" aria-hidden="true"></span>
+        <span class="brass-corner bc-br" aria-hidden="true"></span>
+        <div class="cover-foil-frame">
+          <div class="cover-eyebrow">奥付 ／ おしまい</div>
+          <h2 class="cover-title">おわり</h2>
+          <p class="cover-sub" data-back-msg>全24の見開きをめくり終えました。<br>これから散らばった記憶の頁が集まり、<br>あなたに似合うジョブが浮かびます。</p>
+          <button class="cover-magic-btn" type="button" data-action="trigger-finale">結果の頁を呼び出す ✨</button>
+          <button class="cover-sub-btn" type="button" data-action="back-to-q24">← まえの頁（Q.24）にもどる</button>
+          <div class="cover-folio-mark">✦ FINIS ✦</div>
+        </div>
+      </div>
+      <div class="cover-spine-strip" aria-hidden="true">
+        <div class="spine-band"></div><div class="spine-band"></div>
+        <div class="spine-title">異世界ジョブ診断</div>
+        <div class="spine-band"></div><div class="spine-band"></div>
+      </div>`;
+
+    shell.querySelector('[data-action="trigger-finale"]').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const miss = state.answers.findIndex(a => a === null);
+      if (miss !== -1) {
+        if (REDUCED || !state.pageFlip) renderReducedPage(miss);
+        else { lockFlip(); setBookPose('open'); state.pageFlip.flip(pageForQ(miss, state.isSpreadMode), 'bottom'); }
+        return;
+      }
+      runMagicalFinale();
+    });
+    shell.querySelector('[data-action="back-to-q24"]').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (state.isFlipping) return;
+      playSfx('flip');
+      if (REDUCED || !state.pageFlip) renderReducedPage(DATA.questions.length - 1);
+      else { lockFlip(); setBookPose('open'); state.pageFlip.flipPrev('bottom'); }
+    });
+    return shell;
+  }
+
   function makeOpeningLeftEl() {
     const el = document.createElement('div'); el.className = 'pf-prologue';
     el.innerHTML = `<div class="pf-exlibris">
@@ -1440,7 +1578,6 @@
     <div class="pf-foot"><span>EX LIBRIS</span><span>— 序 —</span></div>`;
     return el;
   }
-
   function makeOpeningRightEl() {
     const el = document.createElement('div'); el.className = 'pf-prologue';
     const top = document.createElement('div');
@@ -1454,11 +1591,12 @@
       </ul>`;
     const bot = document.createElement('div'); bot.style.cssText = 'display:flex;flex-direction:column;gap:10px;';
     const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn-primary'; btn.textContent = '第一章をめくる →';
-    stopBubble(btn);
     btn.addEventListener('click', e => {
       e.stopPropagation();
-      if (state.pageFlip) state.pageFlip.flipNext('bottom');
-      else renderReducedPage(0);
+      if (state.isFlipping) return;
+      playSfx('flip');
+      if (REDUCED || !state.pageFlip) renderReducedPage(0);
+      else { lockFlip(); setBookPose('open'); state.pageFlip.flipNext('bottom'); }
     });
     bot.appendChild(btn);
     bot.insertAdjacentHTML('beforeend', `<div class="pf-foot"><span>目次</span><span>— 1 —</span></div>`);
@@ -1470,10 +1608,7 @@
     const q = DATA.questions[qi], cm = CHAPTER_META[q.chapter];
     const el = document.createElement('div'); el.className = 'pf-pano-half';
     el.innerHTML = `
-      <div class="pano-img-wrap is-left" data-scene-q="${qi}">
-        ${makePanoSvg(String(q.chapter))}
-        <img class="pano-img" alt="">
-      </div>
+      <div class="pano-img-wrap is-left" data-scene-q="${qi}">${makePanoSvg(String(q.chapter))}<img class="pano-img" alt=""></div>
       <div class="left-scene-ui">
         <div class="left-ch-ribbon">${cm.label}</div>
         <div class="left-bottom-bar">
@@ -1483,24 +1618,19 @@
       </div>`;
     return el;
   }
-
   function makeRightPanoQuestionEl(qi) {
     const q = DATA.questions[qi], cm = CHAPTER_META[q.chapter];
     const el = document.createElement('div'); el.className = 'pf-pano-half'; el.dataset.qidx = String(qi);
     el.innerHTML = `<div class="pano-img-wrap is-right" data-scene-q="${qi}">${makePanoSvg(String(q.chapter))}<img class="pano-img" alt=""></div>`;
     const ui = document.createElement('div'); ui.className = 'right-overlay-ui';
     const panel = document.createElement('div'); panel.className = 'parchment-panel';
-    panel.innerHTML = `
-      <div class="pf-q-head"><span class="pf-q-num">Q.${String(qi + 1).padStart(2, '0')}</span><span class="pf-q-ch">${cm.roman}</span></div>
-      <h2 class="pf-q-text">${q.text}</h2>`;
+    panel.innerHTML = `<div class="pf-q-head"><span class="pf-q-num">Q.${String(qi + 1).padStart(2, '0')}</span><span class="pf-q-ch">${cm.roman}</span></div><h2 class="pf-q-text">${q.text}</h2>`;
     const list = document.createElement('div'); list.className = 'pf-choices';
     const order = state.shuffles[qi] || [0, 1, 2, 3], keys = ['A', 'B', 'C', 'D'];
     order.forEach((canonIdx, pos) => {
-      const c = q.choices[canonIdx];
-      const b = document.createElement('button'); b.type = 'button';
-      b.className = 'choice-slip' + (state.answers[qi] === canonIdx ? ' selected' : '');
+      const c = q.choices[canonIdx], b = document.createElement('button');
+      b.type = 'button'; b.className = 'choice-slip' + (state.answers[qi] === canonIdx ? ' selected' : '');
       b.innerHTML = `<span class="choice-key">${keys[pos]}</span><span class="c-txt">${c.text}</span><span class="choice-check">✓</span>`;
-      stopBubble(b);
       b.addEventListener('click', e => { e.stopPropagation(); selectAnswer(qi, canonIdx, list, b); });
       list.appendChild(b);
     });
@@ -1509,29 +1639,18 @@
     ui.appendChild(panel); el.appendChild(ui);
     return el;
   }
-
   function makeMobileUnitEl(qi) {
     const q = DATA.questions[qi], cm = CHAPTER_META[q.chapter];
     const el = document.createElement('div'); el.className = 'pf-mob-unit'; el.dataset.qidx = String(qi);
-    el.innerHTML = `
-      <div class="mob-pano-top" data-scene-q="${qi}">
-        ${makePanoSvg(String(q.chapter))}
-        <img alt="">
-        <span class="mob-ch-tag">${cm.label}</span>
-        <div class="mob-pano-fade"></div>
-      </div>`;
+    el.innerHTML = `<div class="mob-pano-top" data-scene-q="${qi}">${makePanoSvg(String(q.chapter))}<img alt=""><span class="mob-ch-tag">${cm.label}</span><div class="mob-pano-fade"></div></div>`;
     const body = document.createElement('div'); body.className = 'mob-body';
-    body.innerHTML = `
-      <div class="pf-q-head"><span class="pf-q-num">Q.${String(qi + 1).padStart(2, '0')}</span><span class="pf-q-ch">${cm.roman}</span></div>
-      <h2 class="pf-q-text">${q.text}</h2>`;
+    body.innerHTML = `<div class="pf-q-head"><span class="pf-q-num">Q.${String(qi + 1).padStart(2, '0')}</span><span class="pf-q-ch">${cm.roman}</span></div><h2 class="pf-q-text">${q.text}</h2>`;
     const list = document.createElement('div'); list.className = 'pf-choices';
     const order = state.shuffles[qi] || [0, 1, 2, 3], keys = ['A', 'B', 'C', 'D'];
     order.forEach((canonIdx, pos) => {
-      const c = q.choices[canonIdx];
-      const b = document.createElement('button'); b.type = 'button';
-      b.className = 'choice-slip' + (state.answers[qi] === canonIdx ? ' selected' : '');
+      const c = q.choices[canonIdx], b = document.createElement('button');
+      b.type = 'button'; b.className = 'choice-slip' + (state.answers[qi] === canonIdx ? ' selected' : '');
       b.innerHTML = `<span class="choice-key">${keys[pos]}</span><span class="c-txt">${c.text}</span><span class="choice-check">✓</span>`;
-      stopBubble(b);
       b.addEventListener('click', e => { e.stopPropagation(); selectAnswer(qi, canonIdx, list, b); });
       list.appendChild(b);
     });
@@ -1541,80 +1660,29 @@
     return el;
   }
 
-  function makeHardFrontCoverEl() {
-    const c = document.createElement('div'); c.className = 'pf-hard-cover';
-    c.innerHTML = `<div class="pf-hard-frame"><span class="stamp gold">✦ ISEKAI STORYBOOK ✦</span><h2>異世界<br>ジョブ診断</h2><p>24の見開きをめくり、<br>あなたに似合う暮らしを見つけましょう。</p></div><div class="pf-corner-hint">角をドラッグして開く ↗</div>`;
-    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'pf-hard-btn'; btn.textContent = '表紙をひらく →';
-    stopBubble(btn);
-    btn.addEventListener('click', e => { e.stopPropagation(); if (state.pageFlip) state.pageFlip.flipNext('bottom'); });
-    c.querySelector('.pf-hard-frame').appendChild(btn);
-    return c;
-  }
-
-  function makeClosingPageEl(isLeft) {
-    if (isLeft) {
-      const el = document.createElement('div'); el.className = 'pf-pano-half';
-      el.innerHTML = `<div class="pano-img-wrap is-left" data-scene-q="23">${makePanoSvg('4')}<img class="pano-img" alt=""></div>`;
-      return el;
-    }
-    const el = document.createElement('div'); el.className = 'pf-prologue';
-    const box = document.createElement('div'); box.className = 'pf-exlibris';
-    box.innerHTML = `<span class="stamp indigo" style="align-self:center;">結び</span><h2>すべての頁を読み終えました</h2><p id="closing-msg">あなたの転生ジョブがまとまりました。</p>`;
-    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn-primary'; btn.id = 'btn-reveal-result'; btn.textContent = '結果の頁をひらく →';
-    stopBubble(btn);
-    btn.addEventListener('click', e => { e.stopPropagation(); tryFinishFromClosing(); });
-    box.appendChild(btn); el.appendChild(box);
-    el.insertAdjacentHTML('beforeend', `<div class="pf-foot"><span>FINALE</span><span>— 終 —</span></div>`);
-    return el;
-  }
-
-  function makeHardBackCoverEl() {
-    const c = document.createElement('div'); c.className = 'pf-hard-cover';
-    c.innerHTML = `<div class="pf-hard-frame"><span class="stamp gold">奥付</span><h2>おわり</h2><p>また別の日にひらけば、<br>ちがう異世界の朝が待っています。</p></div>`;
-    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'pf-hard-btn'; btn.textContent = '結果を見る →';
-    stopBubble(btn);
-    btn.addEventListener('click', e => { e.stopPropagation(); tryFinishFromClosing(); });
-    c.querySelector('.pf-hard-frame').appendChild(btn);
-    return c;
-  }
-
-  // Page index mapping (EXACT parity: Cover -> Opening -> Q01..Q24 -> Closing -> Back)
-  // Desktop (54 pages): 0=Cover, [1,2]=Opening, [3,4]=Q01 ... [49,50]=Q24, [51,52]=Closing, 53=Back
-  // Mobile  (28 pages): 0=Cover, 1=Opening, 2=Q01 ... 25=Q24, 26=Closing, 27=Back
-  function qFromPage(pIdx, isSpread) {
-    if (pIdx <= 0) return -2; // Cover
-    if (isSpread) {
-      if (pIdx <= 2) return -1; // Opening spread
-      if (pIdx >= 51) return 24; // Closing / Back
-      return Math.floor((pIdx - 3) / 2);
-    }
-    if (pIdx === 1) return -1;
-    if (pIdx >= 26) return 24;
-    return pIdx - 2;
-  }
-  function pageForQ(qi, isSpread) {
-    if (qi === -2) return 0;
-    if (qi === -1) return 1;
-    return isSpread ? (3 + qi * 2) : (2 + qi);
-  }
-
   function updateBookChrome(qi) {
     const lbl = document.getElementById('hud-folio-label');
     const prevBtn = document.getElementById('btn-prev');
     const readBtn = document.getElementById('btn-read-q');
-    // Shift left/right stacked paper thickness to physically visualize progress!
-    const frac = qi < 0 ? 0 : Math.min(1, (qi + 1) / DATA.questions.length);
-    const lPx = Math.round(3 + frac * 14);
-    const rPx = Math.round(17 - frac * 14);
-    document.documentElement.style.setProperty('--stack-l', `${lPx}px`);
-    document.documentElement.style.setProperty('--stack-r', `${rPx}px`);
 
-    if (qi < 0) {
-      lbl.innerHTML = qi === -2 ? '絵本の表紙' : '序章・見開き';
+    const pose = qi <= -2 ? 'front' : (qi >= DATA.questions.length ? 'back' : 'open');
+    setBookPose(pose);
+
+    const frac = qi < 0 ? 0 : Math.min(1, (qi + 1) / DATA.questions.length);
+    document.documentElement.style.setProperty('--stack-l', `${Math.round(3 + frac * 14)}px`);
+    document.documentElement.style.setProperty('--stack-r', `${Math.round(17 - frac * 14)}px`);
+
+    if (qi <= -2) {
+      lbl.textContent = '表紙';
       readBtn.disabled = true;
-      document.querySelectorAll('#chapter-ribbon .ch-pip').forEach(p => { p.classList.remove('active', 'done'); });
+      syncResumeBtns();
+      document.querySelectorAll('#chapter-ribbon .ch-pip').forEach(p => p.classList.remove('active', 'done'));
+    } else if (qi === -1) {
+      lbl.textContent = '序章・見開き';
+      readBtn.disabled = true;
+      document.querySelectorAll('#chapter-ribbon .ch-pip').forEach(p => p.classList.remove('active', 'done'));
     } else if (qi >= DATA.questions.length) {
-      lbl.innerHTML = '結び・結果へ';
+      lbl.textContent = 'おわり（裏表紙）';
       readBtn.disabled = true;
       document.querySelectorAll('#chapter-ribbon .ch-pip').forEach(p => { p.classList.remove('active'); p.classList.add('done'); });
     } else {
@@ -1627,87 +1695,64 @@
         p.classList.toggle('done', ch < q.chapter);
       });
     }
-    prevBtn.disabled = (!REDUCED && state.pageFlip) ? state.pageFlip.getCurrentPageIndex() <= 0 : qi <= -1;
+    prevBtn.disabled = qi <= -2;
   }
 
-  function updateClosingMsg() {
-    const msg = document.getElementById('closing-msg');
-    const btn = document.getElementById('btn-reveal-result');
-    const miss = state.answers.findIndex(a => a === null);
-    if (!msg || !btn) return;
-    if (miss !== -1) {
-      msg.textContent = `まだ答えていない頁があります（Q.${miss + 1} など）。`;
-      btn.textContent = `Q.${miss + 1} にもどって答える ←`;
+  function updateDragHint() {
+    const dh = document.getElementById('drag-hint');
+    if (REDUCED && OS_REDUCED && typeof St !== 'undefined' && St.PageFlip) {
+      dh.innerHTML = '<span>端末の視差効果・アニメ低減設定がオンのため、穏やかな切替で表示中です。</span><button type="button" class="hint-inline-btn" id="btn-enable-flip">ページめくりを有効にして試す</button>';
+      const ef = document.getElementById('btn-enable-flip');
+      if (ef) ef.addEventListener('click', () => { REDUCED = false; buildBook(state.qIndex); });
+    } else if (state.qIndex >= 0 && state.qIndex < DATA.questions.length) {
+      dh.textContent = '選択肢をえらぶと次の見開きへ進みます。もどる時は「← まえの頁へ」を押してください。';
     } else {
-      msg.textContent = '全24見開きの旅おつかれさま！あなたの転生ジョブがまとまりました。';
-      btn.textContent = '結果の頁をひらく →';
+      dh.textContent = '';
     }
-  }
-  function tryFinishFromClosing() {
-    const miss = state.answers.findIndex(a => a === null);
-    if (miss !== -1) {
-      if (state.pageFlip) state.pageFlip.turnToPage(pageForQ(miss, state.isSpreadMode));
-      else renderReducedPage(miss);
-      return;
-    }
-    finishQuiz();
   }
 
-  function buildStPageFlip(startQi) {
+  function buildBook(startQi) {
     const mount = document.getElementById('flipbook-mount');
     const reducedMount = document.getElementById('reduced-mount');
-    const openBoards = document.getElementById('open-boards');
+    const viewport = document.getElementById('book-viewport');
+    unlockFlip();
 
     if (state.pageFlip) { try { state.pageFlip.destroy(); } catch {} state.pageFlip = null; }
 
     if (REDUCED || typeof St === 'undefined' || !St.PageFlip) {
-      openBoards.hidden = true;
+      viewport.hidden = true;
       reducedMount.hidden = false;
-      const dh = document.getElementById('drag-hint');
-      if (OS_REDUCED && typeof St !== 'undefined' && St.PageFlip) {
-        dh.innerHTML = '<span>端末の視差効果・アニメ低減設定がオンのため、穏やかな切替で表示中です。</span><button type="button" class="hint-inline-btn" id="btn-enable-flip">ページめくりを有効にして試す</button>';
-        const ef = document.getElementById('btn-enable-flip');
-        if (ef) ef.addEventListener('click', () => { REDUCED = false; buildStPageFlip(state.qIndex); });
-      } else {
-        dh.textContent = '選択肢をタップすると次の頁へすすみます（自動保存あり）。';
-      }
       renderReducedPage(startQi);
       return;
     }
 
-    openBoards.hidden = false;
+    viewport.hidden = false;
     reducedMount.hidden = true;
-    document.getElementById('drag-hint').textContent = 'ページの角をドラッグしてめくれます。選択肢をタップすると次の見開きへ進みます（自動保存あり）。';
     mount.innerHTML = '<div id="flipbook"></div>';
     const bookEl = document.getElementById('flipbook');
     const isSpread = window.matchMedia('(min-width: 860px)').matches;
     state.isSpreadMode = isSpread;
 
-    const addPage = (innerEl, density) => {
+    const addPage = (innerEl, density, isCover) => {
       const p = document.createElement('div');
-      p.className = 'pf-page'; p.dataset.density = density || 'soft';
+      p.className = 'pf-page' + (isCover ? ' is-cover-page' : '');
+      p.dataset.density = density || 'soft';
       p.appendChild(innerEl); bookEl.appendChild(p);
     };
 
-    // Cover (hard)
-    addPage(makeHardFrontCoverEl(), 'hard');
-    // Opening Spread (PC: 2 pages, Mobile: 1 page)
-    if (isSpread) addPage(makeOpeningLeftEl(), 'soft');
-    addPage(makeOpeningRightEl(), 'soft');
-    // 24 Questions
+    // Exact Parity: Cover (0) -> Opening -> Q01..Q24 -> Back Cover (51 PC / 26 Mobile)
+    addPage(makeHardFrontCoverEl(), 'hard', true);
+    if (isSpread) addPage(makeOpeningLeftEl(), 'soft', false);
+    addPage(makeOpeningRightEl(), 'soft', false);
     for (let qi = 0; qi < DATA.questions.length; qi++) {
       if (isSpread) {
-        addPage(makeLeftPanoPageEl(qi), 'soft');
-        addPage(makeRightPanoQuestionEl(qi), 'soft');
+        addPage(makeLeftPanoPageEl(qi), 'soft', false);
+        addPage(makeRightPanoQuestionEl(qi), 'soft', false);
       } else {
-        addPage(makeMobileUnitEl(qi), 'soft');
+        addPage(makeMobileUnitEl(qi), 'soft', false);
       }
     }
-    // Closing Spread
-    if (isSpread) addPage(makeClosingPageEl(true), 'soft');
-    addPage(makeClosingPageEl(false), 'soft');
-    // Back Cover (hard)
-    addPage(makeHardBackCoverEl(), 'hard');
+    addPage(makeHardBackCoverEl(), 'hard', true);
 
     const startPage = pageForQ(startQi, isSpread);
     const pageFlip = new St.PageFlip(bookEl, {
@@ -1719,21 +1764,23 @@
       minHeight: isSpread ? 440 : 500,
       maxHeight: isSpread ? 540 : 620,
       drawShadow: true,
-      maxShadowOpacity: 0.46,
+      maxShadowOpacity: 0.42,
       showCover: true,
       usePortrait: true,
-      flippingTime: 740,
-      showPageCorners: true,
+      flippingTime: FLIP_MS,
+      useMouseEvents: false,    // DISABLE free corner drag / swipe / empty-area clicks!
+      showPageCorners: false,   // DISABLE corner hover ghost peek!
+      disableFlipByClick: true, // Extra guarantee!
       clickEventForward: true,
-      disableFlipByClick: true,
-      mobileScrollSupport: false,
-      swipeDistance: 30,
+      mobileScrollSupport: true,
       startPage
     });
 
+    pageFlip.on('changeState', (e) => {
+      if (e.data === 'read') unlockFlip();
+    });
     pageFlip.on('flip', (e) => {
       NarrationEngine.stop();
-      playSfx('flip');
       const nq = qFromPage(e.data, isSpread);
       state.qIndex = nq;
       if (nq >= 0 && nq < DATA.questions.length) {
@@ -1741,12 +1788,12 @@
         SceneLoader.ensureWindow(nq);
       } else if (nq === -1) {
         SceneLoader.ensureWindow(0);
-      } else if (nq >= DATA.questions.length) {
-        updateClosingMsg();
-        SceneLoader.applyToWraps(23);
+      } else if (nq <= -2) {
+        syncResumeBtns();
       }
       updateBookChrome(nq);
-      if (nq >= 0 && nq < DATA.questions.length && state.audio.voiceOn && !document.getElementById('scr-quiz').hidden) {
+      updateDragHint();
+      if (nq >= 0 && nq < DATA.questions.length && state.audio.voiceOn && !document.getElementById('scr-book').hidden) {
         setTimeout(() => NarrationEngine.playQuestion(nq), 200);
       }
     });
@@ -1755,34 +1802,39 @@
     state.pageFlip = pageFlip;
     state.qIndex = startQi;
     updateBookChrome(startQi);
-    SceneLoader.ensureWindow(Math.max(0, startQi));
+    setSettledOpen(startQi >= -1 && startQi < DATA.questions.length);
+    updateDragHint();
+    if (startQi >= 0) SceneLoader.ensureWindow(startQi);
   }
 
   function renderReducedPage(qi) {
-    const rm = document.getElementById('reduced-mount');
-    rm.innerHTML = '';
-    const card = document.createElement('div'); card.className = 'reduced-reader';
-    if (qi < 0) {
+    const rm = document.getElementById('reduced-mount'); rm.innerHTML = '';
+    const card = document.createElement('div');
+    if (qi <= -2) {
+      card.className = 'reduced-reader cover-only';
+      card.appendChild(makeHardFrontCoverEl());
+    } else if (qi === -1) {
+      card.className = 'reduced-reader wide';
       card.appendChild(makeOpeningRightEl());
-      state.qIndex = -1;
-      updateBookChrome(-1);
       SceneLoader.ensureWindow(0);
     } else if (qi >= DATA.questions.length) {
-      card.appendChild(makeClosingPageEl(false));
-      state.qIndex = 24;
-      updateBookChrome(24);
-      updateClosingMsg();
+      card.className = 'reduced-reader cover-only';
+      card.appendChild(makeHardBackCoverEl());
     } else {
+      card.className = 'reduced-reader';
       card.appendChild(makeMobileUnitEl(qi));
-      state.qIndex = qi;
-      updateBookChrome(qi);
       SceneLoader.ensureWindow(qi);
       if (state.audio.voiceOn) setTimeout(() => NarrationEngine.playQuestion(qi), 160);
     }
     rm.appendChild(card);
+    state.qIndex = qi;
+    if (qi >= 0 && qi < DATA.questions.length) saveProgress();
+    updateBookChrome(qi);
+    updateDragHint();
   }
 
   function selectAnswer(qi, canonIdx, listEl, btnEl) {
+    if (state.isFlipping) return;
     state.answers[qi] = canonIdx;
     listEl.querySelectorAll('.choice-slip').forEach(el => el.classList.remove('selected'));
     btnEl.classList.add('selected');
@@ -1793,68 +1845,120 @@
     if (REDUCED || !state.pageFlip) {
       setTimeout(() => {
         if (qi + 1 < DATA.questions.length) renderReducedPage(qi + 1);
-        else finishQuiz();
-      }, 150);
+        else renderReducedPage(DATA.questions.length); // Go to Back Cover!
+      }, 160);
       return;
     }
 
-    if (qi + 1 < DATA.questions.length) {
-      setTimeout(() => state.pageFlip.flipNext('bottom'), 120);
-    } else {
-      setTimeout(() => {
-        const miss = state.answers.findIndex(a => a === null);
-        if (miss !== -1) state.pageFlip.flip(pageForQ(miss, state.isSpreadMode), 'bottom');
-        else finishQuiz();
-      }, 240);
-    }
-  }
-
-  function shuffledOrder(n) {
-    const arr = Array.from({ length: n }, (_, i) => i);
-    for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
-    return arr;
-  }
-  function startFromClosedCover() {
-    const tome = document.getElementById('closed-tome');
-    tome.classList.add('is-opening');
+    lockFlip(FLIP_MS + 100, qi + 1 >= DATA.questions.length);
     playSfx('flip');
-    state.answers = new Array(DATA.questions.length).fill(null);
-    state.shuffles = DATA.questions.map(q => shuffledOrder(q.choices.length));
-    state.qIndex = -1; state.startedAt = Date.now(); state.lastResult = null;
-    state.instanceId = null; state.completeSent = false; state.shareFirstSent = false;
-    state.followShownForInstance = false; state.genderSubmitted = false;
-    saveProgress(); sendGA('quiz_start', { avatar_choice: state.avatar });
     setTimeout(() => {
-      tome.classList.remove('is-opening');
-      showScreen('scr-quiz');
-      buildStPageFlip(-1); // Opens straight into Opening Spread!
-    }, REDUCED ? 40 : 280);
-  }
-  function resumeQuiz() {
-    const saved = loadProgress(); if (!saved) return startFromClosedCover();
-    state.answers = saved.answers;
-    state.shuffles = (Array.isArray(saved.shuffles) && saved.shuffles.length === DATA.questions.length) ? saved.shuffles : DATA.questions.map(q => shuffledOrder(q.choices.length));
-    state.qIndex = Math.max(0, Math.min(DATA.questions.length - 1, Number(saved.qIndex || 0)));
-    state.startedAt = saved.startedAt || Date.now();
-    sendGA('quiz_resume', { step: state.qIndex + 1 });
-    showScreen('scr-quiz');
-    buildStPageFlip(state.qIndex);
+      if (qi + 1 < DATA.questions.length) {
+        state.pageFlip.flipNext('bottom');
+      } else {
+        // After Q24, close smoothly onto the Back Cover!
+        setBookPose('back');
+        state.pageFlip.flipNext('bottom');
+      }
+    }, 110);
   }
 
-  // ---------------- Finish & Render Result ----------------
-  function finishQuiz() {
+  // ---------------- Magical Finale (Float -> Burst -> Paste 'ペタペタ' -> Result) ----------------
+  function clearFinaleTimers() {
+    state.finaleTimers.forEach(t => clearTimeout(t));
+    state.finaleTimers = [];
+  }
+  function computeAndStoreResult() {
     clearProgress();
     const res = judge(state.answers, DATA);
-    state.lastResult = res; state.instanceId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'res_' + Date.now();
-    state.completeSent = false; state.shareFirstSent = false; state.followShownForInstance = false; state.genderSubmitted = false;
+    state.lastResult = res;
+    state.instanceId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'res_' + Date.now();
     const jobId = res.main.id; markZukan(jobId);
     if (!state.completeSent) {
       state.completeSent = true;
       sendSheetLog('complete', jobId, '');
       sendGA('quiz_complete', { result_type: jobId, sub_type: res.sub.id, elapsed_sec: Math.round((Date.now() - state.startedAt) / 1000), avatar_choice: state.avatar, answer_pattern: state.answers.map(a => a == null ? '-' : a).join('') });
     }
-    playSfx('finish'); renderResult(res); showScreen('scr-result');
+    return res;
   }
+  function showResultNow(res) {
+    clearFinaleTimers();
+    playSfx('finish');
+    renderResult(res);
+    showScreen('scr-result');
+    const sh = document.getElementById('result-shell');
+    sh.classList.remove('result-enter'); void sh.offsetWidth; sh.classList.add('result-enter');
+  }
+  function runMagicalFinale(isReplay) {
+    clearFinaleTimers();
+    const res = (isReplay && state.lastResult) ? state.lastResult : computeAndStoreResult();
+    const mj = JOB_MAP[res.main.id], grp = GROUP_MAP[mj.group];
+
+    if (REDUCED) {
+      showResultNow(res);
+      return;
+    }
+
+    const stage = document.getElementById('finale-stage');
+    stage.innerHTML = '';
+    stage.insertAdjacentHTML('beforeend', `<div class="magic-aura"></div>`);
+    stage.insertAdjacentHTML('beforeend', `<div class="finale-tome"><span>STORY COMPLETE</span><strong>異世界<br>ジョブ診断</strong><span>✦</span></div>`);
+
+    // 14 flying pages burst outward and paste onto the center card (ペタペタ)
+    const leafColors = ['#26466d', '#3e7366', '#9b5c34', '#8f3d4e', '#4c6d41', '#4d3a68'];
+    const leafConfigs = [
+      { bx:-180, by:-135, br:-38, px:-36, py:-28, pr:-5,  q:'01' },
+      { bx: 175, by:-120, br: 32, px: 34, py:-22, pr: 4,  q:'03' },
+      { bx:-205, by:  -5, br:-52, px:-26, py: 24, pr:-3,  q:'06' },
+      { bx: 195, by:  20, br: 46, px: 28, py: 18, pr: 3.5,q:'09' },
+      { bx:-145, by: 145, br:-24, px:-18, py:-34, pr: 2,  q:'12' },
+      { bx: 150, by: 138, br: 28, px: 16, py: 32, pr:-2.5,q:'15' },
+      { bx: -75, by:-175, br:-18, px: -8, py:  6, pr: 1.5,q:'17' },
+      { bx:  88, by:-165, br: 22, px: 10, py:-10, pr:-1.5,q:'19' },
+      { bx: -85, by: 170, br: 16, px: -4, py: 14, pr: 1,  q:'21' },
+      { bx:  78, by: 165, br:-18, px:  6, py:-14, pr:-1,  q:'22' },
+      { bx:-155, by: -65, br:-28, px:  0, py:  2, pr:-2,  q:'23' },
+      { bx: 162, by: -55, br: 26, px:  0, py: -2, pr: 1.2,q:'24' }
+    ];
+    leafConfigs.forEach((cf, i) => {
+      const dl = (0.72 + i * 0.11).toFixed(2);
+      const col = leafColors[i % leafColors.length];
+      stage.insertAdjacentHTML('beforeend',
+        `<div class="fly-leaf" style="--bx:${cf.bx}px;--by:${cf.by}px;--br:${cf.br}deg;--px:${cf.px}px;--py:${cf.py}px;--pr:${cf.pr}deg;--dl:${dl}s;--leaf-c:${col};">
+          <b>Q.${cf.q}</b>
+          <div style="display:flex;flex-direction:column;gap:4px;"><i class="c"></i><i></i><i></i><i></i></div>
+          <span style="font-size:9px;opacity:0.6;">✦</span>
+        </div>`
+      );
+      // Soft staggered paper 'peta' sound (silent by default!)
+      state.finaleTimers.push(setTimeout(() => playSfx('peta'), (0.72 + i * 0.11 + 1.32) * 1000));
+    });
+
+    // Subtle floating gold dust motes
+    for (let s = 0; s < 10; s++) {
+      const x = 14 + s * 8;
+      const dl = (s * 0.18).toFixed(2);
+      stage.insertAdjacentHTML('beforeend', `<div class="finale-spark" style="left:${x}%;bottom:18%;--dl:${dl}s;"></div>`);
+    }
+
+    stage.insertAdjacentHTML('beforeend',
+      `<div class="assemble-board" style="border-color:${grp.color};">
+        <small>転生先の役目がきまりました</small>
+        <strong>${mj.name}</strong>
+        <span style="font-size:12px;color:var(--ink-soft);">もう一つの顔：${JOB_MAP[res.sub.id].name}</span>
+      </div>`
+    );
+
+    const cap = document.getElementById('finale-caption');
+    cap.textContent = '本が宙にうかび、記憶の頁があふれだします…';
+    state.finaleTimers.push(setTimeout(() => { cap.textContent = '一枚ずつペタペタと張り合わされて…'; }, 1400));
+    state.finaleTimers.push(setTimeout(() => { cap.textContent = `あなたに似合うのは「${mj.name}」`; }, 2600));
+    state.finaleTimers.push(setTimeout(() => showResultNow(res), 3550));
+
+    showScreen('scr-finale');
+  }
+
+  // ---------------- Render Result ----------------
   function renderResult(res) {
     const mj = JOB_MAP[res.main.id], sj = JOB_MAP[res.sub.id], grp = GROUP_MAP[mj.group];
     const rs = document.documentElement.style;
@@ -2000,56 +2104,60 @@
 
   let resizeTimer = null;
   window.addEventListener('resize', () => {
-    if (document.getElementById('scr-quiz').hidden || REDUCED) return;
+    if (document.getElementById('scr-book').hidden || REDUCED) return;
     const nowSpread = window.matchMedia('(min-width: 860px)').matches;
     if (state.isSpreadMode !== null && nowSpread !== state.isSpreadMode) {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => buildStPageFlip(state.qIndex), 180);
+      resizeTimer = setTimeout(() => buildBook(state.qIndex), 180);
     }
   });
   window.addEventListener('pagehide', () => {
-    NarrationEngine.stop();
-    if (!document.getElementById('scr-quiz').hidden && !state.completeSent) {
-      sendGA('quiz_abandon', { step: Math.max(0, state.qIndex + 1), answered_count: state.answers.filter(a => a !== null).length });
+    NarrationEngine.stop(); clearFinaleTimers();
+    if (!document.getElementById('scr-book').hidden && state.qIndex >= 0 && !state.completeSent) {
+      sendGA('quiz_abandon', { step: state.qIndex + 1, answered_count: state.answers.filter(a => a !== null).length });
     }
   });
 
-  function init() {
-    SceneLoader.applyCover(document.getElementById('cover-art-win'));
-    SceneLoader.applyResultBg(document.getElementById('bg-result'));
-
-    const saved = loadProgress();
-    const rb = document.getElementById('btn-resume');
-    if (saved && saved.answers.some(a => a !== null)) {
-      rb.textContent = `つづきから開く（${Math.min(DATA.questions.length, saved.answers.filter(a => a !== null).length + 1)}頁目から）`;
-      rb.hidden = false;
+  function goToFrontCover(clearSave) {
+    clearFinaleTimers();
+    if (clearSave) { clearProgress(); state.answers = new Array(DATA.questions.length).fill(null); state.completeSent = false; }
+    document.getElementById('follow-toast').hidden = true;
+    showScreen('scr-book');
+    if (REDUCED || !state.pageFlip) { renderReducedPage(-2); return; }
+    if (state.qIndex === -1 && !state.isFlipping) {
+      // Smoothly close the exact original hardcover!
+      lockFlip(FLIP_MS + 100, true); playSfx('flip'); setBookPose('front');
+      state.pageFlip.flipPrev('top');
+    } else if (state.qIndex !== -2) {
+      buildBook(-2);
+    } else {
+      updateBookChrome(-2);
     }
+  }
 
+  function init() {
+    SceneLoader.applyResultBg(document.getElementById('bg-result'));
     renderAvatarControls(); syncAudioUI();
+    buildBook(-2); // ALWAYS start directly on the real closed Front Cover (Page 0)!
 
-    document.getElementById('btn-start').addEventListener('click', startFromClosedCover);
-    document.getElementById('btn-resume').addEventListener('click', resumeQuiz);
     document.getElementById('btn-open-zukan').addEventListener('click', openZukan);
     document.getElementById('btn-result-zukan').addEventListener('click', openZukan);
-
-    const goHome = () => {
-      playSfx('flip');
-      const s = loadProgress();
-      if (s && s.answers.some(a => a !== null)) { rb.textContent = `つづきから開く（${Math.min(DATA.questions.length, s.answers.filter(a => a !== null).length + 1)}頁目から）`; rb.hidden = false; }
-      else rb.hidden = true;
-      showScreen('scr-top');
-    };
-    document.getElementById('btn-home').addEventListener('click', goHome);
-    document.getElementById('btn-pause-home').addEventListener('click', () => { saveProgress(); goHome(); });
+    document.getElementById('btn-home').addEventListener('click', () => goToFrontCover(false));
+    document.getElementById('btn-close-book').addEventListener('click', () => { saveProgress(); goToFrontCover(false); });
     document.getElementById('btn-prev').addEventListener('click', () => {
-      if (REDUCED || !state.pageFlip) { if (state.qIndex > -1) renderReducedPage(state.qIndex - 1); return; }
+      if (state.isFlipping || state.qIndex <= -2) return;
+      playSfx('flip');
+      if (REDUCED || !state.pageFlip) { renderReducedPage(state.qIndex - 1); return; }
+      lockFlip(FLIP_MS + 100, state.qIndex === -1);
+      if (state.qIndex === -1) setBookPose('front');
+      else setBookPose('open');
       state.pageFlip.flipPrev('bottom');
     });
-    document.getElementById('btn-to-backcover').addEventListener('click', () => { playSfx('flip'); showScreen('scr-back'); });
-    document.getElementById('btn-back-to-result').addEventListener('click', () => { playSfx('flip'); showScreen('scr-result'); });
-    const replayAll = () => { clearProgress(); rb.hidden = true; goHome(); };
-    document.getElementById('btn-restart').addEventListener('click', replayAll);
-    document.getElementById('btn-back-replay').addEventListener('click', replayAll);
+    document.getElementById('btn-skip-finale').addEventListener('click', () => {
+      if (state.lastResult) showResultNow(state.lastResult);
+    });
+    document.getElementById('btn-replay-finale').addEventListener('click', () => runMagicalFinale(true));
+    document.getElementById('btn-restart').addEventListener('click', () => { playSfx('flip'); goToFrontCover(true); });
 
     document.getElementById('btn-read-q').addEventListener('click', () => { NarrationEngine.isActive() ? NarrationEngine.stop() : NarrationEngine.playQuestion(state.qIndex); });
     document.getElementById('btn-read-result').addEventListener('click', () => { if (!state.lastResult) return; NarrationEngine.isActive() ? NarrationEngine.stop() : NarrationEngine.playResult(JOB_MAP[state.lastResult.main.id], JOB_MAP[state.lastResult.sub.id]); });
@@ -2079,7 +2187,7 @@
     document.addEventListener('click', () => { sp.hidden = true; sm.setAttribute('aria-expanded', 'false'); });
     document.getElementById('btn-voice-toggle').addEventListener('click', () => {
       state.audio.voiceOn = !state.audio.voiceOn; saveAudio(); syncAudioUI();
-      if (state.audio.voiceOn) { if (!document.getElementById('scr-quiz').hidden && state.qIndex >= 0) NarrationEngine.playQuestion(state.qIndex); else if (!document.getElementById('scr-result').hidden && state.lastResult) NarrationEngine.playResult(JOB_MAP[state.lastResult.main.id], JOB_MAP[state.lastResult.sub.id]); }
+      if (state.audio.voiceOn) { if (!document.getElementById('scr-book').hidden && state.qIndex >= 0 && state.qIndex < DATA.questions.length) NarrationEngine.playQuestion(state.qIndex); else if (!document.getElementById('scr-result').hidden && state.lastResult) NarrationEngine.playResult(JOB_MAP[state.lastResult.main.id], JOB_MAP[state.lastResult.sub.id]); }
       else NarrationEngine.stop();
     });
     document.getElementById('btn-sfx-toggle').addEventListener('click', () => { state.audio.sfxOn = !state.audio.sfxOn; saveAudio(); syncAudioUI(); if (state.audio.sfxOn) playSfx('flip'); });
