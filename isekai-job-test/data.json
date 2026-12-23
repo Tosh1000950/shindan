@@ -1,7 +1,7 @@
 {
   "meta": {
     "id": "isekai-job",
-    "version": "v1.0",
+    "version": "v2.0",
     "title": "異世界ジョブ診断",
     "subtitle": "もし転生したら、生きたい暮らしから見つかるあなたの役目",
     "hashtag": "#異世界ジョブ診断",
@@ -16,6 +16,7 @@
     "statsEndpoint": "https://script.google.com/macros/s/AKfycbzywRRO-oaAFc4HR1jTKqv-6asGxOiKlzzYMn0hQ8-5eLjy89kFb0w4KzxlhnwjWeoqGg/exec",
     "ga4MeasurementId": "G-ZY9E6YLPBM",
     "assetBase": "assets/jobs/",
+    "bgBase": "assets/bg/",
     "avatars": [
       {
         "id": "female",
@@ -28,6 +29,14 @@
         "short": "男"
       }
     ],
+    "chapterBackgrounds": {
+      "top": "assets/bg/top_cover.png",
+      "1": "assets/bg/ch1_morning.png",
+      "2": "assets/bg/ch2_town.png",
+      "3": "assets/bg/ch3_battle.png",
+      "4": "assets/bg/ch4_dawn.png",
+      "result": "assets/bg/result_backdrop.png"
+    },
     "scoring": {
       "method": "hybrid_normalized_2stage",
       "mainPts": 3.0,
@@ -36,7 +45,7 @@
       "groupSubPts": 1.0,
       "typeWeight": 0.94,
       "groupWeight": 0.06,
-      "note": "全タイプ通常到達可能（魔王含む・レアゲートなし）。重みと定数はすべてdata.jsonで外出し管理。typeDenom / groupDenomは質問配列から実行時に自動算出。"
+      "note": "全タイプ通常到達可能（魔王含む・レアゲートなし）。重みと定数はdata.jsonで外出し管理。v2.0で男性アバター1本化・全24問の戦闘/酒場トラブル追加と特定ワード軟化を実施。"
     }
   },
   "groups": [
@@ -1037,29 +1046,29 @@
     {
       "id": "Q1",
       "chapter": 1,
-      "chapterTitle": "第一章｜転生の朝、目をさます",
-      "chapterIntro": "目を開けると、知らない空と風のにおい。あなたの物語がはじまります。",
-      "text": "転生の朝、目覚めたらまず目に入ったのはどこ？",
+      "chapterTitle": "第一章｜異世界へ、最初の朝",
+      "chapterIntro": "目を開けると、知らない空と風のにおい。あなたの物語が、静かにはじまります。",
+      "text": "転生の朝、目覚めたらまず目に入った景色はどれ？",
       "choices": [
         {
           "text": "遠くまで続く道と、旅立ちを待つ大きな門",
           "main": "hero",
-          "sub": "pirate"
+          "sub": "summoner"
         },
         {
           "text": "お日さまの光が差し込む、あたたかな木の部屋",
           "main": "innkeeper",
-          "sub": "herbalist"
+          "sub": "cook"
         },
         {
           "text": "見おろせば町が一望できる、高い塔のバルコニー",
           "main": "demon_king",
-          "sub": "lord"
+          "sub": "blacksmith"
         },
         {
           "text": "波と風がかすかに聞こえる、潮風の港のそば",
           "main": "pirate",
-          "sub": "thief"
+          "sub": "martial_artist"
         }
       ]
     },
@@ -1069,31 +1078,31 @@
       "text": "最初の荷物として、つい手に取りたくなるものは？",
       "choices": [
         {
-          "text": "だれかの名前が書かれた、古い封蝋（ふうろう）の手紙",
+          "text": "送り主の名前だけ消された、古い手紙",
           "main": "info_broker",
-          "sub": "thief"
+          "sub": "demon_king"
         },
         {
-          "text": "手になじむ、少し無骨で丈夫な道具セット",
+          "text": "ずっしり重くて、何年でも使えそうな小さな手道具",
           "main": "blacksmith",
-          "sub": "fisher"
+          "sub": "knight"
         },
         {
-          "text": "香りのちがう小ビンがぎっしり詰まった小箱",
+          "text": "いろんな匂いの葉や実をつめた、小さな布袋",
           "main": "herbalist",
-          "sub": "farmer"
+          "sub": "cook"
         },
         {
           "text": "まだ白紙のページがたくさんある、分厚いノート",
           "main": "mage",
-          "sub": "necromancer"
+          "sub": "alchemist"
         }
       ]
     },
     {
       "id": "Q3",
       "chapter": 1,
-      "text": "異世界の最初の1日。どんなペースで過ごしたい？",
+      "text": "異世界の最初の1日。どんなペースで動いてみたい？",
       "choices": [
         {
           "text": "まずは体を動かして、この世界の空気を体でおぼえる",
@@ -1103,12 +1112,12 @@
         {
           "text": "その日の風や気分にまかせて、気になる方へふらりと歩く",
           "main": "spirit_user",
-          "sub": "beast_vet"
+          "sub": "ranger"
         },
         {
           "text": "人の流れやお店の配置を見て、町の全体図をつかむ",
           "main": "guild_receptionist",
-          "sub": "magic_engineer"
+          "sub": "hero"
         },
         {
           "text": "お気に入りの一角を見つけて、じっくり手を動かしてみる",
@@ -1123,24 +1132,24 @@
       "text": "町で「最初の相棒」に出会うなら、どんな相手がいい？",
       "choices": [
         {
-          "text": "みんなが少し怖がるけれど、実は愛嬌たっぷりの魔獣",
+          "text": "みんなが遠巻きにするけれど、じつは人なつっこい生きもの",
           "main": "beast_vet",
-          "sub": "summoner"
+          "sub": "priest"
         },
         {
-          "text": "話が早くて、ちょっとニヤッとする悪だくみに乗ってくれる相手",
+          "text": "ちょっと危ない橋でも、ニヤリと笑って付き合う相手",
           "main": "thief",
-          "sub": "magic_engineer"
+          "sub": "hunter"
         },
         {
           "text": "礼儀正しくて、背筋がすっと伸びる信頼できそうな相手",
           "main": "knight",
-          "sub": "priest"
+          "sub": "lord"
         },
         {
-          "text": "お気に入りの服や音楽にこだわる、華やかなセンスの相手",
+          "text": "ちょっとした仕草や動きで、空気を明るくできる相手",
           "main": "dancer",
-          "sub": "pirate"
+          "sub": "martial_artist"
         }
       ]
     },
@@ -1150,14 +1159,14 @@
       "text": "転生先の住まいを選ぶなら、譲れないポイントは？",
       "choices": [
         {
-          "text": "自分だけの実験や改造を、だれにも止められず試せること",
+          "text": "まだ誰も試していないことを、止められずに突きつめられること",
           "main": "alchemist",
-          "sub": "mage"
+          "sub": "herbalist"
         },
         {
-          "text": "しんと静かで、古い本や夜の空気をじっくり味わえること",
+          "text": "しんと静かで、夜おそくまでだれにも邪魔されないこと",
           "main": "necromancer",
-          "sub": "blacksmith"
+          "sub": "mage"
         },
         {
           "text": "にぎやかな広場や市場まで、すぐ歩いて出られること",
@@ -1167,48 +1176,48 @@
         {
           "text": "小さな灯りをともすだけで、気持ちがふっとほどけること",
           "main": "priest",
-          "sub": "hero"
+          "sub": "beast_vet"
         }
       ]
     },
     {
       "id": "Q6",
       "chapter": 1,
-      "text": "もし異世界の「お小遣いかせぎ」を選ぶなら、どれが一番ピンとくる？",
+      "text": "最初の旅費を少しだけ貯めるなら、どの動き方がしっくりくる？",
       "choices": [
         {
-          "text": "きれいな色の素材を組み合わせて、気分が上がる一点物を作る",
+          "text": "色の組み合わせや見た目で、気分が上がる一品をつくる",
           "main": "tailor",
-          "sub": "bard"
+          "sub": "merchant"
         },
         {
-          "text": "星やカードのひらめきで、迷っている人の背中をそっと押す",
+          "text": "相手の表情や空気を見て、ふしぎなヒントをわたす",
           "main": "fortune_teller",
           "sub": "info_broker"
         },
         {
-          "text": "運や天気の波を読みながら、ひと発ドカンと大物を狙う",
+          "text": "タイミングと運を読みながら、待った末に大きなものを引く",
           "main": "fisher",
-          "sub": "fortune_teller"
+          "sub": "blacksmith"
         },
         {
-          "text": "町全体のルールや困りごとを見直して、大きな仕組みを動かす",
+          "text": "町全体の困りごとを見直して、大きな仕組みを動かす",
           "main": "lord",
-          "sub": "magic_engineer"
+          "sub": "knight"
         }
       ]
     },
     {
       "id": "Q7",
       "chapter": 2,
-      "chapterTitle": "第二章｜はじめての町と、にぎやかな日",
-      "chapterIntro": "町の暮らしが見えてきました。いろんな出会いやハプニングがやってきます。",
+      "chapterTitle": "第二章｜にぎやかな町と、酒場のざわめき",
+      "chapterIntro": "町に一歩入ると、活気と少しのざわめき。最初の事件が近づいています。",
       "text": "町の広場でお祭りが中止になりそう。真っ先に気になるのは？",
       "choices": [
         {
           "text": "集まった人のおなかと気持ちが、ちゃんと温かく満たされるか",
           "main": "cook",
-          "sub": "innkeeper"
+          "sub": "martial_artist"
         },
         {
           "text": "予定や人の割り振りを組み直して、別の日でもうまく回るか",
@@ -1218,12 +1227,12 @@
         {
           "text": "いっそ場所を変えて、もっと自由な遊びにしちゃえるか",
           "main": "pirate",
-          "sub": "demon_king"
+          "sub": "bard"
         },
         {
           "text": "落ちこんでいる人のそばで、空気がやわらぐひと言を置けるか",
           "main": "priest",
-          "sub": "fortune_teller"
+          "sub": "hero"
         }
       ]
     },
@@ -1233,76 +1242,76 @@
       "text": "屋台通りを歩いていて、つい足が止まるのはどんなお店？",
       "choices": [
         {
-          "text": "「見た目は地味だけど、とにかく長持ちする」看板の道具屋",
+          "text": "「見た目より、質と長持ち」を売りにしている道具屋",
           "main": "blacksmith",
-          "sub": "farmer"
-        },
-        {
-          "text": "道端で拾った珍話を、歌と笑いで語っている人だかり",
-          "main": "bard",
-          "sub": "merchant"
-        },
-        {
-          "text": "個性バラバラの不思議な相棒たちを並べてにぎわう店",
-          "main": "summoner",
-          "sub": "guild_receptionist"
-        },
-        {
-          "text": "森で仕留めたレア素材を、静かに目利きしている渋い露店",
-          "main": "hunter",
           "sub": "fisher"
+        },
+        {
+          "text": "道端で拾った珍話を、声と笑いで語る人だかり",
+          "main": "bard",
+          "sub": "pirate"
+        },
+        {
+          "text": "ふしぎな生きものが何匹も手伝っている、ちょっと騒がしい店",
+          "main": "summoner",
+          "sub": "magic_engineer"
+        },
+        {
+          "text": "めずらしい毛皮や牙を、無口な主人が並べている渋い露店",
+          "main": "hunter",
+          "sub": "necromancer"
         }
       ]
     },
     {
       "id": "Q9",
       "chapter": 2,
-      "text": "異世界の酒場で、隣に座った人と話すならどの話題がいい？",
+      "text": "夜の酒場で、見知らぬ冒険者どうしがケンカを始めた！ どうする？",
       "choices": [
         {
-          "text": "表には出ていない、町じゅうのちょっとした本音と裏話",
+          "text": "すぐ止めず、二人が何で揉めているか静かに聞き分ける",
           "main": "info_broker",
-          "sub": "hunter"
-        },
-        {
-          "text": "まだ地図にない森の奥や、珍しい地形を見つけた旅の話",
-          "main": "ranger",
           "sub": "thief"
         },
         {
-          "text": "落ちこんだ夜でも、思わず体が揺れて笑えるお祭りの話",
-          "main": "dancer",
-          "sub": "tailor"
+          "text": "出入口と逃げ道をパッと確かめて、いつでも動けるようにする",
+          "main": "ranger",
+          "sub": "spirit_user"
         },
         {
-          "text": "古い遺跡に残っていた、だれも知らない過去の物語",
+          "text": "あえて明るいひと言や手拍子を飛ばして、重たい空気を吹きとばす",
+          "main": "dancer",
+          "sub": "pirate"
+        },
+        {
+          "text": "ざわめく声のうしろにある、古い因縁や昔の傷に気がつく",
           "main": "necromancer",
-          "sub": "mage"
+          "sub": "blacksmith"
         }
       ]
     },
     {
       "id": "Q10",
       "chapter": 2,
-      "text": "町で「ちょっと面倒なしくみ」を見つけた時、あなたの反応は？",
+      "text": "街の門が長い行列でぜんぜん進まない！ あなたならどう動く？",
       "choices": [
         {
-          "text": "よし、手っ取り早く使える抜け道や裏ワザをさがそう",
+          "text": "壁のスキマや裏の通用口をさがして、先に抜けてみる",
           "main": "thief",
-          "sub": "dancer"
+          "sub": "merchant"
         },
         {
-          "text": "仕組みごと設計し直して、みんながラクになるようにしたい",
+          "text": "待たせる原因を見て、すぐ流れが早くなる手順を思いつく",
           "main": "magic_engineer",
-          "sub": "summoner"
+          "sub": "lord"
         },
         {
-          "text": "気配をけして観察して、いちばん効く一か所だけ静かに直す",
+          "text": "列の横から様子をじっと見て、今いちばん早い窓口に並ぶ",
           "main": "hunter",
-          "sub": "necromancer"
+          "sub": "fisher"
         },
         {
-          "text": "おたがい得するやり取りに変えて、気持ちよく回せるようにする",
+          "text": "後ろの旅人と話を合わせて、先に通してもらう交渉をする",
           "main": "merchant",
           "sub": "alchemist"
         }
@@ -1311,62 +1320,62 @@
     {
       "id": "Q11",
       "chapter": 2,
-      "text": "異世界の休日。気まぐれに1日だけ自由時間ができたら？",
+      "text": "戦いの合間に、1日だけ自由時間ができた。何をして過ごしたい？",
       "choices": [
         {
-          "text": "季節の草花や土のにおいにふれて、ゆっくり成長を見守る",
+          "text": "手をかけた場所が少しずつ変わっていくのを、のんびり見守る",
           "main": "farmer",
-          "sub": "priest"
+          "sub": "herbalist"
         },
         {
           "text": "町じゅうを歩いて、10年先にも残る名物をこっそり考える",
           "main": "lord",
-          "sub": "demon_king"
+          "sub": "magic_engineer"
         },
         {
           "text": "しずかな水辺や森で、言葉のない気配とのんびり過ごす",
           "main": "spirit_user",
-          "sub": "fortune_teller"
+          "sub": "beast_vet"
         },
         {
           "text": "気持ちよく体を動かして、帰りにぐっすり眠れるくらい遊ぶ",
           "main": "martial_artist",
-          "sub": "cook"
+          "sub": "fisher"
         }
       ]
     },
     {
       "id": "Q12",
       "chapter": 2,
-      "text": "初対面のパーティに誘われた！ あなたがワクワクする役割は？",
+      "text": "初対面の冒険仲間として誘われた！ あなたがワクワクする役割は？",
       "choices": [
         {
-          "text": "意外な組み合わせで道具や薬を作って、ピンチをひっくり返す役",
+          "text": "思わぬ組み合わせをその場で試して、ピンチをひっくり返す役",
           "main": "alchemist",
-          "sub": "herbalist"
+          "sub": "mage"
         },
         {
-          "text": "先頭を歩いて、「あっち面白そう！」と方向を決める役",
+          "text": "先頭を歩いて、「あっちへ行こう！」と方向を決める役",
           "main": "hero",
           "sub": "ranger"
         },
         {
-          "text": "ちょっぴり強気な立ち振る舞いで、場全体の主導権をにぎる役",
+          "text": "ちょっぴり強気に前に出て、場全体の主導権をにぎる役",
           "main": "demon_king",
-          "sub": "martial_artist"
+          "sub": "info_broker"
         },
         {
-          "text": "みんなが少し怖がる魔獣や生きものと、先に仲良くなる役",
+          "text": "まわりのみんなが警戒する相手と、先に距離を縮める役",
           "main": "beast_vet",
-          "sub": "priest"
+          "sub": "summoner"
         }
       ]
     },
     {
       "id": "Q13",
       "chapter": 3,
-      "chapterTitle": "第三章｜小さなピンチと、おもしろい選択",
-      "chapterIntro": "旅にはハプニングがつきもの。ちょっと困った時ほど、望む生き方がにじみます。",
+      "chapterTitle": "第三章｜森の魔物と、戦いの場面",
+      "chapterIntro": "空が暗くなり、森の向こうから低い鳴き声。いよいよ冒険が動きだします。",
       "text": "突然の雨で、目的地へ行く橋が通行止め。どう動きたい？",
       "choices": [
         {
@@ -1377,105 +1386,105 @@
         {
           "text": "近くのあたたかい軒先で、みんなでお茶しながらやり過ごす",
           "main": "innkeeper",
-          "sub": "priest"
+          "sub": "herbalist"
         },
         {
-          "text": "「なぜ今この雨なんだ？」と天気や地形のしくみを推理する",
+          "text": "「なぜ急にこの雨なんだ？」と空や地形のなぞを推理する",
           "main": "mage",
-          "sub": "fortune_teller"
+          "sub": "necromancer"
         },
         {
-          "text": "ちょうどいい、雨の日だからこそ試せる実験や工夫を始める",
+          "text": "ちょうどいい、雨の日だからこそ試せることを始める",
           "main": "alchemist",
-          "sub": "necromancer"
+          "sub": "demon_king"
         }
       ]
     },
     {
       "id": "Q14",
       "chapter": 3,
-      "text": "町で「こわい！」と騒がれている謎の存在が現れた。まず何をする？",
+      "text": "森の奥から、見たこともない巨大な影がうなりながら迫ってきた！",
       "choices": [
         {
-          "text": "遠目からよく観察して、本当にお怒りなのか眠いだけなのか探る",
+          "text": "武器をむける前に、本当に怒っているのか怯えているのかを見る",
           "main": "beast_vet",
-          "sub": "herbalist"
+          "sub": "hunter"
         },
         {
-          "text": "古い記録や影の気配をたどって、その存在の過去を知ろうとする",
+          "text": "影がまとっている古い気配から、その正体を静かに読みとく",
           "main": "necromancer",
           "sub": "alchemist"
         },
         {
-          "text": "やさしい香りや手当てを用意して、ひとまず相手を落ち着かせる",
+          "text": "まわりの人のけがや息切れに備えて、すぐ使える手当てをひらく",
           "main": "herbalist",
-          "sub": "beast_vet"
+          "sub": "farmer"
         },
         {
-          "text": "まずはみんなの空腹と不安を、湯気の立つ一皿でやわらげる",
+          "text": "「まずは腹をすかせているんじゃ…？」と匂いの強いものを投げてみる",
           "main": "cook",
-          "sub": "farmer"
+          "sub": "innkeeper"
         }
       ]
     },
     {
       "id": "Q15",
       "chapter": 3,
-      "text": "大事な仕事がうまくいかなかった日。どうやって気分を立て直したい？",
+      "text": "手ごわい相手との戦いで、こっちが少し押されている。どう立て直す？",
       "choices": [
         {
-          "text": "お気に入りの服や小物で気分を変えて、明日の自分を整える",
+          "text": "動きにくい装備や乱れた身なりをサッと整えて、気持ちを上げる",
           "main": "tailor",
-          "sub": "dancer"
+          "sub": "bard"
         },
         {
-          "text": "いっそ笑い話の歌や日記にして、次のネタに変えてしまう",
+          "text": "「あとでいいネタになるぞ！」と笑い飛ばして、仲間の肩の力をぬく",
           "main": "bard",
-          "sub": "pirate"
+          "sub": "merchant"
         },
         {
-          "text": "ひとりの時間で静かに風にあたって、波が落ち着くのを待つ",
+          "text": "焦って攻めず、相手の息がみだれる瞬間までじっと待つ",
           "main": "fisher",
-          "sub": "blacksmith"
+          "sub": "fortune_teller"
         },
         {
-          "text": "約束していた日課を淡々とこなして、背筋をまっすぐ戻す",
+          "text": "自分の後ろに仲間を下げて、「ここは任せて」と正面で受けとめる",
           "main": "knight",
-          "sub": "lord"
+          "sub": "priest"
         }
       ]
     },
     {
       "id": "Q16",
       "chapter": 3,
-      "text": "もしルールがちょっと窮屈だなと感じたら、どうしたい？",
+      "text": "危ない依頼に「素人はやめろ！」と偉い人から止められた。どうする？",
       "choices": [
         {
-          "text": "抜け穴や上手いやり取りをみつけて、おたがい得する形に変える",
+          "text": "おたがい得する条件を並べて、うまく許可をもらう",
           "main": "merchant",
           "sub": "bard"
         },
         {
-          "text": "気づかれないうちに身軽にすり抜けて、好きな方へ進んでしまう",
+          "text": "気づかれないうちに先回りして、さっさと結果だけ見せる",
           "main": "thief",
-          "sub": "hunter"
+          "sub": "dancer"
         },
         {
-          "text": "静かに自分のスタイルを守って、必要な時だけ的確に動く",
+          "text": "口ゲンカはせず、自分の実力が伝わる一手だけ静かに見せる",
           "main": "hunter",
           "sub": "ranger"
         },
         {
-          "text": "皮肉やユーモアをまぜた話や歌に変えて、笑いながら受け流す",
+          "text": "「おっ、それ面白いですね」と冗談まじりに受け流して笑わせる",
           "main": "bard",
-          "sub": "innkeeper"
+          "sub": "hero"
         }
       ]
     },
     {
       "id": "Q17",
       "chapter": 3,
-      "text": "仲間が「なんか元気出ない…」と落ちこんでいる。どう寄り添いたい？",
+      "text": "戦いのあと、仲間が「自分のせいかな…」と落ちこんでいる。どう声をかける？",
       "choices": [
         {
           "text": "「大丈夫だよ」と急かさずそばにいて、安心できる静けさを作る",
@@ -1483,75 +1492,75 @@
           "sub": "innkeeper"
         },
         {
-          "text": "「ちょっと別の見方をしてみよう」と、ふしぎなヒントを添える",
+          "text": "「別の角度から見るとおもしろいかも」とひと言そえる",
           "main": "fortune_teller",
-          "sub": "spirit_user"
+          "sub": "tailor"
         },
         {
-          "text": "毎日の小さな面倒をラクにする道具を、こっそり作って渡す",
+          "text": "あとでちょっとラクになる仕掛けを、こっそり用意して渡す",
           "main": "magic_engineer",
           "sub": "mage"
         },
         {
           "text": "いま起きている状況をサラッと整理して、いちばん効く話を渡す",
           "main": "info_broker",
-          "sub": "demon_king"
+          "sub": "fortune_teller"
         }
       ]
     },
     {
       "id": "Q18",
       "chapter": 3,
-      "text": "ひとりで抱えきれない大きな課題が出た。いちばん試したい方法は？",
+      "text": "いよいよ大ボスが立ちふさがった！ いちばん試したい勝ち方は？",
       "choices": [
         {
-          "text": "それぞれの得意を持つ味方を呼び出して、力をかけあわせる",
+          "text": "個性バラバラな頼もしい味方を呼び合わせて、一気にしかける",
           "main": "summoner",
-          "sub": "lord"
+          "sub": "beast_vet"
         },
         {
-          "text": "気合と体力でぶつかりながら、その場で答えを掴んでいく",
+          "text": "理屈ぬきで飛びこんで、自分の拳ひとつで流れをこじあける",
           "main": "martial_artist",
-          "sub": "fisher"
+          "sub": "demon_king"
         },
         {
-          "text": "手順や優先順位をサッと整理して、無理なく回る形に分ける",
+          "text": "全員の得意と動き順をサッと決めて、ムダなく追いこむ",
           "main": "guild_receptionist",
-          "sub": "hero"
+          "sub": "magic_engineer"
         },
         {
-          "text": "あわてず基礎から固め直して、折れない土台を一つずつ作る",
+          "text": "あわてず足もとを固めて、ぜったいに崩れない構えから切り返す",
           "main": "blacksmith",
-          "sub": "knight"
+          "sub": "farmer"
         }
       ]
     },
     {
       "id": "Q19",
       "chapter": 4,
-      "chapterTitle": "第四章｜夜明けまえ、あなたの物語",
-      "chapterIntro": "いよいよ最後の章。どんな毎日だったら「転生してよかった」と思えそうですか？",
-      "text": "異世界でのあなたに、一つだけ「ぜいたく」が許されるなら？",
+      "chapterTitle": "第四章｜決着のあと、あなたの望む暮らし",
+      "chapterIntro": "長い戦いにひと区切り。夜明けの光の中で、本当に望む毎日が浮かびます。",
+      "text": "戦いの褒美として、ひとつだけ「ぜいたく」が許されるなら？",
       "choices": [
         {
-          "text": "まだ誰も開いたことのない、古い禁書庫への自由なカギ",
+          "text": "まだ誰も見たことがない知識がつまった、高い塔の部屋",
           "main": "mage",
-          "sub": "alchemist"
+          "sub": "fortune_teller"
         },
         {
-          "text": "どんな天候でも出ていける、自分と仲間だけの頑丈な船",
+          "text": "どこへでも好きな時に飛び出せる、自分たちだけの乗り物",
           "main": "pirate",
-          "sub": "bard"
+          "sub": "thief"
         },
         {
-          "text": "その土地の珍しい食材がなんでもそろう、大きな台所",
+          "text": "見たこともない香りや味を試せる、広くてにぎやかな場所",
           "main": "cook",
-          "sub": "martial_artist"
+          "sub": "farmer"
         },
         {
           "text": "いつでも笑い声とあたたかい光が絶えない、お気に入りの宿",
           "main": "innkeeper",
-          "sub": "cook"
+          "sub": "priest"
         }
       ]
     },
@@ -1563,22 +1572,22 @@
         {
           "text": "「あの人がいたから、みんな安心して前に進めたよね」",
           "main": "hero",
-          "sub": "summoner"
+          "sub": "pirate"
         },
         {
-          "text": "「あの人のブレンドした一杯、なぜかいつも効くんだよな」",
+          "text": "「あの人の煎じた一杯、なぜかいつも効くんだよな」",
           "main": "herbalist",
-          "sub": "cook"
+          "sub": "beast_vet"
         },
         {
           "text": "「あの人、ちょっと怖そうに見えたけど最高におもしろかった」",
           "main": "demon_king",
-          "sub": "info_broker"
+          "sub": "lord"
         },
         {
           "text": "「あの人のおかげで、この町は10年先も笑顔なんだよね」",
           "main": "lord",
-          "sub": "knight"
+          "sub": "summoner"
         }
       ]
     },
@@ -1588,14 +1597,14 @@
       "text": "異世界の風景で、ふとした瞬間に「ここが好きだな」と思えそうなのは？",
       "choices": [
         {
-          "text": "魔法陣が光って、頼もしい相棒たちが集うにぎやかな夜明け",
+          "text": "バラバラな場所から、頼もしい相棒たちが一気に集まる夜明け",
           "main": "summoner",
-          "sub": "spirit_user"
+          "sub": "guild_receptionist"
         },
         {
-          "text": "朝もやの中、昨日より少しだけ背が伸びた緑を見わたす時間",
+          "text": "昨日まで小さかったものが、朝もやの中で少しだけ育っている風景",
           "main": "farmer",
-          "sub": "blacksmith"
+          "sub": "priest"
         },
         {
           "text": "市場の活気の中で、気持ちよく「またね！」と言い合う朝",
@@ -1605,7 +1614,7 @@
         {
           "text": "風がそよぐ木かげで、言葉のない季節の気配に身をゆだねる午後",
           "main": "spirit_user",
-          "sub": "ranger"
+          "sub": "fortune_teller"
         }
       ]
     },
@@ -1615,24 +1624,24 @@
       "text": "誰かの「ちょっとした気分や不便」を変えられるなら、どこから手をつけたい？",
       "choices": [
         {
-          "text": "毎日の手間をまるごと減らす、便利なからくりや道具づくり",
+          "text": "毎日の手間がすっと消えるような、新しいやり方をつくる",
           "main": "magic_engineer",
           "sub": "guild_receptionist"
         },
         {
-          "text": "音楽やひと踊りで、重たい空気をまるごと吹きとばすこと",
+          "text": "勢いのあるひと言や動きで、重たい空気をパッと明るくする",
           "main": "dancer",
-          "sub": "martial_artist"
+          "sub": "tailor"
         },
         {
           "text": "思いがけない大物や風を待って、どーんと流れを変えること",
           "main": "fisher",
-          "sub": "merchant"
+          "sub": "cook"
         },
         {
-          "text": "星やカードのサインを読んで、迷う夜に小さな灯りをともすこと",
+          "text": "わずかな変化や兆しに気づいて、迷う夜に小さな灯りをともす",
           "main": "fortune_teller",
-          "sub": "tailor"
+          "sub": "spirit_user"
         }
       ]
     },
@@ -1642,14 +1651,14 @@
       "text": "旅の最後に、ひとつだけ思い出の品をもち帰るなら？",
       "choices": [
         {
-          "text": "着るたびに背筋がのびて、心がはずむオーダーメイドの一着",
+          "text": "身につけるだけで気分が上がる、世界にひとつだけの品",
           "main": "tailor",
-          "sub": "merchant"
+          "sub": "dancer"
         },
         {
           "text": "まだ行ったことのない場所へ続く、少しボロボロの古地図",
           "main": "ranger",
-          "sub": "spirit_user"
+          "sub": "thief"
         },
         {
           "text": "大切な人と交わした誓いが刻まれた、ピカピカのバッジ",
@@ -1657,31 +1666,31 @@
           "sub": "guild_receptionist"
         },
         {
-          "text": "いろんな相棒のサインがぎっしり書かれた、ボロボロの契約書",
+          "text": "これまで力を貸してくれた仲間たちの、にぎやかなしるし",
           "main": "summoner",
-          "sub": "beast_vet"
+          "sub": "spirit_user"
         }
       ]
     },
     {
       "id": "Q24",
       "chapter": 4,
-      "text": "もし次の朝、もう一度その異世界へ飛べるなら、何にいちばん胸が鳴る？",
+      "text": "もし次の朝、もう一度この異世界へ飛べるなら、何にいちばん胸が鳴る？",
       "choices": [
         {
-          "text": "見たこともない素材を混ぜて、新しい宝を生み出す瞬間",
+          "text": "まだ誰もやったことがない組み合わせを、思い切って試す朝",
           "main": "alchemist",
-          "sub": "info_broker"
+          "sub": "necromancer"
         },
         {
-          "text": "今日のできごとを、誰かの心が躍る物語や歌にすること",
+          "text": "今日あった熱い出来事を、あとでみんなが笑う話に変える",
           "main": "bard",
-          "sub": "hero"
+          "sub": "innkeeper"
         },
         {
-          "text": "自分の目はまだ知らない、静かな森の奥でここぞの一発を決める朝",
+          "text": "静かな森の奥で気配をよみ、ここぞの一発を決める朝",
           "main": "hunter",
-          "sub": "beast_vet"
+          "sub": "info_broker"
         },
         {
           "text": "地図にも載っていない見知らぬ道へ、自分の足で飛び込む朝",
@@ -1765,36 +1774,36 @@
       "magic_engineer": 3
     },
     "subCounts": {
-      "pirate": 3,
-      "herbalist": 3,
-      "lord": 3,
-      "thief": 3,
-      "fisher": 3,
-      "farmer": 3,
-      "necromancer": 3,
-      "dancer": 3,
-      "beast_vet": 4,
-      "magic_engineer": 3,
-      "innkeeper": 4,
       "summoner": 3,
-      "priest": 4,
-      "mage": 3,
-      "blacksmith": 3,
       "cook": 4,
-      "hero": 4,
-      "bard": 3,
-      "info_broker": 3,
-      "fortune_teller": 4,
-      "knight": 3,
-      "demon_king": 3,
-      "merchant": 3,
-      "guild_receptionist": 3,
-      "hunter": 3,
-      "tailor": 3,
-      "alchemist": 3,
-      "ranger": 3,
+      "blacksmith": 3,
       "martial_artist": 3,
-      "spirit_user": 3
+      "demon_king": 3,
+      "knight": 3,
+      "alchemist": 3,
+      "dancer": 3,
+      "ranger": 3,
+      "hero": 4,
+      "innkeeper": 4,
+      "priest": 4,
+      "hunter": 3,
+      "lord": 3,
+      "herbalist": 3,
+      "mage": 3,
+      "beast_vet": 4,
+      "merchant": 3,
+      "info_broker": 3,
+      "bard": 3,
+      "fisher": 3,
+      "pirate": 3,
+      "magic_engineer": 3,
+      "necromancer": 3,
+      "thief": 3,
+      "spirit_user": 3,
+      "farmer": 3,
+      "fortune_teller": 4,
+      "tailor": 3,
+      "guild_receptionist": 3
     }
   }
 }
