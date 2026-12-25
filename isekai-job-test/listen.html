@@ -1,4 +1,18 @@
-<!DOCTYPE html><html lang=ja><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>聴き比べシート</title><style>body{font-family:sans-serif;max-width:800px;margin:auto;padding:16px}section{border:1px solid #ccc;border-radius:8px;padding:12px;margin:12px 0}label{display:block;margin:8px 0}audio{vertical-align:middle}textarea{width:100%;height:120px}</style></head><body><h1>聴き比べシート</h1><p>各設問で良いと思うテイクを選んでね（初期選択は現在の採用）。最後に下の欄をコピーしてチャットに貼って。</p>
+<!DOCTYPE html><html lang=ja><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>聴き比べシート</title><style>body{font-family:sans-serif;max-width:800px;margin:auto;padding:16px}section{border:1px solid #ccc;border-radius:8px;padding:12px;margin:12px 0}label{display:block;margin:8px 0}audio{vertical-align:middle}textarea{width:100%;height:120px}</style>
+<style>
+body{padding-bottom:96px;background:#faf7f0;color:#222}
+section{background:#fff;transition:border-color .2s, box-shadow .2s}
+section.changed{border-color:#d97706;box-shadow:0 0 0 2px #fde68a}
+label{padding:8px;border-radius:6px}
+label:has(input:checked){background:#fff7e6;font-weight:600}
+audio{width:min(320px,72vw);height:36px}
+#bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid #ddd;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:10}
+#bar button{font-size:16px;padding:10px 18px;border-radius:8px;border:1px solid #999;background:#222;color:#fff;cursor:pointer}
+#bar button.secondary{background:#fff;color:#222}
+#status{font-size:14px}
+textarea{margin-top:10px}
+</style>
+</head><body><div style="position:sticky;top:0;background:#fff;padding:10px;border-bottom:1px solid #ccc;z-index:9"><label>全体の音量 <input type=range id=mastervol min=0 max=100 value=70></label> <span id=volpct>70%</span></div><h1>聴き比べシート</h1><p>各設問で良いと思うテイクを選んでね（初期選択は現在の採用）。<b>選択はこの端末に自動保存される</b>ので、途中で閉じても・再読み込みしても消えないよ。初期と変えた設問は枠が黄色くなる。終わったら下の「選択をコピー」を押してチャットに貼って。</p>
 <section><h3>タイトル</h3>
 <label><input type=radio name=title value=0> テイク1 <audio controls preload=none src='listen/title_0.mp3'></audio></label>
 <label><input type=radio name=title value=1 checked> テイク2 <audio controls preload=none src='listen/title_1.mp3'></audio></label>
@@ -100,4 +114,52 @@
 <label><input type=radio name=q25 value=2> テイク3 <audio controls preload=none src='listen/q25_2.mp3'></audio></label>
 <label><input type=radio name=q25 value=3> テイク4 <audio controls preload=none src='listen/q25_3.mp3'></audio></label>
 </section>
-<button onclick='out()'>選択を出力</button><textarea id=o></textarea><script>function out(){let s='';document.querySelectorAll('input:checked').forEach(e=>s+=e.name+'='+(+e.value+1)+' ');document.getElementById('o').value=s}</script></body></html>
+<div id="bar"><span id="status"></span><button onclick="copyOut()">選択をコピー</button><button class="secondary" onclick="resetAll()">初期選択に戻す</button></div>
+<textarea id=o readonly aria-label="選択結果"></textarea>
+<script>
+const KEY='isekai-listen-v1';
+const inputs=[...document.querySelectorAll('input[type=radio]')];
+const initial={};
+inputs.forEach(e=>{ if(e.checked) initial[e.name]=e.value; });
+// restore
+try{
+  const saved=JSON.parse(localStorage.getItem(KEY)||'{}');
+  inputs.forEach(e=>{ if(saved[e.name]!==undefined) e.checked=(e.value===String(saved[e.name])); });
+}catch(err){}
+function current(){ const o={}; inputs.forEach(e=>{ if(e.checked) o[e.name]=e.value; }); return o; }
+function render(){
+  const cur=current();
+  let changed=[];
+  Object.keys(initial).forEach(name=>{
+    const sec=document.querySelector('input[name="'+name+'"]').closest('section');
+    const isChanged=cur[name]!==initial[name];
+    sec.classList.toggle('changed',isChanged);
+    if(isChanged) changed.push(name);
+  });
+  document.getElementById('status').textContent = changed.length ? ('初期から変更: '+changed.length+'件（'+changed.join(', ')+'）') : '初期選択のまま（変更なし）';
+  document.getElementById('o').value=Object.keys(cur).map(k=>k+'='+(+cur[k]+1)).join(' ');
+  try{ localStorage.setItem(KEY,JSON.stringify(cur)); }catch(err){}
+}
+inputs.forEach(e=>e.addEventListener('change',render));
+// exclusive audio playback
+document.querySelectorAll('audio').forEach(a=>{
+  a.addEventListener('play',()=>{ document.querySelectorAll('audio').forEach(b=>{ if(b!==a) b.pause(); }); });
+});
+async function copyOut(){
+  render();
+  const text=document.getElementById('o').value;
+  try{ await navigator.clipboard.writeText(text); document.getElementById('status').textContent='コピーしたよ。チャットに貼ってね'; }
+  catch(err){ const t=document.getElementById('o'); t.select(); document.execCommand('copy'); document.getElementById('status').textContent='コピーしたよ（下の欄から）'; }
+}
+function resetAll(){
+  inputs.forEach(e=>{ e.checked=(initial[e.name]===e.value); });
+  try{ localStorage.removeItem(KEY); }catch(err){}
+  render();
+}
+render();
+</script><script>
+const mv=document.getElementById('mastervol');
+function applyVol(){document.querySelectorAll('audio').forEach(a=>a.volume=mv.value/100);document.getElementById('volpct').textContent=mv.value+'%';localStorage.setItem('listen_vol',mv.value)}
+mv.value=localStorage.getItem('listen_vol')||70;mv.addEventListener('input',applyVol);applyVol();
+document.addEventListener('play',e=>{if(e.target.tagName==='AUDIO'){e.target.volume=mv.value/100;document.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause()})}},true);
+</script></body></html>
