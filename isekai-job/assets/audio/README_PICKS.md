@@ -1,0 +1,2 @@
+Muse picks (segment index in segments.json): title[1] q01[4] q02[8] q03[11] q04[15] q05[18,19] q06[23,24] q07[25] q08[29] q09[32] q10[34] q11[38,39] q12[40,41] q13[44] q14[46] q15[47] q16[52] q17[56,57] q18[58,59] q19[61] q20[62] q21[63,64] q22[65,66] q23[67,68,69] q24[73] q25[78,79]
+Processing applied by Muse: cut with 0.12s head / 0.18s tail pad, concat multi-part, highpass 80Hz + afftdn nf=-25 + loudnorm I=-16, mp3 96k. Owner verdict: noise too much, beep/whine present.
